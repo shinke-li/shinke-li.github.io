@@ -53,6 +53,26 @@ test('name, titles and About facts', () => {
   }
 })
 
+test('home page layout: works cards, interest tags and counts', () => {
+  for (const file of ['dist/index.html', 'dist/zh/index.html']) {
+    const html = read(file)
+    assert.equal(html.match(/class="work-card"/g).length, 3, file)
+    assert.equal(html.match(/<div class="interests">.*?<\/ul>/s)[0].match(/<li>/g).length, 3, file)
+    assert.deepEqual([...html.matchAll(/<dd>(.*?)<\/dd>/g)].map(match => match[1]), ['20+', '12', '4', String(papers.length)], file)
+  }
+})
+
+test('the type families are bundled under the names the styles use', () => {
+  const css = readdirSync(new URL('../dist/assets', import.meta.url)).filter(name => name.endsWith('.css')).map(name => read(`dist/assets/${name}`)).join('')
+  const bundled = new Set([...css.matchAll(/@font-face\s*{[^}]*?font-family:\s*["']?([^;"'}]+)/g)].map(match => match[1]))
+  const styles = read('src/styles/personal.css')
+  for (const [token, first] of [['heading', 'Manrope'], ['body', 'Inter'], ['mono', 'JetBrains Mono']]) {
+    const stack = styles.match(new RegExp(`--font-${token}: (.*);`))[1].split(',').map(name => name.trim().replaceAll("'", ''))
+    assert.deepEqual(stack.slice(0, 2), [first, 'Noto Sans SC Variable'])
+    for (const family of stack.slice(0, 2)) assert.ok(bundled.has(family), family)
+  }
+})
+
 test('the old English name appears nowhere in the sources or the built site', () => {
   const root = new URL('../', import.meta.url)
   const files = ['README.md', 'index.html', ...['data', 'src', 'scripts', 'public', 'dist'].flatMap(dir =>

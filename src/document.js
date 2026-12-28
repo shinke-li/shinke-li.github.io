@@ -60,27 +60,24 @@ function featured(t, isZh) {
   return picks.map(([prefix, image, description]) => paperItem(
     publications.find(paper => paper.title.startsWith(prefix)),
     isZh,
-    { image_url: `/media/${image}`, description_html: `<p>${description}</p>` },
+    { image_url: `/media/${image}`, description },
   ))
 }
 
 function homeTab(t, isZh, prefix) {
+  const stats = [...t.stats, [publications.length, t.publications_stat]]
   const about = [
-    '<div class="about-grid"><div>',
-    `<p>${t.bio}</p>`,
-    `<p>${t.adjunct}</p>`,
-    `<p>${t.background}</p>`,
-    `<p>${t.record}</p>`,
-    `<p><a href="${prefix}/publications/">${t.see_all.replace('{count}', publications.length)}</a></p>`,
-    '</div><aside class="about-aside">',
-    `<p><strong>${t.interests_label}</strong></p><ul>${t.interests.map(item => `<li>${item}</li>`).join('')}</ul>`,
-    '</aside></div>',
+    ...[t.bio, t.adjunct, t.background, t.record].map(text => `<p>${text}</p>`),
+    `<div class="interests"><span class="meta-text">${t.interests_label}</span>`,
+    `<ul>${t.interests.map(item => `<li>${item}</li>`).join('')}</ul></div>`,
+    `<dl class="stats">${stats.map(([value, label]) => `<div><dt class="meta-text">${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`,
   ].join('')
+  const more = { label: t.see_all.replace('{count}', publications.length), url: `${prefix}/publications/` }
   return {
     id: 'home', slug: 'home', label: t.home, is_home: true,
     sections: [
       { id: 'about', type: 'rich_text', title: t.about, content_html: about },
-      { id: 'works', type: 'research', title: t.works, items: featured(t, isZh) },
+      { id: 'works', type: 'works', title: t.works, more, items: featured(t, isZh) },
       { id: 'news', type: 'news', title: t.news, items: news.map(item => ({ date: item.date, content_html: `<p>${item[isZh ? 'zh' : 'en']}</p>` })) },
     ],
   }
@@ -108,7 +105,7 @@ function projectsTab(t) {
       id: 'projects', type: 'research', title: t.projects,
       items: [
         {
-          title: 'BreathAI', image_url: '/media/breathai.jpg', description_html: `<p>${t.breath}</p>`,
+          title: 'BreathAI', image_url: '/media/breathai-cover.webp', description_html: `<p>${t.breath}</p>`,
           actions: [
             action(t.video, 'https://www.youtube.com/watch?v=VW7mhA68fhA', 'video'),
             action(t.poster, '/media/breathai.jpg', 'poster'),
@@ -170,8 +167,7 @@ function buildDocument(t, isZh) {
       name: t.name,
       alias: t.alias,
       title: t.role,
-      institution: t.city,
-      department: t.department,
+      affiliation: t.grap_place,
       status: t.visit,
       browser_title: t.browser_title,
       meta_description: t.meta,

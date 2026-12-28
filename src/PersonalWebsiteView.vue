@@ -11,34 +11,26 @@
     <template v-else>
       <nav ref="navRef" class="site-navbar" aria-label="Primary navigation">
         <div class="personal-wrapper nav-layout">
-          <a class="nav-button nav-logo" href="https://lllab.org" aria-label="Visit LLLab">
-            <img src="/media/lllab-logo-light.png" class="nav-logo__image" alt="LLLab logo" />
-          </a>
+          <div class="nav-brand">
+            <a class="nav-logo" href="https://lllab.org" aria-label="Visit LLLab">
+              <img src="/media/lllab-logo-light.png" alt="LLLab logo" width="128" height="128" />
+            </a>
+            <a class="nav-name" :href="tabHref(enabledTabs[0])" @click="navigateTab($event, enabledTabs[0])">{{ siteDocument.site.name }}</a>
+          </div>
 
-          <div ref="tabContainerRef" class="nav-tabs-panel" :class="{ 'mobile-show': mobileOpen }">
-            <span
-              v-if="activePillReady"
-              class="active-tab-pill"
-              :class="{ 'is-moving': isPillMoving }"
-              :style="activeIndicatorStyle"
-              aria-hidden="true"
-            ></span>
-            <div class="navbar-nav">
-              <a
-                v-for="tab in enabledTabs"
-                :key="tab.id"
-                :href="tabHref(tab)"
-                :class="['nav-link', { active: selectedTab?.id === tab.id }]"
-                :aria-current="selectedTab?.id === tab.id ? 'page' : undefined"
-                @click="navigateTab($event, tab)"
-              >
-                <span>{{ tab.label }}</span>
-              </a>
-            </div>
+          <div class="nav-links" :class="{ 'mobile-show': mobileOpen }">
+            <a
+              v-for="tab in enabledTabs"
+              :key="tab.id"
+              :href="tabHref(tab)"
+              :class="['nav-link', { active: selectedTab?.id === tab.id }]"
+              :aria-current="selectedTab?.id === tab.id ? 'page' : undefined"
+              @click="navigateTab($event, tab)"
+            >{{ tab.label }}</a>
           </div>
 
           <a
-            class="nav-button nav-language"
+            class="nav-language"
             :href="otherLanguageHref"
             :lang="otherLang === 'zh' ? 'zh-CN' : 'en'"
             :hreflang="otherLang === 'zh' ? 'zh-CN' : 'en'"
@@ -46,7 +38,7 @@
           >{{ otherLang === 'zh' ? '中文' : 'EN' }}</a>
 
           <button
-            class="nav-button nav-mobile-trigger"
+            class="nav-mobile-trigger"
             :class="{ 'is-open': mobileOpen }"
             type="button"
             :aria-expanded="mobileOpen"
@@ -71,9 +63,9 @@
             <div class="personal-wrapper profile-wrapper">
               <div class="profile-copy">
                 <h1>{{ siteDocument.site.name }} <span class="profile-alias" :lang="otherLang === 'zh' ? 'zh-CN' : 'en'">{{ siteDocument.site.alias }}</span></h1>
-                <h4 v-if="profileTitle">{{ profileTitle }}</h4>
-                <h4 v-if="profileInstitution">{{ profileInstitution }}</h4>
-                <p class="profile-status">{{ siteDocument.site.department }}<br />{{ siteDocument.site.status }}</p>
+                <p class="profile-role">{{ siteDocument.site.title }}</p>
+                <p class="profile-affiliation">{{ siteDocument.site.affiliation }}</p>
+                <p class="profile-status">{{ siteDocument.site.status }}</p>
                 <ProfileLinks :key="lang" :site="siteDocument.site" />
               </div>
               <img
@@ -96,7 +88,13 @@
                 class="section-block"
               >
                 <header class="section-heading">
-                  <h4>{{ section.title }}</h4>
+                  <h2>{{ section.title }}</h2>
+                  <a
+                    v-if="section.more"
+                    class="section-more"
+                    :href="section.more.url"
+                    @click="navigate($event, section.more.url)"
+                  >{{ section.more.label }}</a>
                   <button
                     v-if="isCollapsibleSection(section, sectionIndex)"
                     class="collapse-button"
@@ -118,6 +116,7 @@
                         class="rich-text-output personal-rich-text"
                         v-html="safeHtml(section.content_html)"
                       ></div>
+                      <WorksSection v-else-if="section.type === 'works'" :items="section.items" />
                       <NewsSection v-else-if="section.type === 'news'" :items="section.items" :locale="siteDocument.lang" />
                       <ResearchSection v-else-if="section.type === 'research'" :items="section.items" />
                       <CardsSection v-else :items="section.items" />
@@ -145,7 +144,7 @@
 </template>
 
 <script setup>
-import { computed, defineComponent, h, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, defineComponent, h, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { BIconArrowsCollapse, BIconArrowsExpand } from 'bootstrap-icons-vue'
 import {
@@ -161,10 +160,6 @@ const router = useRouter()
 const mobileOpen = ref(false)
 const closedSections = ref(new Set())
 const navRef = ref(null)
-const tabContainerRef = ref(null)
-const isPillMoving = ref(false)
-const activePillReady = ref(false)
-const activeIndicatorStyle = ref({ width: '0px', opacity: 0, transform: 'translate3d(0, 0, 0)' })
 const notFound = computed(() => !route.meta.lang)
 const lang = computed(() => route.meta.lang || 'en')
 const siteDocument = computed(() => documents[lang.value])
@@ -172,14 +167,9 @@ const otherLang = computed(() => lang.value === 'en' ? 'zh' : 'en')
 const labels = computed(() => lang.value === 'zh'
   ? { collapse: '收起', expand: '展开', copy: '复制邮箱地址', copied: '已复制邮箱地址', email: '发送邮件至' }
   : { collapse: 'Collapse', expand: 'Expand', copy: 'Copy email address', copied: 'Email copied', email: 'Email' })
-const profileTitle = computed(() => siteDocument.value.site.title)
-const profileInstitution = computed(() => siteDocument.value.site.institution)
 const enabledTabs = computed(() => siteDocument.value.tabs)
 const selectedTab = computed(() => enabledTabs.value.find(tab => tab.id === route.meta.tab) || enabledTabs.value[0])
 const otherLanguageHref = computed(() => tabPath(otherLang.value, documents[otherLang.value].tabs.find(tab => tab.id === selectedTab.value.id)))
-let lastPillX = null
-let hasMeasuredPill = false
-let pillAnimationTimer
 // All rich text comes from this repository's own data files.
 const safeHtml = (value) => value || ''
 
@@ -199,44 +189,12 @@ function handleRichTextLink(event) {
   if (link) navigate(event, link.getAttribute('href'))
 }
 
-function updateActivePill(animate = true) {
-  const container = tabContainerRef.value
-  if (!container || window.matchMedia('(max-width: 640px)').matches) return
-  const activeTab = container.querySelector('.nav-link.active')
-  if (!activeTab) {
-    activePillReady.value = false
-    activeIndicatorStyle.value = { width: '0px', opacity: 0, transform: 'translate3d(0, 0, 0)' }
-    return
-  }
-  const tabRect = activeTab.getBoundingClientRect()
-  const containerRect = container.getBoundingClientRect()
-  if (tabRect.width <= 0 || containerRect.width <= 0) return
-  const nextPillX = tabRect.left - containerRect.left
-  activeIndicatorStyle.value = {
-    width: `${tabRect.width}px`,
-    opacity: 1,
-    transform: `translate3d(${nextPillX}px, 0, 0)`,
-  }
-  activePillReady.value = true
-  if (animate && hasMeasuredPill && lastPillX !== nextPillX) {
-    isPillMoving.value = false
-    clearTimeout(pillAnimationTimer)
-    requestAnimationFrame(() => {
-      isPillMoving.value = true
-      pillAnimationTimer = window.setTimeout(() => { isPillMoving.value = false }, 620)
-    })
-  }
-  hasMeasuredPill = true
-  lastPillX = nextPillX
-}
-
 function handleDocumentPointer(event) {
   if (mobileOpen.value && !navRef.value?.contains(event.target)) mobileOpen.value = false
 }
 function handleKeydown(event) { if (event.key === 'Escape') mobileOpen.value = false }
 function handleResize() {
-  if (!window.matchMedia('(max-width: 640px)').matches) mobileOpen.value = false
-  updateActivePill(false)
+  if (!window.matchMedia('(max-width: 720px)').matches) mobileOpen.value = false
 }
 
 function isCollapsibleSection(section, index) {
@@ -318,6 +276,7 @@ const ProfileLinks = defineComponent({
   },
 })
 
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const NewsSection = defineComponent({
   props: { items: { type: Array, default: () => [] }, locale: { type: String, default: 'en' } },
   setup(props) {
@@ -336,25 +295,21 @@ const NewsSection = defineComponent({
       next.has(year) ? next.delete(year) : next.add(year)
       openYears.value = next
     }
-    const newsCard = (item) => {
-      const itemDate = new Date(`${item.date}T12:00:00`)
-      return h('article', { class: 'news-card' }, [
-        h('div', { class: 'news-row' }, [
-          h('div', { class: 'news-date' }, [
-            h('h4', itemDate.getFullYear()),
-            h('h5', { class: 'news-date-month' }, itemDate.toLocaleDateString(props.locale, { month: props.locale === 'zh-CN' ? 'numeric' : 'long' })),
-          ]),
-          h('div', { class: 'news-content rich-text-output personal-rich-text', innerHTML: safeHtml(item.content_html) }),
-        ]),
-      ])
+    const newsDate = (date) => {
+      const [year, month] = date.split('-')
+      return props.locale === 'zh-CN' ? `${year}.${month}` : `${MONTHS[month - 1]} ${year}`
     }
+    const newsCard = item => h('article', { class: 'news-card' }, [
+      h('time', { class: 'news-date meta-text', datetime: item.date.slice(0, 7) }, newsDate(item.date)),
+      h('div', { class: 'news-content rich-text-output personal-rich-text', innerHTML: safeHtml(item.content_html) }),
+    ])
     return () => h('div', { class: 'news-list' }, groups.value.length
       ? groups.value.flatMap(([year, items], index) => {
         if (index === 0) return [h('div', { class: 'news-year-content' }, items.map(newsCard))]
         const isOpen = openYears.value.has(year)
         return [
           h('div', { class: 'section-heading news-year-heading', key: `heading-${year}` }, [
-            h('h4', { class: 'news-year' }, year),
+            h('h3', { class: 'news-year' }, year),
             h('button', { class: 'collapse-button', type: 'button', 'aria-expanded': isOpen, 'aria-label': `${isOpen ? labels.value.collapse : labels.value.expand} ${year}`, onClick: () => toggle(year) }, [h(isOpen ? BIconArrowsCollapse : BIconArrowsExpand)]),
           ]),
           h('div', { class: ['news-collapse', { 'is-open': isOpen }], key: `news-${year}`, inert: !isOpen }, [h('div', { class: 'news-collapse__content' }, items.map(newsCard))]),
@@ -385,6 +340,27 @@ const ActionLinks = defineComponent({
   },
 })
 
+const venueLine = item => [item.venue, item.year].filter(Boolean).join(' · ')
+
+const WorksSection = defineComponent({
+  props: { items: { type: Array, default: () => [] } },
+  setup(props) {
+    return () => h('div', { class: 'works-grid' }, props.items.map(item => h('article', { class: 'work-card' }, [
+      h('div', { class: 'work-cover' }, [h('img', { src: item.image_url, alt: item.title })]),
+      h('div', { class: 'work-body' }, [
+        h('p', { class: 'work-venue meta-text' }, venueLine(item)),
+        h('h3', { class: 'work-title', lang: 'en' }, item.title),
+        h('p', { class: 'work-description' }, item.description),
+        h('div', { class: 'work-links' }, item.actions.map(action => h('a', {
+          href: action.url,
+          target: '_blank',
+          rel: 'noopener noreferrer',
+        }, action.label))),
+      ]),
+    ])))
+  },
+})
+
 const ResearchSection = defineComponent({
   props: { items: { type: Array, default: () => [] } },
   setup(props) {
@@ -394,10 +370,10 @@ const ResearchSection = defineComponent({
           h('div', { class: 'research-row' }, [
             item.image_url ? h('div', { class: 'research-media' }, [item.image_url, ...(item.extra_images || [])].map(src => h('img', { src, alt: item.title, loading: 'lazy' }))) : null,
             h('div', { class: 'research-body' }, [
-              h('h5', { class: 'card-title' }, item.title),
+              h('h3', { class: 'card-title', lang: 'en' }, item.title),
               item.authors ? h('div', { class: 'research-authors rich-text-output personal-rich-text', innerHTML: safeHtml(item.authors) }) : null,
-              (item.venue || item.year || item.badge) ? h('p', { class: 'research-venue' }, [
-                (item.venue || item.year) ? h('strong', [item.venue, item.venue && item.year ? ', ' : '', item.year]) : null,
+              (item.venue || item.year || item.badge) ? h('p', { class: 'research-venue meta-text' }, [
+                h('span', venueLine(item)),
                 item.badge ? h('span', { class: 'paper-distinction' }, item.badge) : null,
               ]) : null,
               item.description_html ? h('div', { class: 'research-description rich-text-output personal-rich-text', innerHTML: safeHtml(item.description_html) }) : null,
@@ -417,38 +393,27 @@ const CardsSection = defineComponent({
     return () => h('div', { class: 'card-list' }, props.items.length
       ? props.items.map(item => h('article', { class: 'detail-card' }, [
         h('div', { class: 'detail-card__body' }, [
-          h('h5', { class: 'card-title' }, item.title),
-          (item.period || item.subtitle || item.location) ? h('p', { class: 'card-meta' }, [
-            item.period ? h('small', item.period) : null,
-            item.subtitle ? h('small', `${item.period ? ' · ' : ''}${item.subtitle}`) : null,
-            item.location ? h('small', `${item.period || item.subtitle ? ' · ' : ''}${item.location}`) : null,
-          ]) : null,
+          h('h3', { class: 'card-title' }, item.title),
+          item.period ? h('p', { class: 'card-period meta-text' }, item.period) : null,
+          item.subtitle ? h('p', { class: 'card-subtitle' }, item.subtitle) : null,
           item.content_html ? h('div', { class: 'card-content rich-text-output personal-rich-text', innerHTML: safeHtml(item.content_html) }) : null,
           h(ActionLinks, { items: item.links }),
-          item.image_url ? h('img', { class: 'school-logo', src: item.image_url, alt: `${item.title} logo` }) : null,
         ]),
       ]))
       : h('p', { class: 'empty-copy' }, 'No entries yet.'))
   },
 })
 
-watch([lang, () => selectedTab.value?.id], () => {
-  applyMetadata()
-  lastPillX = null
-  nextTick(() => updateActivePill(false))
-})
+watch([lang, () => selectedTab.value?.id], applyMetadata)
 
 onMounted(() => {
   applyMetadata()
-  updateActivePill(false)
-  document.fonts?.ready.then(() => updateActivePill(false))
   window.addEventListener('resize', handleResize)
   document.addEventListener('click', handleRichTextLink)
   document.addEventListener('pointerdown', handleDocumentPointer)
   document.addEventListener('keydown', handleKeydown)
 })
 onBeforeUnmount(() => {
-  clearTimeout(pillAnimationTimer)
   window.removeEventListener('resize', handleResize)
   document.removeEventListener('click', handleRichTextLink)
   document.removeEventListener('pointerdown', handleDocumentPointer)

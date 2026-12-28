@@ -6,7 +6,6 @@
   "projects": "Projects",
   "experience": "Experience",
   "role": "Global Research Assistant Professor",
-  "department": "Department of Data Science, College of Computing",
   "city": "City University of Hong Kong",
   "bio": "I study 3D scene understanding and generation at <a href='https://lllab.org/'>LLLab</a>. My research also spans trustworthy AI and machine learning for healthcare.",
   "visit": "Currently visiting Nanyang Technological University (NTU), Singapore.",
@@ -41,7 +40,7 @@
   "legend": "<strong>*</strong> Equal contribution (including co-first authorship) · <strong>†</strong> Corresponding author · <strong>‡</strong> Shared contribution (OmniRoam)",
   "meta": "LI Xinke (李欣科), Global Research Assistant Professor, Department of Data Science, City University of Hong Kong. 3D scene understanding and generation, trustworthy AI, and machine learning for healthcare.",
   "browser_title": "LI Xinke · City University of Hong Kong",
-  "adjunct": "I am also an Adjunct Associate Research Fellow at the City University of Hong Kong Chengdu Research Institute (July 2024 – present).",
+  "adjunct": "I am also an Adjunct Associate Research Fellow at the City University of Hong Kong Chengdu Research Institute (July&nbsp;2024&nbsp;–&nbsp;present).",
   "background": "Before joining CityUHK, I was a research fellow and PhD student at the National University of Singapore (NUS), supervised by <a href='https://www.sutd.edu.sg/profile/chee-yeow-meng/'>Prof. Chee Yeow Meng</a>, and received my MSc in Electrical and Computer Engineering there. I also develop AI technology for the BreathAI project on breath-based disease diagnosis.",
   "record": "I have published 20+ CCF-A papers, including 12 as first or corresponding author. My work has appeared at venues including CVPR, ICCV, ECCV, ICLR, NeurIPS, SIGGRAPH, ACM Multimedia, IJCAI, AAAI, IJCV, IEEE T-ITS and IEEE JSTSP, with four oral presentations at top-tier conferences.",
   "interests_label": "Research interests",
@@ -50,6 +49,8 @@
     "Trustworthy AI",
     "Machine learning for healthcare"
   ],
+  "stats": [["20+", "CCF-A papers"], ["12", "CCF-A first / corresponding"], ["4", "Oral presentations"]],
+  "publications_stat": "Publications",
   "see_all": "See all {count} publications →",
   "scholar_note": "Also on <a href='https://scholar.google.com/citations?user=l4LPBs0AAAAJ'>Google Scholar</a>.",
   "featured": {

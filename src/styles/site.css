@@ -1,8 +1,6 @@
-/* Additions on top of the template styles: Chinese type, superscripts and anchors. */
-.personal-site { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC Variable", "PingFang SC", "Microsoft YaHei", sans-serif; }
-.personal-site h1, .personal-site h2, .personal-site h3, .personal-site h4, .personal-site h5 { font-family: Quicksand, "Noto Sans SC Variable", "PingFang SC", "Microsoft YaHei", sans-serif; }
+/* Additions on top of the template styles: superscripts and anchors. */
 
 /* Tailwind preflight already raises <sup>; without this it is raised twice. */
 .research-authors sup { top: 0; }
 
-.research-card[id] { scroll-margin-top: 96px; }
+.research-card[id] { scroll-margin-top: 88px; }

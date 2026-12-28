@@ -1,12 +1,12 @@
 import { createWebHistory } from 'vue-router'
-// Same families as the LLLab public site, self-hosted so no third-party request is needed.
+// Self-hosted, so no third-party request is needed: Manrope for headings, Inter and
+// Noto Sans SC for text, JetBrains Mono for venue, year and label metadata.
+import '@fontsource/manrope/500.css'
+import '@fontsource/manrope/700.css'
 import '@fontsource/inter/400.css'
 import '@fontsource/inter/500.css'
 import '@fontsource/inter/600.css'
-import '@fontsource/inter/700.css'
-import '@fontsource/quicksand/400.css'
-import '@fontsource/quicksand/500.css'
-import '@fontsource/quicksand/700.css'
+import '@fontsource/jetbrains-mono/500.css'
 import '@fontsource-variable/noto-sans-sc'
 import './styles/main.css'
 import './styles/personal.css'

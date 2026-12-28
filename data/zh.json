@@ -6,7 +6,6 @@
   "projects": "项目",
   "experience": "学术经历",
   "role": "全球研究助理教授",
-  "department": "计算学院数据科学系",
   "city": "香港城市大学",
   "bio": "我在 <a href='https://lllab.org/'>LLLab</a> 研究三维场景理解与生成，也关注可信人工智能和机器学习在医疗健康领域的应用。",
   "visit": "目前正在新加坡南洋理工大学（NTU）访问。",
@@ -50,6 +49,8 @@
     "可信人工智能",
     "机器学习在医疗健康领域的应用"
   ],
+  "stats": [["20+", "CCF-A 论文"], ["12", "CCF-A 第一 / 通讯作者"], ["4", "顶会口头报告"]],
+  "publications_stat": "论文总数",
   "see_all": "查看全部 {count} 篇论文 →",
   "scholar_note": "另见 <a href='https://scholar.google.com/citations?user=l4LPBs0AAAAJ'>Google Scholar</a>。",
   "featured": {
