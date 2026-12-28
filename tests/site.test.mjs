@@ -38,6 +38,30 @@ test('both languages carry the same strings', () => {
   for (const item of json('data/news.json')) assert.ok(item.date && item.en && item.zh)
 })
 
+test('name, titles and About facts', () => {
+  const home = read('dist/index.html')
+  const zh = read('dist/zh/index.html')
+  assert.ok(home.includes('<title>LI Xinke · City University of Hong Kong</title>'))
+  assert.ok(zh.includes('<title>李欣科 · LI Xinke · 香港城市大学</title>'))
+  assert.match(home, /<h1[^>]*>LI Xinke <span class="profile-alias" lang="zh-CN"[^>]*>李欣科<\/span>/)
+  assert.match(zh, /<h1[^>]*>李欣科 <span class="profile-alias" lang="en"[^>]*>LI Xinke<\/span>/)
+  for (const text of ['20+ CCF-A papers', '12 as first or corresponding author', 'four oral presentations', 'ECCV']) {
+    assert.ok(home.includes(text), text)
+  }
+  for (const text of ['CCF-A 类论文 20 余篇', '第一作者或通讯作者论文 12 篇', '4 篇为顶会口头报告', 'ECCV']) {
+    assert.ok(zh.includes(text), text)
+  }
+})
+
+test('the old English name appears nowhere in the sources or the built site', () => {
+  const root = new URL('../', import.meta.url)
+  const files = ['README.md', 'index.html', ...['data', 'src', 'scripts', 'public', 'dist'].flatMap(dir =>
+    readdirSync(new URL(dir, root), { recursive: true }).map(name => `${dir}/${name}`))]
+  for (const file of files.filter(name => /\.(html|js|mjs|json|vue|css|svg|md)$/.test(name))) {
+    assert.ok(!/thinker/i.test(read(file)), file)
+  }
+})
+
 test('Pages artifact', () => {
   for (const prefix of ['', 'zh/']) {
     for (const page of ['', 'publications/', 'projects/', 'experience/']) {

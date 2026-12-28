@@ -1,6 +1,6 @@
 {
   "language": "中文",
-  "name": "Thinker Lee",
+  "name": "LI Xinke",
   "alias": "李欣科",
   "publications": "Publications",
   "projects": "Projects",
@@ -39,11 +39,11 @@
   "works": "Selected Works",
   "news": "News",
   "legend": "<strong>*</strong> Equal contribution (including co-first authorship) · <strong>†</strong> Corresponding author · <strong>‡</strong> Shared contribution (OmniRoam)",
-  "meta": "Thinker Lee (LI Xinke, 李欣科), Global Research Assistant Professor, Department of Data Science, City University of Hong Kong. 3D scene understanding and generation, trustworthy AI, and machine learning for healthcare.",
-  "browser_title": "Thinker Lee (LI Xinke · 李欣科) · City University of Hong Kong",
+  "meta": "LI Xinke (李欣科), Global Research Assistant Professor, Department of Data Science, City University of Hong Kong. 3D scene understanding and generation, trustworthy AI, and machine learning for healthcare.",
+  "browser_title": "LI Xinke · City University of Hong Kong",
   "adjunct": "I am also an Adjunct Associate Research Fellow at the City University of Hong Kong Chengdu Research Institute (July 2024 – present).",
   "background": "Before joining CityUHK, I was a research fellow and PhD student at the National University of Singapore (NUS), supervised by <a href='https://www.sutd.edu.sg/profile/chee-yeow-meng/'>Prof. Chee Yeow Meng</a>, and received my MSc in Electrical and Computer Engineering there. I also develop AI technology for the BreathAI project on breath-based disease diagnosis.",
-  "record": "My work has appeared at venues including CVPR, ICCV, ECCV, ICLR, NeurIPS, SIGGRAPH, ACM Multimedia, IJCAI, AAAI, IJCV, IEEE T-ITS and IEEE JSTSP, with three oral presentations.",
+  "record": "I have published 20+ CCF-A papers, including 12 as first or corresponding author. My work has appeared at venues including CVPR, ICCV, ECCV, ICLR, NeurIPS, SIGGRAPH, ACM Multimedia, IJCAI, AAAI, IJCV, IEEE T-ITS and IEEE JSTSP, with four oral presentations at top-tier conferences.",
   "interests_label": "Research interests",
   "interests": [
     "3D scene understanding and generation",

@@ -66,12 +66,15 @@ function featured(t, isZh) {
 
 function homeTab(t, isZh, prefix) {
   const about = [
+    '<div class="about-grid"><div>',
     `<p>${t.bio}</p>`,
     `<p>${t.adjunct}</p>`,
     `<p>${t.background}</p>`,
     `<p>${t.record}</p>`,
-    `<p><strong>${t.interests_label}</strong></p><ul>${t.interests.map(item => `<li>${item}</li>`).join('')}</ul>`,
     `<p><a href="${prefix}/publications/">${t.see_all.replace('{count}', publications.length)}</a></p>`,
+    '</div><aside class="about-aside">',
+    `<p><strong>${t.interests_label}</strong></p><ul>${t.interests.map(item => `<li>${item}</li>`).join('')}</ul>`,
+    '</aside></div>',
   ].join('')
   return {
     id: 'home', slug: 'home', label: t.home, is_home: true,
@@ -165,7 +168,7 @@ function buildDocument(t, isZh) {
     ui: t,
     site: {
       name: t.name,
-      alias: isZh ? 'Thinker Lee · LI Xinke' : 'LI Xinke · 李欣科',
+      alias: t.alias,
       title: t.role,
       institution: t.city,
       department: t.department,

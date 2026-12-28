@@ -53,7 +53,7 @@ function redirect(file, destination) {
 <link rel="icon" href="/favicon-light.svg">
 <meta http-equiv="refresh" content="0; url=${destination}">
 <link rel="canonical" href="${ORIGIN}${destination.split('#')[0]}">
-<title>Thinker Lee</title>
+<title>LI Xinke</title>
 <a href="${destination}">${destination}</a>
 `)
 }

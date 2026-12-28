@@ -9,57 +9,17 @@
     </div>
 
     <template v-else>
-      <nav
-        ref="navRef"
-        class="site-navbar"
-        :class="{ 'nav-on-dark': navOnDarkBackground }"
-        aria-label="Primary navigation"
-      >
-        <div class="nav-halo" aria-hidden="true"></div>
-
-        <div class="nav-layout">
-          <a
-            class="glass-panel glass-panel-logo nav-logo"
-            href="https://lllab.org"
-            aria-label="Visit LLLab"
-            @mousemove="updateGlow($event, 48)"
-          >
-            <span class="nav-glow" aria-hidden="true"></span>
-            <span v-if="hasLogo" class="nav-logo__images">
-              <img
-                v-if="lightLogoUrl"
-                :src="lightLogoUrl"
-                class="nav-logo__image nav-logo__image--light"
-                :class="navOnDarkBackground && darkLogoUrl ? 'is-hidden' : 'is-visible'"
-                alt="LLLab logo"
-              />
-              <img
-                v-if="darkLogoUrl"
-                :src="darkLogoUrl"
-                class="nav-logo__image nav-logo__image--dark"
-                :class="navOnDarkBackground || !lightLogoUrl ? 'is-visible' : 'is-hidden'"
-                alt=""
-                aria-hidden="true"
-              />
-            </span>
-            <span v-else class="nav-logo__fallback">LL</span>
+      <nav ref="navRef" class="site-navbar" aria-label="Primary navigation">
+        <div class="personal-wrapper nav-layout">
+          <a class="nav-button nav-logo" href="https://lllab.org" aria-label="Visit LLLab">
+            <img src="/media/lllab-logo-light.png" class="nav-logo__image" alt="LLLab logo" />
           </a>
 
-          <div
-            ref="tabContainerRef"
-            class="glass-panel nav-tabs-panel"
-            :class="{ 'mobile-show': mobileOpen }"
-            @mousemove="updateGlow($event, 74)"
-          >
-            <span class="nav-glow" aria-hidden="true"></span>
+          <div ref="tabContainerRef" class="nav-tabs-panel" :class="{ 'mobile-show': mobileOpen }">
             <span
               v-if="activePillReady"
               class="active-tab-pill"
-              :class="{
-                'is-moving': isPillMoving,
-                'is-moving-forward': isPillMoving && pillDirection === 'forward',
-                'is-moving-backward': isPillMoving && pillDirection === 'backward',
-              }"
+              :class="{ 'is-moving': isPillMoving }"
               :style="activeIndicatorStyle"
               aria-hidden="true"
             ></span>
@@ -69,7 +29,7 @@
                 :key="tab.id"
                 :href="tabHref(tab)"
                 :class="['nav-link', { active: selectedTab?.id === tab.id }]"
-                  :aria-current="selectedTab?.id === tab.id ? 'page' : undefined"
+                :aria-current="selectedTab?.id === tab.id ? 'page' : undefined"
                 @click="navigateTab($event, tab)"
               >
                 <span>{{ tab.label }}</span>
@@ -78,66 +38,53 @@
           </div>
 
           <a
-            class="glass-panel glass-panel-logo nav-language"
+            class="nav-button nav-language"
             :href="otherLanguageHref"
             :lang="otherLang === 'zh' ? 'zh-CN' : 'en'"
             :hreflang="otherLang === 'zh' ? 'zh-CN' : 'en'"
             @click="switchLanguage"
-            @mousemove="updateGlow($event, 48)"
-          >
-            <span class="nav-glow" aria-hidden="true"></span>
-            <span class="nav-language__text">{{ otherLang === 'zh' ? '中文' : 'EN' }}</span>
-          </a>
-        </div>
+          >{{ otherLang === 'zh' ? '中文' : 'EN' }}</a>
 
-        <button
-          class="glass-panel glass-panel-logo nav-mobile-trigger"
-          :class="{ 'is-open': mobileOpen }"
-          type="button"
-          :aria-expanded="mobileOpen"
-          :aria-label="mobileOpen ? 'Close menu' : 'Open menu'"
-          @click.stop="mobileOpen = !mobileOpen"
-          @mousemove="updateGlow($event, 48)"
-        >
-          <span class="nav-glow" aria-hidden="true"></span>
-          <span class="nav-mobile-trigger-icons" aria-hidden="true">
-            <Menu class="nav-mobile-icon nav-mobile-icon-menu" :size="20" :stroke-width="1.75" />
-            <X class="nav-mobile-icon nav-mobile-icon-close" :size="20" :stroke-width="1.75" />
-          </span>
-        </button>
+          <button
+            class="nav-button nav-mobile-trigger"
+            :class="{ 'is-open': mobileOpen }"
+            type="button"
+            :aria-expanded="mobileOpen"
+            :aria-label="mobileOpen ? 'Close menu' : 'Open menu'"
+            @click.stop="mobileOpen = !mobileOpen"
+          >
+            <span class="nav-mobile-trigger-icons" aria-hidden="true">
+              <Menu class="nav-mobile-icon nav-mobile-icon-menu" :size="20" :stroke-width="1.75" />
+              <X class="nav-mobile-icon nav-mobile-icon-close" :size="20" :stroke-width="1.75" />
+            </span>
+          </button>
+        </div>
       </nav>
 
-      <Transition name="page-fade" mode="out-in" @after-enter="scheduleNavToneUpdate">
+      <Transition name="page-fade" mode="out-in">
         <main
           :key="`${lang}-${selectedTab?.id}`"
           class="personal-main"
-          :class="{ 'without-info-banner': !selectedTab?.is_home, 'home-page': selectedTab?.is_home }"
+          :class="{ 'home-page': selectedTab?.is_home }"
         >
-          <div
-            v-if="selectedTab?.is_home"
-            ref="infoBannerRef"
-            class="info-banner"
-            :style="heroBackgroundStyle"
-          >
-            <div class="background-filter" :class="{ 'hero-dark': heroIsDark }">
-              <div class="personal-wrapper profile-wrapper">
-                <div class="profile-copy">
-                  <h1>{{ siteDocument.site.name }} <span class="profile-alias">{{ siteDocument.site.alias }}</span></h1>
-                  <h4 v-if="profileTitle">{{ profileTitle }}</h4>
-                  <h4 v-if="profileInstitution">{{ profileInstitution }}</h4>
-                  <p class="profile-status">{{ siteDocument.site.department }}<br />{{ siteDocument.site.status }}</p>
-                  <ProfileLinks :key="lang" :site="siteDocument.site" />
-                </div>
-                <img
-                  v-if="siteDocument.site.avatar_url"
-                  :src="siteDocument.site.avatar_url"
-                  :alt="siteDocument.site.name"
-                  class="profile-avatar"
-                  width="640"
-                  height="640"
-                  fetchpriority="high"
-                />
+          <div v-if="selectedTab?.is_home" class="info-banner">
+            <div class="personal-wrapper profile-wrapper">
+              <div class="profile-copy">
+                <h1>{{ siteDocument.site.name }} <span class="profile-alias" :lang="otherLang === 'zh' ? 'zh-CN' : 'en'">{{ siteDocument.site.alias }}</span></h1>
+                <h4 v-if="profileTitle">{{ profileTitle }}</h4>
+                <h4 v-if="profileInstitution">{{ profileInstitution }}</h4>
+                <p class="profile-status">{{ siteDocument.site.department }}<br />{{ siteDocument.site.status }}</p>
+                <ProfileLinks :key="lang" :site="siteDocument.site" />
               </div>
+              <img
+                v-if="siteDocument.site.avatar_url"
+                :src="siteDocument.site.avatar_url"
+                :alt="siteDocument.site.name"
+                class="profile-avatar"
+                width="640"
+                height="640"
+                fetchpriority="high"
+              />
             </div>
           </div>
 
@@ -215,14 +162,9 @@ const mobileOpen = ref(false)
 const closedSections = ref(new Set())
 const navRef = ref(null)
 const tabContainerRef = ref(null)
-const infoBannerRef = ref(null)
-const heroIsDark = ref(false)
-const navOnDarkBackground = ref(false)
 const isPillMoving = ref(false)
-const pillDirection = ref('none')
 const activePillReady = ref(false)
 const activeIndicatorStyle = ref({ width: '0px', opacity: 0, transform: 'translate3d(0, 0, 0)' })
-const mounted = ref(false)
 const notFound = computed(() => !route.meta.lang)
 const lang = computed(() => route.meta.lang || 'en')
 const siteDocument = computed(() => documents[lang.value])
@@ -235,314 +177,11 @@ const profileInstitution = computed(() => siteDocument.value.site.institution)
 const enabledTabs = computed(() => siteDocument.value.tabs)
 const selectedTab = computed(() => enabledTabs.value.find(tab => tab.id === route.meta.tab) || enabledTabs.value[0])
 const otherLanguageHref = computed(() => tabPath(otherLang.value, documents[otherLang.value].tabs.find(tab => tab.id === selectedTab.value.id)))
-const lightLogoUrl = '/media/lllab-logo-light.png'
-const darkLogoUrl = '/media/lllab-logo-dark.png'
-const hasLogo = true
-const heroImageSource = computed(() => siteDocument.value.site.hero_background_url || siteDocument.value.site.avatar_url || '')
-const heroBackgroundStyle = computed(() => heroImageSource.value ? {
-  '--personal-hero-image': `url("${heroImageSource.value}")`,
-} : {})
-
 let lastPillX = null
 let hasMeasuredPill = false
 let pillAnimationTimer
-let heroToneRequest = 0
-let navToneFrame = null
-let navToneImage = null
-let navToneImageSource = ''
-let navToneCanvas = null
-let emailMeasureCanvas = null
-
 // All rich text comes from this repository's own data files.
 const safeHtml = (value) => value || ''
-
-function linearColorChannel(value) {
-  const channel = value / 255
-  return channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4
-}
-
-function loadToneImage(source) {
-  return new Promise((resolve, reject) => {
-    const image = new Image()
-    const absoluteUrl = new URL(source, window.location.origin)
-    if (absoluteUrl.origin !== window.location.origin) {
-      image.crossOrigin = 'anonymous'
-      image.referrerPolicy = 'no-referrer'
-    }
-    image.decoding = 'async'
-    image.onload = () => resolve(image)
-    image.onerror = () => reject(new Error('Hero image could not be inspected'))
-    image.src = absoluteUrl.href
-  })
-}
-
-function getSrgbLuminance(red, green, blue) {
-  return red * .299 + green * .587 + blue * .114
-}
-
-function sampleHeroBackground(x, y) {
-  const image = navToneImage
-  const bounds = infoBannerRef.value?.getBoundingClientRect()
-  if (
-    !selectedTab.value?.is_home
-    || !image
-    || !bounds?.width
-    || !bounds?.height
-    || x < bounds.left
-    || x > bounds.right
-    || y < bounds.top
-    || y > bounds.bottom
-  ) return null
-
-  const scale = Math.max(bounds.width / image.naturalWidth, bounds.height / image.naturalHeight)
-  const renderedWidth = image.naturalWidth * scale
-  const renderedHeight = image.naturalHeight * scale
-  const sourceX = (x - bounds.left + (renderedWidth - bounds.width) / 2) / scale
-  const sourceY = (y - bounds.top + (renderedHeight - bounds.height) / 2) / scale
-  const sourceRadius = 30 / scale
-  const sourceLeft = Math.max(0, sourceX - sourceRadius)
-  const sourceTop = Math.max(0, sourceY - sourceRadius)
-  const sourceRight = Math.min(image.naturalWidth, sourceX + sourceRadius)
-  const sourceBottom = Math.min(image.naturalHeight, sourceY + sourceRadius)
-
-  try {
-    navToneCanvas ||= document.createElement('canvas')
-    navToneCanvas.width = 10
-    navToneCanvas.height = 10
-    const context = navToneCanvas.getContext('2d', { willReadFrequently: true })
-    if (!context || sourceRight <= sourceLeft || sourceBottom <= sourceTop) return null
-    context.clearRect(0, 0, navToneCanvas.width, navToneCanvas.height)
-    context.drawImage(
-      image,
-      sourceLeft,
-      sourceTop,
-      sourceRight - sourceLeft,
-      sourceBottom - sourceTop,
-      0,
-      0,
-      navToneCanvas.width,
-      navToneCanvas.height,
-    )
-    const pixels = context.getImageData(0, 0, navToneCanvas.width, navToneCanvas.height).data
-    let red = 0
-    let green = 0
-    let blue = 0
-    let weight = 0
-    for (let index = 0; index < pixels.length; index += 4) {
-      const alpha = pixels[index + 3] / 255
-      if (!alpha) continue
-      red += (pixels[index] * alpha + 255 * (1 - alpha))
-      green += (pixels[index + 1] * alpha + 255 * (1 - alpha))
-      blue += (pixels[index + 2] * alpha + 255 * (1 - alpha))
-      weight += 1
-    }
-    if (!weight) return 255
-
-    // Match the white veil. Sampling a surrounding source area also approximates
-    // the avatar fallback's blur without softening custom background images.
-    const overlayAlpha = .28
-    red = (red / weight) * (1 - overlayAlpha) + 255 * overlayAlpha
-    green = (green / weight) * (1 - overlayAlpha) + 255 * overlayAlpha
-    blue = (blue / weight) * (1 - overlayAlpha) + 255 * overlayAlpha
-    return getSrgbLuminance(red, green, blue)
-  } catch {
-    return null
-  }
-}
-
-function parseBackgroundColor(value) {
-  const match = value?.match(/rgba?\(([^)]+)\)/)
-  if (!match) return null
-  const channels = match[1]
-    .replace(/\//g, ' ')
-    .split(/[\s,]+/)
-    .filter(Boolean)
-    .map((channel, index) => {
-      const parsed = Number.parseFloat(channel)
-      if (Number.isNaN(parsed)) return Number.NaN
-      if (channel.includes('%')) return index === 3 ? parsed / 100 : parsed * 2.55
-      return parsed
-    })
-  const [red, green, blue, alpha = 1] = channels
-  if ([red, green, blue].some(channel => Number.isNaN(channel))) return null
-  return { red, green, blue, alpha: Math.min(1, alpha) }
-}
-
-function sampleMediaBackground(element, x, y) {
-  const bounds = element.getBoundingClientRect()
-  const sourceWidth = element instanceof HTMLVideoElement ? element.videoWidth : element.naturalWidth
-  const sourceHeight = element instanceof HTMLVideoElement ? element.videoHeight : element.naturalHeight
-  if (!bounds.width || !bounds.height || !sourceWidth || !sourceHeight) return null
-
-  const localX = x - bounds.left
-  const localY = y - bounds.top
-  let sourceX = (localX / bounds.width) * sourceWidth
-  let sourceY = (localY / bounds.height) * sourceHeight
-  if (window.getComputedStyle(element).objectFit === 'cover') {
-    const scale = Math.max(bounds.width / sourceWidth, bounds.height / sourceHeight)
-    sourceX = (localX + (sourceWidth * scale - bounds.width) / 2) / scale
-    sourceY = (localY + (sourceHeight * scale - bounds.height) / 2) / scale
-  }
-  sourceX = Math.max(0, Math.min(sourceWidth - 1, sourceX))
-  sourceY = Math.max(0, Math.min(sourceHeight - 1, sourceY))
-
-  try {
-    const canvas = document.createElement('canvas')
-    canvas.width = 1
-    canvas.height = 1
-    const context = canvas.getContext('2d', { willReadFrequently: true })
-    if (!context) return null
-    context.drawImage(element, Math.floor(sourceX), Math.floor(sourceY), 1, 1, 0, 0, 1, 1)
-    const [red, green, blue, alpha] = context.getImageData(0, 0, 1, 1).data
-    return alpha < 24 ? null : getSrgbLuminance(red, green, blue)
-  } catch {
-    return null
-  }
-}
-
-function samplePageBackground(x, y) {
-  const heroSample = sampleHeroBackground(x, y)
-  if (heroSample !== null) return heroSample
-
-  for (const element of document.elementsFromPoint(x, y)) {
-    if (navRef.value?.contains(element) || element === document.documentElement) continue
-    if (element instanceof HTMLImageElement || element instanceof HTMLVideoElement) {
-      const mediaSample = sampleMediaBackground(element, x, y)
-      if (mediaSample !== null) return mediaSample
-    }
-    const background = parseBackgroundColor(window.getComputedStyle(element).backgroundColor)
-    if (background?.alpha >= .12) {
-      const luminance = getSrgbLuminance(background.red, background.green, background.blue)
-      return luminance * background.alpha + 255 * (1 - background.alpha)
-    }
-  }
-  return 255
-}
-
-async function updateHeroTone() {
-  const requestId = ++heroToneRequest
-  const source = heroImageSource.value
-  if (!source) {
-    navToneImage = null
-    navToneImageSource = ''
-    heroIsDark.value = false
-    scheduleNavToneUpdate()
-    return
-  }
-  try {
-    if (navToneImageSource !== source) {
-      navToneImage = null
-      navToneImageSource = source
-    }
-    const image = navToneImage || await loadToneImage(source)
-    if (requestId !== heroToneRequest) return
-    navToneImage = image
-    const bounds = infoBannerRef.value?.getBoundingClientRect()
-    const targetRatio = bounds?.width && bounds?.height ? bounds.width / bounds.height : 16 / 5
-    const sourceRatio = image.naturalWidth / image.naturalHeight
-    let sourceX = 0
-    let sourceY = 0
-    let sourceWidth = image.naturalWidth
-    let sourceHeight = image.naturalHeight
-    if (sourceRatio > targetRatio) {
-      sourceWidth = image.naturalHeight * targetRatio
-      sourceX = (image.naturalWidth - sourceWidth) / 2
-    } else {
-      sourceHeight = image.naturalWidth / targetRatio
-      sourceY = (image.naturalHeight - sourceHeight) / 2
-    }
-    const canvas = document.createElement('canvas')
-    canvas.width = 48
-    canvas.height = 48
-    const context = canvas.getContext('2d', { willReadFrequently: true })
-    if (!context) return
-    context.drawImage(
-      image,
-      sourceX,
-      sourceY,
-      sourceWidth,
-      sourceHeight,
-      0,
-      0,
-      canvas.width,
-      canvas.height,
-    )
-    const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data
-    let luminance = 0
-    let weight = 0
-    for (let index = 0; index < pixels.length; index += 4) {
-      const alpha = pixels[index + 3] / 255
-      if (!alpha) continue
-      luminance += (
-        .2126 * linearColorChannel(pixels[index])
-        + .7152 * linearColorChannel(pixels[index + 1])
-        + .0722 * linearColorChannel(pixels[index + 2])
-      ) * alpha
-      weight += alpha
-    }
-    const imageLuminance = weight ? luminance / weight : 1
-    const filteredLuminance = imageLuminance * .72 + .28
-    if (requestId === heroToneRequest) {
-      heroIsDark.value = filteredLuminance < .56
-      scheduleNavToneUpdate()
-    }
-  } catch {
-    if (requestId === heroToneRequest) {
-      navToneImage = null
-      heroIsDark.value = false
-      scheduleNavToneUpdate()
-    }
-  }
-}
-
-function updateNavTone() {
-  navToneFrame = null
-  const controls = window.matchMedia('(max-width: 640px)').matches
-    ? [navRef.value?.querySelector('.nav-logo'), navRef.value?.querySelector('.nav-mobile-trigger')]
-    : [navRef.value?.querySelector('.nav-logo'), tabContainerRef.value]
-  const samplePoints = controls
-    .filter(Boolean)
-    .flatMap((element) => {
-      const bounds = element.getBoundingClientRect()
-      return [.25, .5, .75].map(horizontalPosition => [
-        bounds.left + bounds.width * horizontalPosition,
-        bounds.top + bounds.height * .5,
-      ])
-    })
-  const samples = samplePoints.map(([x, y]) => samplePageBackground(x, y))
-  if (!samples.length) {
-    navOnDarkBackground.value = false
-    return
-  }
-  const darkSamples = samples.filter(luminance => luminance < 126).length
-  const averageLuminance = samples.reduce((sum, luminance) => sum + luminance, 0) / samples.length
-  navOnDarkBackground.value = darkSamples >= Math.ceil(samples.length * .45) || averageLuminance < 136
-}
-
-function scheduleNavToneUpdate() {
-  if (navToneFrame !== null) return
-  navToneFrame = window.requestAnimationFrame(updateNavTone)
-}
-
-function emailTextStyle(value) {
-  const email = String(value || '')
-  if (!email) return {}
-  try {
-    emailMeasureCanvas ||= document.createElement('canvas')
-    const context = emailMeasureCanvas.getContext('2d')
-    if (!context) return {}
-    const baseSize = 14
-    context.font = `500 ${baseSize}px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`
-    const measuredWidth = context.measureText(email).width
-    const fittedSize = Math.max(8, Math.min(baseSize, baseSize * 138 / measuredWidth))
-    return {
-      fontSize: `${fittedSize.toFixed(2)}px`,
-      letterSpacing: fittedSize < 10 ? '-0.015em' : undefined,
-    }
-  } catch {
-    return { fontSize: email.length > 18 ? '12px' : '14px' }
-  }
-}
 
 const tabHref = (tab) => tabPath(lang.value, tab)
 function navigate(event, href) {
@@ -560,14 +199,6 @@ function handleRichTextLink(event) {
   if (link) navigate(event, link.getAttribute('href'))
 }
 
-function updateGlow(event, size) {
-  const panel = event.currentTarget
-  const rect = panel.getBoundingClientRect()
-  panel.style.setProperty('--glow-size', `${size}px`)
-  panel.style.setProperty('--glow-x', `${event.clientX - rect.left}px`)
-  panel.style.setProperty('--glow-y', `${event.clientY - rect.top}px`)
-}
-
 function updateActivePill(animate = true) {
   const container = tabContainerRef.value
   if (!container || window.matchMedia('(max-width: 640px)').matches) return
@@ -581,7 +212,6 @@ function updateActivePill(animate = true) {
   const containerRect = container.getBoundingClientRect()
   if (tabRect.width <= 0 || containerRect.width <= 0) return
   const nextPillX = tabRect.left - containerRect.left
-  if (lastPillX !== null && nextPillX !== lastPillX) pillDirection.value = nextPillX > lastPillX ? 'forward' : 'backward'
   activeIndicatorStyle.value = {
     width: `${tabRect.width}px`,
     opacity: 1,
@@ -607,8 +237,6 @@ function handleKeydown(event) { if (event.key === 'Escape') mobileOpen.value = f
 function handleResize() {
   if (!window.matchMedia('(max-width: 640px)').matches) mobileOpen.value = false
   updateActivePill(false)
-  scheduleNavToneUpdate()
-  if (selectedTab.value?.is_home) updateHeroTone()
 }
 
 function isCollapsibleSection(section, index) {
@@ -663,35 +291,28 @@ const ProfileLinks = defineComponent({
     onBeforeUnmount(() => clearTimeout(timer))
     return () => h('div', { class: 'profile-links-area', role: 'group', 'aria-label': 'Profile links and email' }, [
       h('div', { class: 'profile-social-links' }, entries.value.map(([key, icon, label]) => h('a', {
-          class: `glass-panel glass-panel-logo profile-social-button profile-slot-${key}`,
-          href: props.site.social_links[key],
-          target: '_blank',
-          rel: 'noopener noreferrer',
-          'aria-label': label,
-          onMousemove: event => updateGlow(event, 48),
-        }, [h('span', { class: 'nav-glow', 'aria-hidden': 'true' }),
-          h(icon, { class: key === 'linkedin' || key === 'scholar' ? 'profile-line-icon' : '', size: key === 'github' ? 16 : 18, 'stroke-width': 1.75, 'aria-hidden': 'true' })]))),
+        class: `profile-social-button profile-slot-${key}`,
+        href: props.site.social_links[key],
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        'aria-label': label,
+        title: label,
+      }, [h(icon, { size: 18, 'stroke-width': 1.75, 'aria-hidden': 'true' })]))),
       props.site.email ? h('div', { class: 'profile-contact-links' }, [h('a', {
-        class: 'glass-panel glass-panel-logo profile-email-button profile-slot-email',
+        class: 'profile-email-button profile-slot-email',
         href: `mailto:${props.site.email}`,
         'aria-label': `${labels.value.email} ${props.site.email}`,
         title: props.site.email,
-        onMousemove: event => updateGlow(event, 74),
       }, [
-        h('span', { class: 'nav-glow', 'aria-hidden': 'true' }),
-        h(Mail, { size: 16, 'aria-hidden': 'true' }),
-        h('span', {
-          class: 'profile-email-text',
-          style: mounted.value ? emailTextStyle(props.site.email) : undefined,
-        }, props.site.email),
+        h(Mail, { size: 18, 'stroke-width': 1.75, 'aria-hidden': 'true' }),
+        h('span', { class: 'profile-email-text' }, props.site.email),
       ]), h('button', {
-        class: 'glass-panel glass-panel-logo profile-social-button profile-copy-button profile-slot-copy',
+        class: 'profile-social-button profile-copy-button profile-slot-copy',
         type: 'button',
         'aria-label': copied.value ? labels.value.copied : labels.value.copy,
         title: copied.value ? labels.value.copied : labels.value.copy,
         onClick: copy,
-        onMousemove: event => updateGlow(event, 48),
-      }, [h('span', { class: 'nav-glow', 'aria-hidden': 'true' }), h(copied.value ? Check : Copy, { size: 16, 'aria-hidden': 'true' })]),
+      }, [h(copied.value ? Check : Copy, { size: 18, 'stroke-width': 1.75, 'aria-hidden': 'true' })]),
       ]) : null,
     ])
   },
@@ -814,32 +435,21 @@ const CardsSection = defineComponent({
 watch([lang, () => selectedTab.value?.id], () => {
   applyMetadata()
   lastPillX = null
-  nextTick(() => {
-    updateActivePill(false)
-    scheduleNavToneUpdate()
-  })
+  nextTick(() => updateActivePill(false))
 })
 
 onMounted(() => {
-  mounted.value = true
-  document.documentElement.style.scrollbarGutter = 'auto'
-  document.body.style.overflowY = 'auto'
   applyMetadata()
   updateActivePill(false)
-  updateHeroTone()
   document.fonts?.ready.then(() => updateActivePill(false))
   window.addEventListener('resize', handleResize)
-  window.addEventListener('scroll', scheduleNavToneUpdate, { passive: true })
   document.addEventListener('click', handleRichTextLink)
   document.addEventListener('pointerdown', handleDocumentPointer)
   document.addEventListener('keydown', handleKeydown)
 })
 onBeforeUnmount(() => {
-  heroToneRequest += 1
   clearTimeout(pillAnimationTimer)
-  if (navToneFrame !== null) window.cancelAnimationFrame(navToneFrame)
   window.removeEventListener('resize', handleResize)
-  window.removeEventListener('scroll', scheduleNavToneUpdate)
   document.removeEventListener('click', handleRichTextLink)
   document.removeEventListener('pointerdown', handleDocumentPointer)
   document.removeEventListener('keydown', handleKeydown)

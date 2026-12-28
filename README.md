@@ -1,4 +1,4 @@
-# Thinker Lee · LI Xinke
+# LI Xinke · 李欣科
 
 Bilingual academic homepage ([English](https://shinke-li.github.io/) · [中文](https://shinke-li.github.io/zh/)),
 built on the LLLab personal website template from `lllab-org/lllab-platform`.
@@ -26,7 +26,7 @@ npm run preview   # serve dist/ on http://localhost:4173
 | `public/media/` | Portrait, project images, LLLab logo |
 
 In `publications.json`, list exact author names in `equal` (\*), `corresponding` (†) and `shared` (‡, OmniRoam).
-An empty `corresponding` list shows no †. Confirmed by Thinker: corresponding author of the IJCV 2025 paper;
+An empty `corresponding` list shows no †. Confirmed by the author: corresponding author of the IJCV 2025 paper;
 sole first author of PointCVaR (no \* or †). IJCAI 2025 follows the proceedings author order.
 
 ## Template
@@ -34,8 +34,10 @@ sole first author of PointCVaR (no \* or †). IJCAI 2025 follows the proceeding
 - `src/PersonalWebsiteView.vue` is ported from `public-frontend/src/views/PersonalWebsiteView.vue`.
   The platform API, preview and tracking code is replaced by the static document and two language routes.
   Added: language switch, hero name and status lines, paper anchors, multiple images per entry.
-- `src/styles/personal.css` (that view's style block) and `src/styles/main.css` are unchanged copies.
-  Local additions belong in `src/styles/site.css`.
+  Removed: the blurred portrait banner and the background sampling that recoloured controls over it.
+- `src/styles/personal.css` started as that view's style block and is now a light, high-contrast version.
+  Navigation, hero, sections and footer share `.personal-wrapper` (`--page-max`, `--page-gutter`).
+- `src/styles/main.css` is an unchanged copy; smaller additions are in `src/styles/site.css`.
 - Fonts are the template's families, self-hosted through Fontsource.
 
 ## Images

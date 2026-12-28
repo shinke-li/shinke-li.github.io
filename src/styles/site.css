@@ -1,35 +1,8 @@
-/* Additions on top of the LLLab personal website styles (personal.css is kept verbatim):
-   language switch, hero name and status lines, anchors and Chinese type. */
+/* Additions on top of the template styles: Chinese type, superscripts and anchors. */
 .personal-site { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC Variable", "PingFang SC", "Microsoft YaHei", sans-serif; }
 .personal-site h1, .personal-site h2, .personal-site h3, .personal-site h4, .personal-site h5 { font-family: Quicksand, "Noto Sans SC Variable", "PingFang SC", "Microsoft YaHei", sans-serif; }
-
-.nav-language { position: relative; display: flex; width: 48px; height: 48px; flex: 0 0 48px; align-items: center; justify-content: center; overflow: hidden; border-radius: 50%; font-size: 13px; font-weight: 600; text-decoration: none; transition: color 300ms ease; }
-.personal-site .nav-language, .personal-site .nav-language:hover { height: 48px; color: rgba(0,0,0,.7); }
-.personal-site .nav-language:hover { color: #000; }
-.personal-site .site-navbar.nav-on-dark .nav-language { color: rgba(255,255,255,.9); }
-.nav-language__text { position: relative; z-index: 2; }
-
-.profile-alias { display: inline-block; margin-left: .35em; font-size: .52em; font-weight: 500; opacity: .82; white-space: nowrap; }
-.profile-copy .profile-status { margin: .75rem 0 0; font-size: 15px; line-height: 1.65; opacity: .9; }
-.profile-copy .profile-links-area { margin-top: 1.75rem; }
 
 /* Tailwind preflight already raises <sup>; without this it is raised twice. */
 .research-authors sup { top: 0; }
 
 .research-card[id] { scroll-margin-top: 96px; }
-.research-media { flex-direction: column; justify-content: center; gap: 8px; }
-.card-meta small { font-size: .875em; }
-
-@media (min-width: 641px) and (max-width: 760px) {
-  .nav-layout { gap: 10px; }
-  .nav-tabs-panel .nav-link { padding: 0 12px; }
-}
-
-@media (max-width: 992px) {
-  .profile-alias { margin-left: 0; display: block; margin-top: .25rem; }
-  .news-date { align-items: baseline; }
-}
-
-@media (max-width: 640px) {
-  .personal-site .nav-layout { gap: 12px; }
-}
