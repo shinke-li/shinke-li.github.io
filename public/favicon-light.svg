@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1226" height="1226" viewBox="0 0 1226 1226" role="img" aria-labelledby="title">
+  <title id="title">LLLab logo — symmetric black</title>
+  <g fill="#000000">
+    <path d="M159 351H191V843H1067V875H159Z"/>
+    <path d="M255 255H287V939H971V971H255Z"/>
+    <path d="M351 159H383V1035H875V1067H351Z"/>
+  </g>
+</svg>

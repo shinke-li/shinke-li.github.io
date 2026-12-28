@@ -1,0 +1,97 @@
+[
+  {
+    "date": "2026-03-01",
+    "en": "A corresponding-authored paper, “<a href='https://yuheng.ink/project-page/omniroam/'>OmniRoam: World Wandering via Long-Horizon Panoramic Video Generation</a>”, was accepted by SIGGRAPH 2026. Code is on <a href='https://github.com/yuhengliu02/OmniRoam'>GitHub</a>.",
+    "zh": "通讯作者论文“<a href='https://yuheng.ink/project-page/omniroam/'>OmniRoam: World Wandering via Long-Horizon Panoramic Video Generation</a>”被 SIGGRAPH 2026 接收。代码已在 <a href='https://github.com/yuhengliu02/OmniRoam'>GitHub</a> 公开。"
+  },
+  {
+    "date": "2026-01-22",
+    "en": "A corresponding-authored paper, “<a href='https://cilix-ai.github.io/gs-embedding-page/'>Learning Unified Representation of 3D Gaussian Splatting</a>”, was accepted by ICLR 2026. Code is on <a href='https://github.com/cilix-ai/gs-embedding'>GitHub</a>.",
+    "zh": "通讯作者论文“<a href='https://cilix-ai.github.io/gs-embedding-page/'>Learning Unified Representation of 3D Gaussian Splatting</a>”被 ICLR 2026 接收。代码已在 <a href='https://github.com/cilix-ai/gs-embedding'>GitHub</a> 公开。"
+  },
+  {
+    "date": "2025-10-20",
+    "en": "A corresponding-authored paper, “<a href='https://arxiv.org/abs/2503.07152'>Controllable 3D Outdoor Scene Generation via Scene Graphs</a>”, was presented at ICCV 2025. <a href='https://yuheng.ink/project-page/control-3d-scene/'>Project page</a>",
+    "zh": "通讯作者论文“<a href='https://arxiv.org/abs/2503.07152'>Controllable 3D Outdoor Scene Generation via Scene Graphs</a>”在 ICCV 2025 发表。<a href='https://yuheng.ink/project-page/control-3d-scene/'>项目主页</a>"
+  },
+  {
+    "date": "2025-05-03",
+    "en": "A journal paper, “<a href='https://arxiv.org/abs/2301.13565'>Learning Against Distributional Uncertainty: On the Trade-off Between Robustness and Specificity</a>”, was accepted by the IEEE Journal of Selected Topics in Signal Processing.",
+    "zh": "期刊论文“<a href='https://arxiv.org/abs/2301.13565'>Learning Against Distributional Uncertainty: On the Trade-off Between Robustness and Specificity</a>”被 IEEE Journal of Selected Topics in Signal Processing 接收。"
+  },
+  {
+    "date": "2025-04-30",
+    "en": "A corresponding-authored paper, “<a href='https://arxiv.org/abs/2408.12062'>Enhancing Sampling Protocol for Point Cloud Classification Against Corruptions</a>”, was accepted by IJCAI 2025.",
+    "zh": "通讯作者论文“<a href='https://arxiv.org/abs/2408.12062'>Enhancing Sampling Protocol for Point Cloud Classification Against Corruptions</a>”被 IJCAI 2025 接收。"
+  },
+  {
+    "date": "2025-03-07",
+    "en": "A corresponding-authored journal paper, “<a href='https://doi.org/10.1007/s11263-025-02387-6'>Deep Hierarchical Learning for 3D Semantic Segmentation</a>”, was accepted by the International Journal of Computer Vision.",
+    "zh": "通讯作者期刊论文“<a href='https://doi.org/10.1007/s11263-025-02387-6'>Deep Hierarchical Learning for 3D Semantic Segmentation</a>”被 International Journal of Computer Vision 接收。"
+  },
+  {
+    "date": "2024-07-28",
+    "en": "A co-first-authored paper, “<a href='https://arxiv.org/abs/2311.12085'>Pyramid Diffusion for Fine 3D Large Scene Generation</a>”, was accepted by ECCV 2024 as an oral presentation. Code is on <a href='https://github.com/yuhengliu02/pyramid-discrete-diffusion'>GitHub</a>.",
+    "zh": "共同第一作者论文“<a href='https://arxiv.org/abs/2311.12085'>Pyramid Diffusion for Fine 3D Large Scene Generation</a>”被 ECCV 2024 接收并入选口头报告。代码已在 <a href='https://github.com/yuhengliu02/pyramid-discrete-diffusion'>GitHub</a> 公开。"
+  },
+  {
+    "date": "2024-02-25",
+    "en": "“<a href='https://arxiv.org/abs/2307.10875'>PointCVaR: Risk-optimized Outlier Removal for Robust 3D Point Cloud Classification</a>” was selected as an oral presentation at AAAI 2024. Code is on <a href='https://github.com/shinke-li/pointcvar'>GitHub</a>.",
+    "zh": "论文“<a href='https://arxiv.org/abs/2307.10875'>PointCVaR: Risk-optimized Outlier Removal for Robust 3D Point Cloud Classification</a>”入选 AAAI 2024 口头报告。代码已在 <a href='https://github.com/shinke-li/pointcvar'>GitHub</a> 公开。"
+  },
+  {
+    "date": "2023-12-09",
+    "en": "A first-authored paper, “<a href='https://arxiv.org/abs/2307.10875'>PointCVaR: Risk-optimized Outlier Removal for Robust 3D Point Cloud Classification</a>”, was accepted by AAAI 2024.",
+    "zh": "第一作者论文“<a href='https://arxiv.org/abs/2307.10875'>PointCVaR: Risk-optimized Outlier Removal for Robust 3D Point Cloud Classification</a>”被 AAAI 2024 接收。"
+  },
+  {
+    "date": "2023-12-02",
+    "en": "A co-first-authored paper, “<a href='https://doi.org/10.1109/TITS.2023.3331901'>A Railway Accident Prevention System Using an Intelligent Pilot Vehicle</a>”, was accepted by IEEE T-ITS.",
+    "zh": "共同第一作者论文“<a href='https://doi.org/10.1109/TITS.2023.3331901'>A Railway Accident Prevention System Using an Intelligent Pilot Vehicle</a>”被 IEEE T-ITS 接收。"
+  },
+  {
+    "date": "2022-06-23",
+    "en": "Attended CVPR 2022 in person in New Orleans.",
+    "zh": "赴美国新奥尔良参加 CVPR 2022 线下会议。"
+  },
+  {
+    "date": "2022-04-16",
+    "en": "A first-authored paper, “<a href='https://openaccess.thecvf.com/content/CVPR2022/html/Li_Primitive3D_3D_Object_Dataset_Synthesis_From_Randomly_Assembled_Primitives_CVPR_2022_paper.html'>Primitive3D: 3D Object Dataset Synthesis From Randomly Assembled Primitives</a>”, was accepted by CVPR 2022.",
+    "zh": "第一作者论文“<a href='https://openaccess.thecvf.com/content/CVPR2022/html/Li_Primitive3D_3D_Object_Dataset_Synthesis_From_Randomly_Assembled_Primitives_CVPR_2022_paper.html'>Primitive3D: 3D Object Dataset Synthesis From Randomly Assembled Primitives</a>”被 CVPR 2022 接收。"
+  },
+  {
+    "date": "2021-09-28",
+    "en": "A paper, “<a href='https://proceedings.neurips.cc/paper/2021/hash/a3048e47310d6efaa4b1eaf55227bc92-Abstract.html'>Directed Graph Contrastive Learning</a>”, was accepted by NeurIPS 2021.",
+    "zh": "论文“<a href='https://proceedings.neurips.cc/paper/2021/hash/a3048e47310d6efaa4b1eaf55227bc92-Abstract.html'>Directed Graph Contrastive Learning</a>”被 NeurIPS 2021 接收。"
+  },
+  {
+    "date": "2021-07-22",
+    "en": "A first-authored paper, “<a href='https://arxiv.org/abs/2103.16074'>PointBA: Towards Backdoor Attacks in 3D Point Cloud</a>”, was accepted by ICCV 2021.",
+    "zh": "第一作者论文“<a href='https://arxiv.org/abs/2103.16074'>PointBA: Towards Backdoor Attacks in 3D Point Cloud</a>”被 ICCV 2021 接收。"
+  },
+  {
+    "date": "2021-07-03",
+    "en": "A <a href='https://github.com/Yuqing-Liao/reproduce-campus3d'>reproducibility paper</a> was accepted by ACM Multimedia 2021.",
+    "zh": "一篇<a href='https://github.com/Yuqing-Liao/reproduce-campus3d'>复现论文</a>被 ACM Multimedia 2021 接收。"
+  },
+  {
+    "date": "2020-09-26",
+    "en": "A paper, “<a href='https://proceedings.neurips.cc/paper/2020/hash/cffb6e2288a630c2a787a64ccc67097c-Abstract.html'>Digraph Inception Convolutional Networks</a>”, was accepted by NeurIPS 2020.",
+    "zh": "论文“<a href='https://proceedings.neurips.cc/paper/2020/hash/cffb6e2288a630c2a787a64ccc67097c-Abstract.html'>Digraph Inception Convolutional Networks</a>”被 NeurIPS 2020 接收。"
+  },
+  {
+    "date": "2020-08-06",
+    "en": "Campus3D was released publicly in its <a href='https://github.com/shinke-li/Campus3D'>project repository</a>.",
+    "zh": "Campus3D 正式对外发布，见<a href='https://github.com/shinke-li/Campus3D'>项目仓库</a>。"
+  },
+  {
+    "date": "2020-07-26",
+    "en": "A first-authored paper, “<a href='https://arxiv.org/abs/2008.04968'>Campus3D: A Photogrammetry Point Cloud Benchmark for Hierarchical Understanding of Outdoor Scene</a>”, was accepted by ACM Multimedia 2020 as an oral presentation.",
+    "zh": "第一作者论文“<a href='https://arxiv.org/abs/2008.04968'>Campus3D: A Photogrammetry Point Cloud Benchmark for Hierarchical Understanding of Outdoor Scene</a>”被 ACM Multimedia 2020 接收并入选口头报告。"
+  },
+  {
+    "date": "2020-03-16",
+    "en": "The Campus3D dataset was constructed.",
+    "zh": "Campus3D 数据集构建完成。"
+  }
+]

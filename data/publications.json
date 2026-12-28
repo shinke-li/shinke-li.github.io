@@ -1,0 +1,643 @@
+[
+  {
+    "year": 2026,
+    "title": "Scene-to-Scene Translation in 3D with Video Generative Priors",
+    "authors": [
+      "Yuheng Liu",
+      "Xinke Li",
+      "Lingxiao Li",
+      "Ning Yu",
+      "Xiaohui Xie",
+      "Paul Debevec",
+      "Roshni Cooper",
+      "Yiwei Zhao"
+    ],
+    "venue": "arXiv",
+    "links": {
+      "Paper": "https://arxiv.org/abs/2612.36757",
+      "Project": "https://yuheng.ink/project-page/scene-to-scene/"
+    },
+    "status": "verified",
+    "equal": [],
+    "corresponding": [
+      "Xinke Li",
+      "Yiwei Zhao"
+    ],
+    "shared": []
+  },
+  {
+    "year": 2026,
+    "title": "LLScenes: A Dataset of High-Fidelity 3D Scenes Modeled Agentically from Real-World Scans",
+    "authors": [
+      "Yuheng Liu",
+      "Yuelin Xin",
+      "Baihan Yang",
+      "Chen Wang",
+      "Xin Lin",
+      "Tiexin Li",
+      "Xinke Li"
+    ],
+    "venue": "LLLab Technical Report",
+    "links": {
+      "Paper": "https://arxiv.org/abs/2612.34577",
+      "Project": "https://lllab.org/project/llscenes",
+      "Code": "https://github.com/lllab-org/llscenes",
+      "Data": "https://huggingface.co/datasets/lllab/LLScenes"
+    },
+    "status": "verified",
+    "equal": [
+      "Yuheng Liu",
+      "Yuelin Xin"
+    ],
+    "corresponding": [],
+    "shared": []
+  },
+  {
+    "year": 2026,
+    "title": "SceneWright: Benchmarking Coding Agents on Multi-View Procedural 3D Modeling of Outdoor Scenes",
+    "authors": [
+      "Yuning Zhang",
+      "Haotian Chen",
+      "Yangmiao Zhang",
+      "Tiexin Li",
+      "Yuanbin Zhu",
+      "Xiaosong Gao",
+      "Binxuan Hu",
+      "Linxi Yu",
+      "Weikai Huang",
+      "Xinke Li"
+    ],
+    "venue": "arXiv",
+    "links": {
+      "Paper": "https://arxiv.org/abs/2611.40692"
+    },
+    "status": "verified",
+    "equal": [
+      "Yuning Zhang",
+      "Haotian Chen",
+      "Yangmiao Zhang"
+    ],
+    "corresponding": [
+      "Xinke Li"
+    ],
+    "shared": []
+  },
+  {
+    "year": 2026,
+    "title": "MathVis: Can AI Reason through Drawing? A Benchmark for Mathematical Figure Generation",
+    "authors": [
+      "Jingjing Wei",
+      "Hao Zhao",
+      "Xinke Li",
+      "Linxi Yu",
+      "Xiaosong Gao",
+      "Shanshan Xiao"
+    ],
+    "venue": "arXiv",
+    "links": {
+      "Paper": "https://arxiv.org/abs/2610.12954"
+    },
+    "status": "verified",
+    "equal": [],
+    "corresponding": [],
+    "shared": []
+  },
+  {
+    "year": 2026,
+    "title": "CMFA: Cross-model feature alignment for transferable 3D adversarial attacks",
+    "authors": [
+      "Jun Chen",
+      "Xinke Li",
+      "Chongshou Li",
+      "Tianrui Li"
+    ],
+    "venue": "Neurocomputing 694, 133880",
+    "links": {
+      "Paper": "https://doi.org/10.1016/j.neucom.2026.133880",
+      "Code": "https://github.com/chenjun0326/CMFA"
+    },
+    "status": "verified",
+    "equal": [],
+    "corresponding": [],
+    "shared": []
+  },
+  {
+    "year": 2026,
+    "title": "GaussianSelector: Lightweight Human-Guided Object Selection in 3D Gaussian Splatting with Graph Optimization",
+    "authors": [
+      "Baihan Yang",
+      "Tiexin Li",
+      "Yuheng Liu",
+      "Xin Lin",
+      "Xinke Li",
+      "Xiaohui Xie",
+      "Truong Nguyen"
+    ],
+    "venue": "AAAI 2027 (accepted)",
+    "links": {
+      "Paper": "https://arxiv.org/abs/2608.01492",
+      "Project": "https://white-yc.github.io/GaussianSelector/"
+    },
+    "status": "verified",
+    "equal": [
+      "Baihan Yang",
+      "Tiexin Li"
+    ],
+    "corresponding": [
+      "Xinke Li"
+    ],
+    "shared": []
+  },
+  {
+    "year": 2026,
+    "title": "Rethinking Gradient-based Adversarial Attacks on Point Cloud Classification",
+    "authors": [
+      "Jun Chen",
+      "Xinke Li",
+      "Mingyue Xu",
+      "Chongshou Li",
+      "Tianrui Li"
+    ],
+    "venue": "IEEE ICME",
+    "links": {
+      "Paper": "https://arxiv.org/abs/2505.21854",
+      "DOI": "https://doi.org/10.1109/icme66108.2026.11791436",
+      "Code": "https://github.com/chenjun0326/WA_SubAttack"
+    },
+    "status": "verified",
+    "equal": [
+      "Jun Chen",
+      "Xinke Li"
+    ],
+    "corresponding": [
+      "Chongshou Li"
+    ],
+    "shared": []
+  },
+  {
+    "year": 2026,
+    "title": "One World, Dual Timeline: Decoupled Spatio-Temporal Gaussian Scene Graph for 4D Cooperative Driving Reconstruction",
+    "authors": [
+      "Yulong Chen",
+      "Xiaoyun Dong",
+      "Haoyu Zhang",
+      "Zongxian Yang",
+      "Lewei Xie",
+      "Xinke Li",
+      "Yifan Zhang",
+      "Kai Wang",
+      "Jianping Wang"
+    ],
+    "venue": "NeurIPS",
+    "links": {
+      "Paper": "https://arxiv.org/abs/2605.07910"
+    },
+    "status": "verified",
+    "equal": [
+      "Yulong Chen",
+      "Xiaoyun Dong",
+      "Haoyu Zhang"
+    ],
+    "corresponding": [
+      "Xinke Li",
+      "Yifan Zhang",
+      "Kai Wang"
+    ],
+    "shared": []
+  },
+  {
+    "year": 2026,
+    "title": "OmniRoam: World Wandering via Long-Horizon Panoramic Video Generation",
+    "authors": [
+      "Yuheng Liu",
+      "Xin Lin",
+      "Xinke Li",
+      "Baihan Yang",
+      "Chen Wang",
+      "Kalyan Sunkavalli",
+      "Yannick Hold-Geoffroy",
+      "Hao Tan",
+      "Kai Zhang",
+      "Xiaohui Xie",
+      "Zifan Shi",
+      "Yiwei Hu"
+    ],
+    "venue": "SIGGRAPH",
+    "links": {
+      "Paper": "https://arxiv.org/abs/2603.30045",
+      "Project": "https://yuheng.ink/project-page/omniroam/",
+      "Code": "https://github.com/yuhengliu02/OmniRoam"
+    },
+    "status": "verified",
+    "equal": [],
+    "corresponding": [
+      "Xinke Li"
+    ],
+    "shared": [
+      "Xiaohui Xie",
+      "Zifan Shi",
+      "Yiwei Hu"
+    ]
+  },
+  {
+    "year": 2026,
+    "title": "Learning Unified Representation of 3D Gaussian Splatting",
+    "authors": [
+      "Yuelin Xin",
+      "Yuheng Liu",
+      "Xiaohui Xie",
+      "Xinke Li"
+    ],
+    "venue": "ICLR",
+    "links": {
+      "Paper": "https://arxiv.org/abs/2509.22917",
+      "Project": "https://cilix-ai.github.io/gs-embedding-page/",
+      "Code": "https://github.com/cilix-ai/gs-embedding"
+    },
+    "status": "verified",
+    "equal": [],
+    "corresponding": [
+      "Xinke Li"
+    ],
+    "shared": []
+  },
+  {
+    "year": 2026,
+    "title": "Causal Self-Supervised Pretrained Frontend With Predictive Patterns for Speech Separation",
+    "authors": [
+      "Wupeng Wang",
+      "Zexu Pan",
+      "Xinke Li",
+      "Shuai Wang",
+      "Haizhou Li"
+    ],
+    "venue": "IEEE Transactions on Audio, Speech and Language Processing 34, 311–323",
+    "links": {
+      "Paper": "https://doi.org/10.1109/taslpro.2025.3640969",
+      "arXiv": "https://arxiv.org/abs/2504.02302",
+      "Code": "https://github.com/Wufan0Willan/CSP"
+    },
+    "status": "verified",
+    "equal": [],
+    "corresponding": [],
+    "shared": []
+  },
+  {
+    "year": 2026,
+    "title": "Data-Chain Backdoor: Do You Trust Diffusion Models as Generative Data Supplier?",
+    "authors": [
+      "Junchi Lu",
+      "Xinke Li",
+      "Yuheng Liu",
+      "Qi Alfred Chen"
+    ],
+    "venue": "arXiv (Dec 2025, v2 Feb 2026)",
+    "links": {
+      "Paper": "https://arxiv.org/abs/2512.15769"
+    },
+    "status": "verified",
+    "equal": [],
+    "corresponding": [
+      "Xinke Li"
+    ],
+    "shared": []
+  },
+  {
+    "year": 2025,
+    "title": "Controllable 3D Outdoor Scene Generation via Scene Graphs",
+    "authors": [
+      "Yuheng Liu",
+      "Xinke Li",
+      "Yuning Zhang",
+      "Lu Qi",
+      "Xin Li",
+      "Wenping Wang",
+      "Chongshou Li",
+      "Xueting Li",
+      "Ming-Hsuan Yang"
+    ],
+    "venue": "ICCV",
+    "links": {
+      "Paper": "https://arxiv.org/abs/2503.07152",
+      "CVF": "https://openaccess.thecvf.com/content/ICCV2025/papers/Liu_Controllable_3D_Outdoor_Scene_Generation_via_Scene_Graphs_ICCV_2025_paper.pdf",
+      "Project": "https://yuheng.ink/project-page/control-3d-scene/"
+    },
+    "status": "verified",
+    "equal": [
+      "Xueting Li",
+      "Ming-Hsuan Yang"
+    ],
+    "corresponding": [
+      "Xinke Li"
+    ],
+    "shared": []
+  },
+  {
+    "year": 2025,
+    "title": "Ignoring Directionality Leads to Compromised Graph Neural Network Explanations",
+    "authors": [
+      "Changsheng Sun",
+      "Xinke Li",
+      "Jin Song Dong"
+    ],
+    "venue": "IEEE SPW",
+    "links": {
+      "Paper": "https://doi.org/10.1109/spw67851.2025.00032",
+      "arXiv": "https://arxiv.org/abs/2506.04608"
+    },
+    "status": "verified",
+    "equal": [],
+    "corresponding": [],
+    "shared": []
+  },
+  {
+    "year": 2025,
+    "title": "Learning Against Distributional Uncertainty: On the Trade-off Between Robustness and Specificity",
+    "authors": [
+      "Shixiong Wang",
+      "Haowei Wang",
+      "Xinke Li",
+      "Jean Honorio"
+    ],
+    "venue": "IEEE JSTSP 19(7), 1420–1435",
+    "links": {
+      "Paper": "https://arxiv.org/abs/2301.13565",
+      "Code": "https://github.com/Spratm-Asleaf/Robustness-Specificity"
+    },
+    "status": "verified",
+    "equal": [],
+    "corresponding": [
+      "Haowei Wang"
+    ],
+    "shared": []
+  },
+  {
+    "year": 2025,
+    "title": "Enhancing Sampling Protocol for Point Cloud Classification Against Corruptions",
+    "authors": [
+      "Chongshou Li",
+      "Pin Tang",
+      "Tianrui Li",
+      "Yuheng Liu",
+      "Xinke Li"
+    ],
+    "venue": "IJCAI",
+    "links": {
+      "Paper": "https://www.ijcai.org/proceedings/2025/0048.pdf",
+      "arXiv": "https://arxiv.org/abs/2408.12062"
+    },
+    "status": "verified",
+    "equal": [],
+    "corresponding": [
+      "Xinke Li"
+    ],
+    "shared": []
+  },
+  {
+    "year": 2025,
+    "title": "Deep Hierarchical Learning for 3D Semantic Segmentation",
+    "authors": [
+      "Chongshou Li",
+      "Yuheng Liu",
+      "Xinke Li",
+      "Yuning Zhang",
+      "Tianrui Li",
+      "Junsong Yuan"
+    ],
+    "venue": "IJCV 133(7), 4420–4441",
+    "links": {
+      "Paper": "https://doi.org/10.1007/s11263-025-02387-6"
+    },
+    "status": "verified",
+    "equal": [],
+    "corresponding": [
+      "Xinke Li"
+    ],
+    "shared": []
+  },
+  {
+    "year": 2024,
+    "title": "Speech Separation with Pretrained Frontend to Minimize Domain Mismatch",
+    "authors": [
+      "Wupeng Wang",
+      "Zexu Pan",
+      "Xinke Li",
+      "Shuai Wang",
+      "Haizhou Li"
+    ],
+    "venue": "IEEE/ACM TASLP 32, 4184–4198",
+    "links": {
+      "Paper": "https://doi.org/10.1109/taslp.2024.3446242",
+      "arXiv": "https://arxiv.org/abs/2411.03085"
+    },
+    "status": "verified",
+    "equal": [],
+    "corresponding": [
+      "Shuai Wang"
+    ],
+    "shared": []
+  },
+  {
+    "year": 2024,
+    "title": "Pyramid Diffusion for Fine 3D Large Scene Generation",
+    "authors": [
+      "Yuheng Liu",
+      "Xinke Li",
+      "Xueting Li",
+      "Lu Qi",
+      "Chongshou Li",
+      "Ming-Hsuan Yang"
+    ],
+    "venue": "ECCV · Oral",
+    "links": {
+      "Paper": "https://arxiv.org/abs/2311.12085",
+      "Springer": "https://link.springer.com/chapter/10.1007/978-3-031-72890-7_5",
+      "Project": "https://yuheng.ink/project-page/pyramid-discrete-diffusion",
+      "Code": "https://github.com/yuhengliu02/pyramid-discrete-diffusion"
+    },
+    "status": "verified",
+    "equal": [
+      "Yuheng Liu",
+      "Xinke Li"
+    ],
+    "corresponding": [
+      "Lu Qi"
+    ],
+    "shared": []
+  },
+  {
+    "year": 2024,
+    "title": "PointCVaR: Risk-optimized Outlier Removal for Robust 3D Point Cloud Classification",
+    "authors": [
+      "Xinke Li",
+      "Junchi Lu",
+      "Henghui Ding",
+      "Changsheng Sun",
+      "Joey Tianyi Zhou",
+      "Chee Yeow Meng"
+    ],
+    "venue": "AAAI · Oral",
+    "links": {
+      "Paper": "https://arxiv.org/abs/2307.10875",
+      "Code": "https://github.com/shinke-li/pointcvar"
+    },
+    "status": "verified",
+    "equal": [],
+    "corresponding": [],
+    "shared": []
+  },
+  {
+    "year": 2023,
+    "title": "A Railway Accident Prevention System Using an Intelligent Pilot Vehicle",
+    "authors": [
+      "Shixiong Wang",
+      "Xinke Li",
+      "Zhirui Chen",
+      "Yang Liu"
+    ],
+    "venue": "IEEE T-ITS · Online first",
+    "links": {
+      "Paper": "https://doi.org/10.1109/TITS.2023.3331901"
+    },
+    "status": "unverified",
+    "equal": [
+      "Shixiong Wang",
+      "Xinke Li"
+    ],
+    "corresponding": [],
+    "shared": []
+  },
+  {
+    "year": 2022,
+    "title": "Primitive3D: 3D Object Dataset Synthesis From Randomly Assembled Primitives",
+    "authors": [
+      "Xinke Li",
+      "Henghui Ding",
+      "Zekun Tong",
+      "Yuwei Wu",
+      "Yeow Meng Chee"
+    ],
+    "venue": "CVPR",
+    "links": {
+      "Paper": "https://openaccess.thecvf.com/content/CVPR2022/papers/Li_Primitive3D_3D_Object_Dataset_Synthesis_From_Randomly_Assembled_Primitives_CVPR_2022_paper.pdf",
+      "Code": "https://github.com/shinke-li/Primtive3D"
+    },
+    "status": "unverified",
+    "equal": [],
+    "corresponding": [],
+    "shared": [],
+    "legacy": "primitive3d"
+  },
+  {
+    "year": 2021,
+    "title": "Reproducibility Companion Paper: Campus3D: A Photogrammetry Point Cloud Benchmark for Outdoor Scene Hierarchical Understanding",
+    "authors": [
+      "Yuqing Liao",
+      "Xinke Li",
+      "Zekun Tong",
+      "Yabang Zhao",
+      "Andrew Lim",
+      "Zhenzhong Kuang",
+      "Cise Midoglu"
+    ],
+    "venue": "ACM Multimedia",
+    "links": {
+      "Paper": "https://doi.org/10.1145/3474085.3477934",
+      "Code": "https://github.com/Yuqing-Liao/reproduce-campus3d"
+    },
+    "status": "unverified",
+    "equal": [],
+    "corresponding": [],
+    "shared": []
+  },
+  {
+    "year": 2021,
+    "title": "PointBA: Towards Backdoor Attacks in 3D Point Cloud",
+    "authors": [
+      "Xinke Li",
+      "Zhirui Chen",
+      "Yue Zhao",
+      "Zekun Tong",
+      "Yabang Zhao",
+      "Andrew Lim",
+      "Joey Tianyi Zhou"
+    ],
+    "venue": "ICCV",
+    "links": {
+      "Paper": "https://arxiv.org/pdf/2103.16074"
+    },
+    "status": "unverified",
+    "equal": [],
+    "corresponding": [],
+    "shared": [],
+    "legacy": "pointba"
+  },
+  {
+    "year": 2021,
+    "title": "Directed Graph Contrastive Learning",
+    "authors": [
+      "Zekun Tong",
+      "Yuxuan Liang",
+      "Henghui Ding",
+      "Yongxing Dai",
+      "Xinke Li",
+      "Changhu Wang"
+    ],
+    "venue": "NeurIPS",
+    "links": {
+      "Paper": "https://proceedings.neurips.cc/paper/2021/file/a3048e47310d6efaa4b1eaf55227bc92-Paper.pdf",
+      "Code": "https://github.com/flyingtango/DiGCL"
+    },
+    "status": "unverified",
+    "equal": [],
+    "corresponding": [],
+    "shared": [],
+    "legacy": "dgcl"
+  },
+  {
+    "year": 2020,
+    "title": "Campus3D: A Photogrammetry Point Cloud Benchmark for Hierarchical Understanding of Outdoor Scene",
+    "authors": [
+      "Xinke Li",
+      "Chongshou Li",
+      "Zekun Tong",
+      "Andrew Lim",
+      "Junsong Yuan",
+      "Yuwei Wu",
+      "Jing Tang",
+      "Raymond Huang"
+    ],
+    "venue": "ACM Multimedia · Oral",
+    "links": {
+      "Paper": "https://dl.acm.org/doi/abs/10.1145/3394171.3413661",
+      "Code": "https://github.com/shinke-li/Campus3D"
+    },
+    "status": "unverified",
+    "equal": [],
+    "corresponding": [],
+    "shared": [],
+    "legacy": "campus3d"
+  },
+  {
+    "year": 2020,
+    "title": "Digraph Inception Convolutional Networks",
+    "authors": [
+      "Zekun Tong",
+      "Yuxuan Liang",
+      "Changsheng Sun",
+      "Xinke Li",
+      "David Rosenblum",
+      "Andrew Lim"
+    ],
+    "venue": "NeurIPS",
+    "links": {
+      "Paper": "https://proceedings.neurips.cc/paper/2020/file/cffb6e2288a630c2a787a64ccc67097c-Paper.pdf",
+      "Code": "https://github.com/flyingtango/DiGCN"
+    },
+    "status": "unverified",
+    "equal": [],
+    "corresponding": [],
+    "shared": [],
+    "legacy": "DICN"
+  }
+]
