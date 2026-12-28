@@ -11,14 +11,9 @@ const PRIZES = 'https://scholars.cityu.edu.hk/en/prizes/'
 const MARKS = { equal: '*', corresponding: '†', shared: '‡' }
 const ZH_LINKS = { Paper: '论文', Project: '项目', Code: '代码', Data: '数据' }
 
-// The hero portrait's four styles, in the order of `portrait_styles` in data/. Each file frames the face
-// a little differently, so `align` brings the eyes to one place and only the style changes in a cross-fade.
-const PORTRAITS = [
-  { file: 'real', align: 'translate(-0.3%, -4.2%) scale(1.034)' },
-  { file: 'soft', align: 'translate(-3.74%, -5.97%) scale(1.096)' },
-  { file: 'film', align: 'translate(-2.18%, -3.15%) scale(1.065)' },
-  { file: 'minimal', align: 'translate(-0.15%, -0.09%) scale(1.003)' },
-]
+// The hero portrait's four styles, in the order of `portrait_styles` in data/. The files share one framing,
+// with the features in the same place, so only the style changes in a cross-fade.
+const PORTRAITS = ['real', 'soft', 'film', 'minimal']
 
 const escapeHtml = value => value.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
 export const paperAnchor = paper => `paper-${paper.legacy || paper.links.Paper.split('/').pop()}`
@@ -220,7 +215,7 @@ function buildDocument(t, isZh) {
       status: t.visit,
       browser_title: t.browser_title,
       meta_description: t.meta,
-      portraits: PORTRAITS.map(({ file, align }, index) => ({ src: `/media/portrait-${file}.webp`, align, label: t.portrait_styles[index] })),
+      portraits: PORTRAITS.map((style, index) => ({ src: `/media/portrait-${style}.webp`, label: t.portrait_styles[index] })),
       // The square photograph for link previews; JPEG, since some of them cannot read WebP.
       share_image: { url: '/media/portrait.jpg', width: 800, height: 800 },
       email: 'xinkeli@cityu.edu.hk',

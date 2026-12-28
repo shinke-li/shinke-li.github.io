@@ -10,7 +10,6 @@
           :class="{ 'portrait__image--active': index === active, 'portrait__image--previous': index === previous }"
           :src="portrait.src"
           :alt="index === active ? name : ''"
-          :style="{ transform: portrait.align }"
           width="660"
           height="880"
           :loading="index === 0 ? undefined : 'lazy'"

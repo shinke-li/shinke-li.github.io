@@ -63,7 +63,8 @@ characters show in the reader's system font until `scripts/subset-fonts.py` is r
 
 ## Images
 
-`portrait-*.webp` are the four hero styles; `portrait.jpg` is the square photograph for link previews (`og:image`).
+`portrait-*.webp` are the four hero styles, 660 × 880 with the features in the same place in each (nothing in the CSS
+corrects them, so a replacement must match); `portrait.jpg` is the square photograph for link previews (`og:image`).
 `nus-*.webp` and `campus3d.webp` are animated, with fewer frames than the originals to keep them small.
 `llscenes-garden.webp` is the RGB render from the template repository. `scene-to-scene.webp` and `omniroam.webp`
 are figures from arXiv 2612.36757 and 2603.30045.

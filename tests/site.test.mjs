@@ -113,8 +113,11 @@ test('four portrait styles: one in the page, three that follow, faded by CSS', (
   }
   for (const name of ['real', 'soft', 'film', 'minimal']) {
     assert.ok(statSync(new URL(`../dist/media/portrait-${name}.webp`, import.meta.url)).size < 60_000, name)
-    assert.match(read('src/document.js'), new RegExp(`file: '${name}'`))
+    assert.match(read('src/document.js'), new RegExp(`PORTRAITS = .*'${name}'`))
   }
+  // The files are aligned with each other: no picture is moved or scaled on its own.
+  assert.ok(!/:style|transform/.test(component))
+  assert.ok(!/\.portrait__image[^{]*{[^}]*(transform|scale|translate)/.test(styles))
   assert.ok(existsSync(new URL('../dist/media/portrait.jpg', import.meta.url)))
   assert.ok(script.includes('/media/portrait-'))
   assert.match(styles, /\.portrait__image--active {[^}]*transition: opacity 1\.1s ease/)

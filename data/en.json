@@ -46,7 +46,7 @@
   "record": "My work has appeared at venues including CVPR, ICCV, ECCV, ICLR, NeurIPS, SIGGRAPH, ACM Multimedia, IJCAI, AAAI, IJCV, IEEE T-ITS and IEEE JSTSP.",
   "see_all": "See all publications",
   "portrait_next": "Show the next portrait style",
-  "portrait_styles": ["Photograph", "Soft light", "Black-and-white film", "Minimal sketch"],
+  "portrait_styles": ["Photograph", "Ink and watercolour", "Black-and-white film", "Minimal sketch"],
   "scholar_note": "Also on <a href='https://scholar.google.com/citations?user=l4LPBs0AAAAJ'>Google Scholar</a>.",
   "featured": {
     "scene": "Translating 3D scenes with video generative priors.",

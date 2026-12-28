@@ -46,7 +46,7 @@
   "record": "研究成果发表于 CVPR、ICCV、ECCV、ICLR、NeurIPS、SIGGRAPH、ACM Multimedia、IJCAI、AAAI、IJCV、IEEE T-ITS、IEEE JSTSP 等会议和期刊。",
   "see_all": "查看全部论文",
   "portrait_next": "切换到下一种头像风格",
-  "portrait_styles": ["真实", "柔和", "黑白胶片", "极简素描"],
+  "portrait_styles": ["真实", "水墨淡彩", "黑白胶片", "极简素描"],
   "scholar_note": "另见 <a href='https://scholar.google.com/citations?user=l4LPBs0AAAAJ'>Google Scholar</a>。",
   "featured": {
     "scene": "利用视频生成先验实现三维场景转换。",
