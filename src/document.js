@@ -180,7 +180,8 @@ function experienceTab(t, isZh) {
     id: 'experience', slug: 'experience', label: t.experience,
     sections: [
       { id: 'appointments', title: t.appointments, items: [
-        { title: t.role, period: `2024.07 – ${t.present}`, place: t.grap_place, links: [link(t.staff, STAFF)] },
+        { title: isZh ? '全球研究助理教授' : 'Global Research Assistant Professor', period: `2024.07 – ${t.present}`, place: t.grap_place, links: [link(t.staff, STAFF)] },
+        { title: t.cofounder_title, period: t.present, place: t.lllab_name, links: [link('LLLab', 'https://lllab.org/')] },
         { title: t.adjunct_title, period: `2024.07 – ${t.present}`, place: t.chengdu_place },
         { title: t.visiting, period: t.present, place: t.ntu },
         { title: t.fellow, period: '2023.10 – 2024.05', place: t.nus_name },
@@ -196,7 +197,12 @@ function experienceTab(t, isZh) {
         { title: t.ta, period: '2019 – 2023', place: t.isem, html: 'IE4242 · Cost Analysis and Management<br>IE5205 · Healthcare System and Analytics' },
       ] },
       { id: 'mentoring', title: t.mentoring, items: [{ title: t.mentoring_title, html: t.students }] },
-      { id: 'service', title: t.service, items: [{ title: t.service_title, html: 'ICML, IJCAI, CVPR, ECCV, NeurIPS, ICLR, AAAI, International Journal of Computer Vision (IJCV), IEEE Transactions on Information Forensics and Security (TIFS)' }] },
+      { id: 'service', title: t.service, items: [
+        { title: t.service_ac, html: 'ACM Multimedia (2027)' },
+        { title: t.service_pc, html: 'AAAI (2025, 2026, 2027), IJCAI (2023, 2024)' },
+        { title: t.service_conf, html: 'CVPR (2023, 2026), ICCV (2025), ECCV (2026), NeurIPS (2023, 2024, 2026), ICML (2024, 2025), ICLR (2024, 2027)' },
+        { title: t.service_journal, html: 'International Journal of Computer Vision (IJCV, 2026), IEEE Transactions on Image Processing (TIP, 2025–2026), IEEE Transactions on Information Forensics and Security (T-IFS, 2023), IEEE Transactions on Artificial Intelligence (TAI, 2025–2026), IEEE Transactions on Network Science and Engineering (TNSE, 2025), Pattern Recognition (2026), Robotics and Autonomous Systems (2026), IET Image Processing (2025), Scientific Reports (2026), Computational Visual Media (CVMJ, 2026), Neurocomputing (2026)' },
+      ] },
     ],
   }
 }
