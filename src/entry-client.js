@@ -1,15 +1,12 @@
 import { createWebHistory } from 'vue-router'
-// Self-hosted, so no third-party request is needed: Manrope for headings, Inter and
-// Noto Sans SC for text, JetBrains Mono for venue, year and label metadata.
-import '@fontsource/manrope/500.css'
-import '@fontsource/manrope/700.css'
-import '@fontsource/inter/400.css'
-import '@fontsource/inter/500.css'
-import '@fontsource/inter/600.css'
-import '@fontsource/jetbrains-mono/500.css'
+// Self-hosted, so no third-party request is needed. Cormorant Garamond and Noto Serif SC
+// carry names and titles, Inter and Noto Sans SC the text, JetBrains Mono dates and venues.
+import '@fontsource-variable/cormorant-garamond'
+import '@fontsource-variable/cormorant-garamond/wght-italic.css'
+import '@fontsource-variable/noto-serif-sc'
+import '@fontsource-variable/inter'
 import '@fontsource-variable/noto-sans-sc'
-import './styles/main.css'
-import './styles/personal.css'
+import '@fontsource-variable/jetbrains-mono'
 import './styles/site.css'
 import { createSite } from './app.js'
 

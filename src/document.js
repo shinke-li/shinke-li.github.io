@@ -1,5 +1,5 @@
-// Builds the document consumed by PersonalWebsiteView, using the same
-// site → tabs → sections shape as the LLLab personal website builder.
+// Turns the files in data/ into one plain document per language; the pages in
+// src/pages/ only lay it out.
 import en from '../data/en.json'
 import zh from '../data/zh.json'
 import publications from '../data/publications.json'
@@ -9,7 +9,6 @@ const STAFF = 'https://www.cityu.edu.hk/stfprofile/xinkeli.htm'
 const COURSE = 'https://www.cityu.edu.hk/catalogue/pg/202627/course/DSC5002.htm'
 const PRIZES = 'https://scholars.cityu.edu.hk/en/prizes/'
 const MARKS = { equal: '*', corresponding: '†', shared: '‡' }
-const ICONS = { Paper: 'paper', CVF: 'paper', Springer: 'link', DOI: 'link', arXiv: 'poster', Project: 'project', Code: 'code', Data: 'dataset' }
 const ZH_LINKS = { Paper: '论文', Project: '项目', Code: '代码', Data: '数据' }
 
 const escapeHtml = value => value.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
@@ -34,7 +33,7 @@ function authorsHtml(paper) {
     const label = `${escapeHtml(name)}${marks ? `<sup>${marks}</sup>` : ''}`
     return name === 'Xinke Li' ? `<strong>${label}</strong>` : label
   })
-  return `<p>${names.join(', ')}</p>`
+  return names.join(', ')
 }
 
 function paperItem(paper, isZh, extra = {}) {
@@ -46,113 +45,126 @@ function paperItem(paper, isZh, extra = {}) {
     badge,
     // Venues such as "AAAI 2027 (accepted)" already carry their own year.
     year: /\b20\d{2}\b/.test(venue.replace(/\d+–\d+/, '')) ? '' : String(paper.year),
-    actions: Object.entries(paper.links).map(([label, url]) => ({ label: (isZh && ZH_LINKS[label]) || label, url, icon: ICONS[label] || 'link' })),
+    links: Object.entries(paper.links).map(([label, url]) => ({ label: (isZh && ZH_LINKS[label]) || label, url })),
     ...extra,
   }
 }
 
+// LLScenes leads the exhibition; the other two hang below it.
 function featured(t, isZh) {
   const picks = [
-    ['Scene-to-Scene', 'scene-to-scene.webp', t.featured.scene],
-    ['OmniRoam', 'omniroam.webp', t.featured.omni],
-    ['LLScenes', 'llscenes-garden.webp', t.featured.llscenes],
+    ['LLScenes', { src: '/media/llscenes-garden.webp', width: 1536, height: 864 }, t.featured.llscenes],
+    ['Scene-to-Scene', { src: '/media/scene-to-scene.webp', width: 1200, height: 462 }, t.featured.scene],
+    ['OmniRoam', { src: '/media/omniroam.webp', width: 960, height: 482 }, t.featured.omni],
   ]
-  return picks.map(([prefix, image, description]) => paperItem(
-    publications.find(paper => paper.title.startsWith(prefix)),
-    isZh,
-    { image_url: `/media/${image}`, description },
-  ))
+  return picks.map(([prefix, image, description]) => {
+    const paper = publications.find(item => item.title.startsWith(prefix))
+    return paperItem(paper, isZh, { image, description, page: paper.links.Project })
+  })
 }
 
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const byYear = (items, yearOf) => [...new Set(items.map(yearOf))].sort((a, b) => b - a)
+  .map(year => ({ year, items: items.filter(item => yearOf(item) === year) }))
+
 function homeTab(t, isZh, prefix) {
-  const stats = [...t.stats, [publications.length, t.publications_stat]]
-  const about = [
-    ...[t.bio, t.adjunct, t.background, t.record].map(text => `<p>${text}</p>`),
-    `<div class="interests"><span class="meta-text">${t.interests_label}</span>`,
-    `<ul>${t.interests.map(item => `<li>${item}</li>`).join('')}</ul></div>`,
-    `<dl class="stats">${stats.map(([value, label]) => `<div><dt class="meta-text">${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`,
-  ].join('')
-  const more = { label: t.see_all.replace('{count}', publications.length), url: `${prefix}/publications/` }
+  const entries = news.map(item => ({
+    date: item.date.slice(0, 7),
+    month: isZh ? `${Number(item.date.slice(5, 7))} 月` : MONTHS[item.date.slice(5, 7) - 1],
+    html: item[isZh ? 'zh' : 'en'],
+  })).sort((a, b) => b.date.localeCompare(a.date))
   return {
     id: 'home', slug: 'home', label: t.home, is_home: true,
-    sections: [
-      { id: 'about', type: 'rich_text', title: t.about, content_html: about },
-      { id: 'works', type: 'works', title: t.works, more, items: featured(t, isZh) },
-      { id: 'news', type: 'news', title: t.news, items: news.map(item => ({ date: item.date, content_html: `<p>${item[isZh ? 'zh' : 'en']}</p>` })) },
-    ],
+    about: {
+      title: t.about,
+      label: t.biography,
+      lead: t.bio,
+      paragraphs: [t.adjunct, t.background, t.record],
+      interests: { label: t.interests_label, items: t.interests },
+      stats: [...t.stats, [String(publications.length), t.publications_stat]],
+    },
+    works: {
+      title: t.works,
+      items: featured(t, isZh),
+      more: { label: t.see_all.replace('{count}', publications.length), url: `${prefix}/publications/` },
+    },
+    news: { title: t.news, years: byYear(entries, item => Number(item.date.slice(0, 4))) },
   }
 }
 
 function publicationsTab(t, isZh) {
-  const years = [...new Set(publications.map(paper => paper.year))].sort((a, b) => b - a)
+  let number = publications.length
   return {
     id: 'publications', slug: 'publications', label: t.publications,
-    sections: [
-      { id: 'legend', type: 'rich_text', title: t.publications, content_html: `<p>${t.legend}</p><p>${t.scholar_note}</p>` },
-      ...years.map(year => ({
-        id: `y${year}`, type: 'research', title: String(year),
-        items: publications.filter(paper => paper.year === year).map(paper => paperItem(paper, isZh, { anchor: paperAnchor(paper) })),
+    count: publications.length,
+    notes: [t.legend, t.scholar_note],
+    years: byYear(publications, paper => paper.year).map(({ year, items }) => ({
+      year,
+      items: items.map(paper => paperItem(paper, isZh, {
+        anchor: paperAnchor(paper),
+        number: String(number--).padStart(2, '0'),
       })),
-    ],
+    })),
   }
 }
 
 function projectsTab(t) {
-  const action = (label, url, icon = 'link') => ({ label, url, icon })
+  const link = (label, url) => ({ label, url })
   return {
     id: 'projects', slug: 'projects', label: t.projects,
-    sections: [{
-      id: 'projects', type: 'research', title: t.projects,
-      items: [
-        {
-          title: 'BreathAI', image_url: '/media/breathai-cover.webp', description_html: `<p>${t.breath}</p>`,
-          actions: [
-            action(t.video, 'https://www.youtube.com/watch?v=VW7mhA68fhA', 'video'),
-            action(t.poster, '/media/breathai.jpg', 'poster'),
-            action(t.ai_good, 'https://aiforgood.itu.int/speaker/breath-ai/'),
-            action(t.asia, `${PRIZES}gold-award-at-the-4th-asia-exhibition-of-innovations-and-inventio`),
-            action(t.geneva, `${PRIZES}bronze-medal-medal-at-the-50th-international-exhibition-of-invent-2`),
-            action(t.silicon_valley, `${PRIZES}thailand-award-for-the-best-international-invention-amp-innovatio`),
-          ],
-        },
-        {
-          title: 'Virtual NUS', image_url: '/media/nus-outdoor.webp', extra_images: ['/media/nus-indoor.webp'],
-          description_html: `<p>${t.nus}</p>`,
-          actions: [action(t.video, 'https://www.youtube.com/watch?v=J7V_OwjCc74', 'video')],
-        },
-        {
-          title: 'Campus3D', image_url: '/media/campus3d.webp', description_html: `<p>${t.campus}</p>`,
-          actions: [action(t.dataset, 'https://github.com/shinke-li/Campus3D', 'dataset')],
-        },
-      ],
-    }],
+    items: [
+      {
+        title: 'BreathAI', description: t.breath,
+        images: [{ src: '/media/breathai-cover.webp', width: 640, height: 400 }],
+        links: [
+          link(t.video, 'https://www.youtube.com/watch?v=VW7mhA68fhA'),
+          link(t.poster, '/media/breathai.jpg'),
+          link(t.ai_good, 'https://aiforgood.itu.int/speaker/breath-ai/'),
+          link(t.asia, `${PRIZES}gold-award-at-the-4th-asia-exhibition-of-innovations-and-inventio`),
+          link(t.geneva, `${PRIZES}bronze-medal-medal-at-the-50th-international-exhibition-of-invent-2`),
+          link(t.silicon_valley, `${PRIZES}thailand-award-for-the-best-international-invention-amp-innovatio`),
+        ],
+      },
+      {
+        title: 'Virtual NUS', description: t.nus,
+        images: [
+          { src: '/media/nus-outdoor.webp', width: 640, height: 480 },
+          { src: '/media/nus-indoor.webp', width: 640, height: 480 },
+        ],
+        links: [link(t.video, 'https://www.youtube.com/watch?v=J7V_OwjCc74')],
+      },
+      {
+        title: 'Campus3D', description: t.campus,
+        images: [{ src: '/media/campus3d.webp', width: 240, height: 150 }],
+        links: [link(t.dataset, 'https://github.com/shinke-li/Campus3D')],
+      },
+    ],
   }
 }
 
 function experienceTab(t, isZh) {
-  const cards = (id, title, items, style = 'experience') => ({ id, type: 'cards', style, title, items })
-  const link = (label, url) => [{ label, url, icon: 'link' }]
+  const link = (label, url) => [{ label, url }]
   return {
     id: 'experience', slug: 'experience', label: t.experience,
     sections: [
-      cards('appointments', t.appointments, [
-        { title: t.role, period: `2024.07 – ${t.present}`, subtitle: t.grap_place, links: link(t.staff, STAFF) },
-        { title: t.adjunct_title, period: `2024.07 – ${t.present}`, subtitle: t.chengdu_place },
-        { title: t.visiting, period: t.present, subtitle: t.ntu },
-        { title: t.fellow, period: '2023.10 – 2024.05', subtitle: t.nus_name },
-        { title: t.intern, period: '2021.03 – 2021.07', subtitle: t.bytedance },
-        { title: t.assistant, period: '2018.01 – 2019.01', subtitle: t.iora },
-      ]),
-      cards('education', t.education, [
-        { title: t.phd, period: '2019 – 2023', subtitle: t.nus_name, content_html: `<p>${t.advisor}${isZh ? '：' : ': '}<a href="https://www.sutd.edu.sg/profile/chee-yeow-meng/">Chee Yeow Meng</a></p>` },
-        { title: t.msc, period: '2016 – 2018', subtitle: t.nus_name },
-      ]),
-      cards('teaching', t.teaching, [
-        { title: `DSC5002 · ${t.course}`, subtitle: t.city, links: link(t.course_page, COURSE) },
-        { title: t.ta, period: '2019 – 2023', subtitle: t.isem, content_html: '<p>IE4242 · Cost Analysis and Management<br>IE5205 · Healthcare System and Analytics</p>' },
-      ], 'teaching'),
-      cards('mentoring', t.mentoring, [{ title: t.mentoring_title, content_html: `<p>${t.students}</p>` }], 'teaching'),
-      cards('service', t.service, [{ title: t.service_title, content_html: '<p>ICML, IJCAI, CVPR, ECCV, NeurIPS, ICLR, AAAI, International Journal of Computer Vision (IJCV), IEEE Transactions on Information Forensics and Security (TIFS)</p>' }], 'teaching'),
+      { id: 'appointments', title: t.appointments, items: [
+        { title: t.role, period: `2024.07 – ${t.present}`, place: t.grap_place, links: link(t.staff, STAFF) },
+        { title: t.adjunct_title, period: `2024.07 – ${t.present}`, place: t.chengdu_place },
+        { title: t.visiting, period: t.present, place: t.ntu },
+        { title: t.fellow, period: '2023.10 – 2024.05', place: t.nus_name },
+        { title: t.intern, period: '2021.03 – 2021.07', place: t.bytedance },
+        { title: t.assistant, period: '2018.01 – 2019.01', place: t.iora },
+      ] },
+      { id: 'education', title: t.education, items: [
+        { title: t.phd, period: '2019 – 2023', place: t.nus_name, html: `${t.advisor}${isZh ? '：' : ': '}<a href="https://www.sutd.edu.sg/profile/chee-yeow-meng/">Chee Yeow Meng</a>` },
+        { title: t.msc, period: '2016 – 2018', place: t.nus_name },
+      ] },
+      { id: 'teaching', title: t.teaching, items: [
+        { title: t.course, period: 'DSC5002', place: t.city, links: link(t.course_page, COURSE) },
+        { title: t.ta, period: '2019 – 2023', place: t.isem, html: 'IE4242 · Cost Analysis and Management<br>IE5205 · Healthcare System and Analytics' },
+      ] },
+      { id: 'mentoring', title: t.mentoring, items: [{ title: t.mentoring_title, html: t.students }] },
+      { id: 'service', title: t.service, items: [{ title: t.service_title, html: 'ICML, IJCAI, CVPR, ECCV, NeurIPS, ICLR, AAAI, International Journal of Computer Vision (IJCV), IEEE Transactions on Information Forensics and Security (TIFS)' }] },
     ],
   }
 }
@@ -166,19 +178,19 @@ function buildDocument(t, isZh) {
     site: {
       name: t.name,
       alias: t.alias,
-      title: t.role,
+      role: t.role,
       affiliation: t.grap_place,
       status: t.visit,
+      statement: t.statement,
       browser_title: t.browser_title,
       meta_description: t.meta,
       avatar_url: '/media/portrait.jpg',
-      hero_background_url: '',
       email: 'xinkeli@cityu.edu.hk',
-      social_links: {
-        linkedin: 'https://www.linkedin.com/in/li-xinke-196b6b119',
-        github: 'https://github.com/shinke-li',
-        scholar: 'https://scholar.google.com/citations?user=l4LPBs0AAAAJ',
-      },
+      profiles: [
+        { label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=l4LPBs0AAAAJ' },
+        { label: 'GitHub', url: 'https://github.com/shinke-li' },
+        { label: 'LinkedIn', url: 'https://www.linkedin.com/in/li-xinke-196b6b119' },
+      ],
     },
     tabs: [homeTab(t, isZh, prefix), publicationsTab(t, isZh), projectsTab(t), experienceTab(t, isZh)],
   }

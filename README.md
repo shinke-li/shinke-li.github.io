@@ -1,7 +1,7 @@
 # LI Xinke · 李欣科
 
 Bilingual academic homepage ([English](https://shinke-li.github.io/) · [中文](https://shinke-li.github.io/zh/)),
-built on the LLLab personal website template from `lllab-org/lllab-platform`.
+prerendered with Vite and Vue.
 
 ## Run
 
@@ -22,25 +22,25 @@ npm run preview   # serve dist/ on http://localhost:4173
 | `data/publications.json` | Publications, ordered within each year |
 | `data/news.json` | News entries, both languages |
 | `data/en.json`, `data/zh.json` | Interface text and biography (trusted HTML) |
-| `src/document.js` | Tabs and sections, in the template's `site → tabs → sections` shape; featured works |
+| `src/document.js` | What each page contains; featured works, projects, experience |
+| `src/App.vue`, `src/pages/`, `src/components/` | Navigation, footer, one component per page |
+| `src/styles/site.css` | The whole design |
 | `public/media/` | Portrait, project images, LLLab logo |
 
 In `publications.json`, list exact author names in `equal` (\*), `corresponding` (†) and `shared` (‡, OmniRoam).
 An empty `corresponding` list shows no †. Confirmed by the author: corresponding author of the IJCV 2025 paper;
 sole first author of PointCVaR (no \* or †). IJCAI 2025 follows the proceedings author order.
 
-## Template
+## Design
 
-- `src/PersonalWebsiteView.vue` is ported from `public-frontend/src/views/PersonalWebsiteView.vue`.
-  The platform API, preview and tracking code is replaced by the static document and two language routes.
-  Added: language switch, hero name and status lines, paper anchors, multiple images per entry, the three
-  Selected Works cards, interest tags and counts. Removed: the blurred portrait banner, the background
-  sampling that recoloured controls over it, and the capsule navigation.
-- `src/styles/personal.css` started as that view's style block and is now a light, high-contrast version.
-  Navigation, hero, sections and footer share `.personal-wrapper` (`--page-max: 900px`, `--page-gutter`).
-- `src/styles/main.css` is an unchanged copy; smaller additions are in `src/styles/site.css`.
-- Fonts are self-hosted through Fontsource and set in the `--font-*` tokens of `personal.css`: Manrope
-  (headings), Inter and Noto Sans SC (text), JetBrains Mono (venues, years, labels).
+Blank rice paper with a little light: ink `#1c1e1f` on `#f7f5f0`, hairlines, celadon `#3b665d` for accents, and one
+vermilion seal beside the name. All tokens are at the top of `src/styles/site.css`.
+
+- Fonts are self-hosted through Fontsource: Cormorant Garamond and Noto Serif SC (names, titles, figures), Inter and
+  Noto Sans SC (text), JetBrains Mono (dates, venues, numbers).
+- The portrait and research images are toned in CSS only; the files are untouched, and works show their original
+  colours on hover.
+- The sentence under the name is `statement` in `data/en.json` and `data/zh.json`.
 
 ## Images
 

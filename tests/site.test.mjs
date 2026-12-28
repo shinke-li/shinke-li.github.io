@@ -43,8 +43,8 @@ test('name, titles and About facts', () => {
   const zh = read('dist/zh/index.html')
   assert.ok(home.includes('<title>LI Xinke · City University of Hong Kong</title>'))
   assert.ok(zh.includes('<title>李欣科 · LI Xinke · 香港城市大学</title>'))
-  assert.match(home, /<h1[^>]*>LI Xinke <span class="profile-alias" lang="zh-CN"[^>]*>李欣科<\/span>/)
-  assert.match(zh, /<h1[^>]*>李欣科 <span class="profile-alias" lang="en"[^>]*>LI Xinke<\/span>/)
+  assert.match(home, /<h1[^>]*>LI Xinke <span class="hero__alias" lang="zh-CN"[^>]*>李欣科<\/span>/)
+  assert.match(zh, /<h1[^>]*>李欣科 <span class="hero__alias" lang="en"[^>]*>LI Xinke<\/span>/)
   for (const text of ['20+ CCF-A papers', '12 as first or corresponding author', 'four oral presentations', 'ECCV']) {
     assert.ok(home.includes(text), text)
   }
@@ -53,24 +53,56 @@ test('name, titles and About facts', () => {
   }
 })
 
-test('home page layout: works cards, interest tags and counts', () => {
+test('home page: three numbered works led by LLScenes, interest tags and counts', () => {
   for (const file of ['dist/index.html', 'dist/zh/index.html']) {
     const html = read(file)
-    assert.equal(html.match(/class="work-card"/g).length, 3, file)
-    assert.equal(html.match(/<div class="interests">.*?<\/ul>/s)[0].match(/<li>/g).length, 3, file)
-    assert.deepEqual([...html.matchAll(/<dd>(.*?)<\/dd>/g)].map(match => match[1]), ['20+', '12', '4', String(papers.length)], file)
+    const works = html.split(/<article class="work/).slice(1)
+    assert.deepEqual(works.map(work => work.match(/work__number mono"[^>]*>(\d+)</)[1]), ['01', '02', '03'], file)
+    assert.deepEqual(works.map(work => work.match(/alt="([^":]*)/)[1].split(' ')[0]), ['LLScenes', 'Scene-to-Scene', 'OmniRoam'], file)
+    assert.ok(works[0].startsWith(' work--lead'), file)
+    assert.equal(html.match(/<div class="interests"[^>]*>.*?<\/ul>/s)[0].match(/<li/g).length, 3, file)
+    assert.deepEqual([...html.matchAll(/<dd[^>]*>(.*?)<\/dd>/g)].map(match => match[1]), ['20+', '12', '4', String(papers.length)], file)
   }
 })
 
-test('the type families are bundled under the names the styles use', () => {
-  const css = readdirSync(new URL('../dist/assets', import.meta.url)).filter(name => name.endsWith('.css')).map(name => read(`dist/assets/${name}`)).join('')
-  const bundled = new Set([...css.matchAll(/@font-face\s*{[^}]*?font-family:\s*["']?([^;"'}]+)/g)].map(match => match[1]))
-  const styles = read('src/styles/personal.css')
-  for (const [token, first] of [['heading', 'Manrope'], ['body', 'Inter'], ['mono', 'JetBrains Mono']]) {
-    const stack = styles.match(new RegExp(`--font-${token}: (.*);`))[1].split(',').map(name => name.trim().replaceAll("'", ''))
-    assert.deepEqual(stack.slice(0, 2), [first, 'Noto Sans SC Variable'])
-    for (const family of stack.slice(0, 2)) assert.ok(bundled.has(family), family)
+test('every paper keeps its marks, Oral badge and links in both languages', () => {
+  for (const [file, oral] of [['dist/publications/index.html', 'Oral'], ['dist/zh/publications/index.html', '口头报告']]) {
+    const rows = read(file).split(/<li id="paper-/).slice(1)
+    assert.equal(rows.length, papers.length, file)
+    for (const row of rows) {
+      const item = papers.find(entry => row.includes(entry.title.replaceAll('&', '&amp;')))
+      assert.ok(item, row.slice(0, 80))
+      assert.equal((row.match(/<sup>[^<]*†/g) || []).length, item.corresponding.length, item.title)
+      assert.equal((row.match(/<sup>\*/g) || []).length, item.equal.length, item.title)
+      assert.equal((row.match(/‡<\/sup>/g) || []).length, item.shared.length, item.title)
+      assert.equal(new RegExp(`class="badge"[^>]*>${oral}<`).test(row), item.venue.includes('Oral'), item.title)
+      for (const url of Object.values(item.links)) assert.ok(row.includes(`href="${url}"`), url)
+    }
   }
+})
+
+test('every news entry is on both home pages', () => {
+  for (const [file, lang] of [['dist/index.html', 'en'], ['dist/zh/index.html', 'zh']]) {
+    const html = read(file)
+    for (const item of json('data/news.json')) assert.ok(html.includes(item[lang]), item[lang])
+  }
+})
+
+test('the type families are self-hosted under the names the styles use', () => {
+  const css = readdirSync(new URL('../dist/assets', import.meta.url)).filter(name => name.endsWith('.css')).map(name => read(`dist/assets/${name}`)).join('')
+  const faces = [...css.matchAll(/@font-face\s*{[^}]*}/g)].map(match => match[0])
+  const bundled = new Set(faces.map(face => face.match(/font-family:\s*["']?([^;"'}]+)/)[1]))
+  const styles = read('src/styles/site.css')
+  for (const [token, families] of [
+    ['serif', ['Cormorant Garamond Variable', 'Noto Serif SC Variable']],
+    ['sans', ['Inter Variable', 'Noto Sans SC Variable']],
+    ['mono', ['JetBrains Mono Variable', 'Noto Sans SC Variable']],
+  ]) {
+    const stack = styles.match(new RegExp(`--font-${token}: (.*);`))[1].split(',').map(name => name.trim().replaceAll("'", ''))
+    assert.deepEqual(stack.slice(0, 2), families)
+    for (const family of families) assert.ok(bundled.has(family), family)
+  }
+  for (const face of faces) assert.ok(!/url\(["']?https?:/.test(face), face)
 })
 
 test('the old English name appears nowhere in the sources or the built site', () => {

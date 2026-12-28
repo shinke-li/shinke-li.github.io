@@ -20,5 +20,4 @@ export default defineConfig(({ isPreview }) => ({
   plugins: [vue(), notFoundPage],
   // Preview serves the prerendered files as GitHub Pages does; dev needs the history fallback.
   appType: isPreview ? 'mpa' : 'spa',
-  ssr: { noExternal: ['bootstrap-icons-vue'] },
 }))

@@ -1,6 +1,6 @@
 // Turns the client build into one real HTML file per page, plus 404.html,
 // .nojekyll and redirects for the URLs of the previous Jekyll site.
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { documents, legacyPapers, pages, render } from '../.ssr/entry-server.js'
 
@@ -8,6 +8,11 @@ const ORIGIN = 'https://shinke-li.github.io'
 const dist = new URL('../dist/', import.meta.url).pathname
 const template = await readFile(path.join(dist, 'index.html'), 'utf8')
 const escape = value => value.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+
+// The two fonts every first screen needs, fetched before the stylesheet asks for them.
+const preloads = (await readdir(path.join(dist, 'assets')))
+  .filter(name => /^(cormorant-garamond|inter)-latin-wght-normal-.*\.woff2$/.test(name))
+  .map(name => `<link rel="preload" as="font" type="font/woff2" href="/assets/${name}" crossorigin />`)
 
 async function write(file, content) {
   const target = path.join(dist, file)
@@ -28,6 +33,7 @@ for (const page of pages) {
   const title = tab.is_home ? document.site.browser_title : `${tab.label} · ${document.site.browser_title}`
   const alternate = lang => `${ORIGIN}${pages.find(item => item.lang === lang && item.tab === page.tab).path}`
   const head = [
+    ...preloads,
     `<title>${escape(title)}</title>`,
     `<meta name="description" content="${escape(document.site.meta_description)}" />`,
     `<link rel="canonical" href="${ORIGIN}${page.path}" />`,
