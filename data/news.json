@@ -1,5 +1,30 @@
 [
   {
+    "date": "2026-12-20",
+    "en": "A corresponding-authored paper, “<a href='https://arxiv.org/abs/2612.36757'>Scene-to-Scene Translation in 3D with Video Generative Priors</a>”, is now on arXiv. <a href='https://yuheng.ink/project-page/scene-to-scene/'>Project page</a>.",
+    "zh": "通讯作者论文“<a href='https://arxiv.org/abs/2612.36757'>Scene-to-Scene Translation in 3D with Video Generative Priors</a>”已发布至 arXiv。<a href='https://yuheng.ink/project-page/scene-to-scene/'>项目主页</a>"
+  },
+  {
+    "date": "2026-12-15",
+    "en": "Released “<a href='https://lllab.org/project/llscenes'>LLScenes: A Dataset of High-Fidelity 3D Scenes Modeled Agentically from Real-World Scans</a>”. <a href='https://arxiv.org/abs/2612.34577'>Paper</a>, <a href='https://github.com/lllab-org/llscenes'>code</a>, and <a href='https://huggingface.co/datasets/lllab/LLScenes'>dataset</a> are publicly available.",
+    "zh": "发布数据集“<a href='https://lllab.org/project/llscenes'>LLScenes: A Dataset of High-Fidelity 3D Scenes Modeled Agentically from Real-World Scans</a>”。<a href='https://arxiv.org/abs/2612.34577'>论文</a>、<a href='https://github.com/lllab-org/llscenes'>代码</a>与<a href='https://huggingface.co/datasets/lllab/LLScenes'>数据集</a>已公开。"
+  },
+  {
+    "date": "2026-11-25",
+    "en": "A corresponding-authored paper, “<a href='https://arxiv.org/abs/2611.40692'>SceneWright: Benchmarking Coding Agents on Multi-View Procedural 3D Modeling of Outdoor Scenes</a>”, is now on arXiv.",
+    "zh": "通讯作者论文“<a href='https://arxiv.org/abs/2611.40692'>SceneWright: Benchmarking Coding Agents on Multi-View Procedural 3D Modeling of Outdoor Scenes</a>”已发布至 arXiv。"
+  },
+  {
+    "date": "2026-11-10",
+    "en": "A corresponding-authored paper, “<a href='https://arxiv.org/abs/2608.01492'>GaussianSelector: Lightweight Human-Guided Object Selection in 3D Gaussian Splatting with Graph Optimization</a>”, was accepted by AAAI 2027 as an oral presentation. <a href='https://white-yc.github.io/GaussianSelector/'>Project page</a>.",
+    "zh": "通讯作者论文“<a href='https://arxiv.org/abs/2608.01492'>GaussianSelector: Lightweight Human-Guided Object Selection in 3D Gaussian Splatting with Graph Optimization</a>”被 AAAI 2027 接收并入选口头报告。<a href='https://white-yc.github.io/GaussianSelector/'>项目主页</a>"
+  },
+  {
+    "date": "2026-09-25",
+    "en": "A corresponding-authored paper, “<a href='https://arxiv.org/abs/2605.07910'>One World, Dual Timeline: Decoupled Spatio-Temporal Gaussian Scene Graph for 4D Cooperative Driving Reconstruction</a>”, was accepted by NeurIPS 2026.",
+    "zh": "通讯作者论文“<a href='https://arxiv.org/abs/2605.07910'>One World, Dual Timeline: Decoupled Spatio-Temporal Gaussian Scene Graph for 4D Cooperative Driving Reconstruction</a>”被 NeurIPS 2026 接收。"
+  },
+  {
     "date": "2026-03-01",
     "en": "A corresponding-authored paper, “<a href='https://yuheng.ink/project-page/omniroam/'>OmniRoam: World Wandering via Long-Horizon Panoramic Video Generation</a>”, was accepted by SIGGRAPH 2026. Code is on <a href='https://github.com/yuhengliu02/OmniRoam'>GitHub</a>.",
     "zh": "通讯作者论文“<a href='https://yuheng.ink/project-page/omniroam/'>OmniRoam: World Wandering via Long-Horizon Panoramic Video Generation</a>”被 SIGGRAPH 2026 接收。代码已在 <a href='https://github.com/yuhengliu02/OmniRoam'>GitHub</a> 公开。"
