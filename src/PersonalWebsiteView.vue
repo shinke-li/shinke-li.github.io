@@ -81,8 +81,8 @@
                 :src="siteDocument.site.avatar_url"
                 :alt="siteDocument.site.name"
                 class="profile-avatar"
-                width="640"
-                height="640"
+                width="1249"
+                height="1249"
                 fetchpriority="high"
               />
             </div>

@@ -175,7 +175,7 @@ function buildDocument(t, isZh) {
       status: t.visit,
       browser_title: t.browser_title,
       meta_description: t.meta,
-      avatar_url: '/media/avatar.jpg',
+      avatar_url: '/media/portrait.jpg',
       hero_background_url: '',
       email: 'xinkeli@cityu.edu.hk',
       social_links: {
