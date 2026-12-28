@@ -1,5 +1,5 @@
 <template>
-  <header class="wrap page-head"><h1>{{ tab.label }}</h1></header>
+  <PageHead :title="tab.label" />
 
   <section v-for="section in tab.sections" :key="section.id" class="wrap ledger" :aria-labelledby="section.id">
     <h2 :id="section.id" class="ledger__head">{{ section.title }}</h2>
@@ -18,6 +18,7 @@
 </template>
 
 <script setup>
+import PageHead from '../components/PageHead.vue'
 import TextLinks from '../components/TextLinks.vue'
 
 defineProps({ tab: { type: Object, required: true } })

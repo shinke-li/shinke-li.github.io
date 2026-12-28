@@ -6,21 +6,8 @@
     <p class="text-links"><a href="/">Home</a><a href="/zh/" lang="zh-CN">中文主页</a></p>
   </main>
 
-  <div v-else class="site" :class="{ 'site--home': tab.is_home }">
-    <header class="site-nav">
-      <div class="wrap site-nav__row">
-        <div class="site-nav__brand">
-          <a class="site-nav__logo" href="https://lllab.org" aria-label="LLLab">
-            <img src="/media/lllab-logo-light.png" alt="" width="128" height="128" />
-          </a>
-          <RouterLink class="site-nav__name" :to="tabPath(lang, doc.tabs[0])">{{ doc.site.name }}</RouterLink>
-        </div>
-        <nav class="site-nav__links" aria-label="Primary navigation">
-          <RouterLink v-for="item in doc.tabs" :key="item.id" :to="tabPath(lang, item)">{{ item.label }}</RouterLink>
-        </nav>
-        <RouterLink class="site-nav__language" :to="otherPath" :lang="otherLocale" :hreflang="otherLocale">{{ doc.ui.language }}</RouterLink>
-      </div>
-    </header>
+  <div v-else class="site">
+    <SiteNav :doc="doc" :lang="lang" :tab="tab" :other-path="otherPath" :other-locale="otherLocale" />
 
     <main :key="route.path" class="page">
       <component :is="pageComponents[tab.id]" :tab="tab" :doc="doc" />
@@ -43,6 +30,7 @@
 import { computed, onMounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { documents, tabPath } from './document.js'
+import SiteNav from './components/SiteNav.vue'
 import HomePage from './pages/HomePage.vue'
 import PublicationsPage from './pages/PublicationsPage.vue'
 import ProjectsPage from './pages/ProjectsPage.vue'

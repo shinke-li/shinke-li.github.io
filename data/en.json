@@ -10,11 +10,9 @@
   "bio": "I study 3D scene understanding and generation at <a href='https://lllab.org/'>LLLab</a>. My research also spans trustworthy AI and machine learning for healthcare.",
   "visit": "Currently visiting Nanyang Technological University (NTU), Singapore.",
   "statement": "Teaching machines to understand the spaces we live in, and to imagine new ones.",
-  "biography": "Biography",
   "copy": "Copy",
   "copied": "Copied",
   "copy_label": "Copy email address",
-  "email": "Email",
   "breath": "I develop AI models for screening diseases using chemical markers in exhaled breath. The project was initiated by Freddy Boey and Chee Yeow Meng.",
   "nus": "A digital twin of the National University of Singapore campus, bringing indoor and outdoor 3D models together for virtual exploration.",
   "campus": "A photogrammetric point cloud dataset with hierarchical annotations for understanding large outdoor scenes.",
@@ -39,8 +37,7 @@
   "service": "Peer review",
   "locale": "en",
   "home": "Home",
-  "about": "About",
-  "works": "Selected Works",
+  "works": "Latest Works",
   "news": "News",
   "legend": "<strong>*</strong> Equal contribution (including co-first authorship) · <strong>†</strong> Corresponding author · <strong>‡</strong> Shared contribution (OmniRoam)",
   "meta": "LI Xinke (李欣科), Global Research Assistant Professor, Department of Data Science, City University of Hong Kong. 3D scene understanding and generation, trustworthy AI, and machine learning for healthcare.",
@@ -48,15 +45,13 @@
   "adjunct": "I am also an Adjunct Associate Research Fellow at the City University of Hong Kong Chengdu Research Institute (July&nbsp;2024&nbsp;–&nbsp;present).",
   "background": "Before joining CityUHK, I was a research fellow and PhD student at the National University of Singapore (NUS), supervised by <a href='https://www.sutd.edu.sg/profile/chee-yeow-meng/'>Prof. Chee Yeow Meng</a>, and received my MSc in Electrical and Computer Engineering there. I also develop AI technology for the BreathAI project on breath-based disease diagnosis.",
   "record": "I have published 20+ CCF-A papers, including 12 as first or corresponding author. My work has appeared at venues including CVPR, ICCV, ECCV, ICLR, NeurIPS, SIGGRAPH, ACM Multimedia, IJCAI, AAAI, IJCV, IEEE T-ITS and IEEE JSTSP, with four oral presentations at top-tier conferences.",
-  "interests_label": "Research interests",
-  "interests": [
-    "3D scene understanding and generation",
-    "Trustworthy AI",
-    "Machine learning for healthcare"
+  "stats": [
+    ["20+", "CCF-A papers"],
+    ["12", "CCF-A first / corresponding"],
+    ["4", "Oral presentations"]
   ],
-  "stats": [["20+", "CCF-A papers"], ["12", "CCF-A first / corresponding"], ["4", "Oral presentations"]],
   "publications_stat": "Publications",
-  "see_all": "See all {count} publications →",
+  "see_all": "See all {count} publications",
   "scholar_note": "Also on <a href='https://scholar.google.com/citations?user=l4LPBs0AAAAJ'>Google Scholar</a>.",
   "featured": {
     "scene": "Translating 3D scenes with video generative priors.",
@@ -79,5 +74,24 @@
   "service_title": "Reviewer",
   "poster": "Poster",
   "project": "Project",
-  "present": "Present"
+  "present": "Present",
+  "research": "Research Area",
+  "vision_label": "Vision",
+  "vision": "AI that understands and creates 3D worlds, and that people can trust.",
+  "scroll": "Scroll to explore",
+  "previous_works": "Previous works",
+  "next_works": "Next works",
+  "open_menu": "Site navigation",
+  "close_menu": "Close menu",
+  "general_ml": "General machine learning",
+  "marks": [
+    "point cloud",
+    "scene graph",
+    "3D Gaussian"
+  ],
+  "areas": {
+    "scene": { "name": "3D Scene Understanding & Generation", "intro": "How machines perceive, represent and generate 3D scenes, from campus-scale point clouds to Gaussian splatting and controllable outdoor scenes." },
+    "trust": { "name": "Trustworthy AI", "intro": "How 3D and generative models fail under attack, corruption and poisoned data, and how to make them more robust." },
+    "health": { "name": "Machine Learning for Healthcare", "intro": "AI models that screen for disease using chemical markers in exhaled breath, developed in the BreathAI project." }
+  }
 }

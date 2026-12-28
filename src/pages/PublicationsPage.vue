@@ -1,8 +1,7 @@
 <template>
-  <header class="wrap page-head">
-    <h1>{{ tab.label }}</h1>
+  <PageHead :title="tab.label">
     <div class="page-head__notes"><p v-for="note in tab.notes" :key="note" v-html="note"></p></div>
-  </header>
+  </PageHead>
 
   <section v-for="{ year, items } in tab.years" :key="year" class="wrap ledger" :aria-labelledby="`y${year}`">
     <h2 :id="`y${year}`" class="ledger__head ledger__year">{{ year }}</h2>
@@ -21,6 +20,7 @@
 </template>
 
 <script setup>
+import PageHead from '../components/PageHead.vue'
 import TextLinks from '../components/TextLinks.vue'
 import VenueLine from '../components/VenueLine.vue'
 

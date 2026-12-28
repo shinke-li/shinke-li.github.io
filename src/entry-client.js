@@ -1,12 +1,15 @@
 import { createWebHistory } from 'vue-router'
-// Self-hosted, so no third-party request is needed. Cormorant Garamond and Noto Serif SC
-// carry names and titles, Inter and Noto Sans SC the text, JetBrains Mono dates and venues.
+// Self-hosted, so no third-party request is needed. LLLab's families set the system: Manrope
+// (headings), Inter (text), JetBrains Mono (dates, venues) and Montserrat 100 (the hero letters).
+// Cormorant Garamond and Noto Serif SC set the personal voice: name, vision, page titles, figures.
 import '@fontsource-variable/cormorant-garamond'
 import '@fontsource-variable/cormorant-garamond/wght-italic.css'
 import '@fontsource-variable/noto-serif-sc'
+import '@fontsource-variable/manrope'
 import '@fontsource-variable/inter'
 import '@fontsource-variable/noto-sans-sc'
 import '@fontsource-variable/jetbrains-mono'
+import '@fontsource/montserrat/latin-100.css'
 import './styles/site.css'
 import { createSite } from './app.js'
 

@@ -9,9 +9,9 @@ const dist = new URL('../dist/', import.meta.url).pathname
 const template = await readFile(path.join(dist, 'index.html'), 'utf8')
 const escape = value => value.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
 
-// The two fonts every first screen needs, fetched before the stylesheet asks for them.
+// The fonts every first screen needs, fetched before the stylesheet asks for them.
 const preloads = (await readdir(path.join(dist, 'assets')))
-  .filter(name => /^(cormorant-garamond|inter)-latin-wght-normal-.*\.woff2$/.test(name))
+  .filter(name => /^(cormorant-garamond|manrope|inter)-latin-wght-normal-.*\.woff2$/.test(name))
   .map(name => `<link rel="preload" as="font" type="font/woff2" href="/assets/${name}" crossorigin />`)
 
 async function write(file, content) {

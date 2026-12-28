@@ -10,11 +10,9 @@
   "bio": "我在 <a href='https://lllab.org/'>LLLab</a> 研究三维场景理解与生成，也关注可信人工智能和机器学习在医疗健康领域的应用。",
   "visit": "目前正在新加坡南洋理工大学（NTU）访问。",
   "statement": "让机器读懂我们身处的空间，也想象尚未存在的空间。",
-  "biography": "简介",
   "copy": "复制",
   "copied": "已复制",
   "copy_label": "复制邮箱地址",
-  "email": "邮件",
   "breath": "我负责开发人工智能模型，利用呼气中的化学标志物筛查疾病。项目由 Freddy Boey 教授和 Chee Yeow Meng 教授发起。",
   "nus": "新加坡国立大学校园数字孪生项目，将室内与室外三维模型整合到同一个虚拟校园中。",
   "campus": "带有层次化标注的摄影测量点云数据集，用于大规模室外三维场景理解。",
@@ -39,8 +37,7 @@
   "service": "学术审稿",
   "locale": "zh-CN",
   "home": "主页",
-  "about": "关于我",
-  "works": "代表工作",
+  "works": "最新工作",
   "news": "新闻",
   "legend": "<strong>*</strong> 共同贡献（含共同一作） · <strong>†</strong> 通讯作者 · <strong>‡</strong> 同等贡献（OmniRoam）",
   "meta": "李欣科（LI Xinke），香港城市大学数据科学系全球研究助理教授。研究方向：三维场景理解与生成、可信人工智能、机器学习医疗健康应用。",
@@ -48,15 +45,13 @@
   "adjunct": "我同时兼任香港城市大学成都研究院副研究员（2024 年 7 月至今）。",
   "background": "加入香港城市大学之前，我在新加坡国立大学（NUS）担任研究员并攻读博士学位，师从 <a href='https://www.sutd.edu.sg/profile/chee-yeow-meng/'>Chee Yeow Meng 教授</a>，此前在该校取得电子与计算机工程硕士学位。我也是呼气疾病诊断项目 BreathAI 的人工智能技术开发者。",
   "record": "累计发表 CCF-A 类论文 20 余篇，其中第一作者或通讯作者论文 12 篇。研究成果发表于 CVPR、ICCV、ECCV、ICLR、NeurIPS、SIGGRAPH、ACM Multimedia、IJCAI、AAAI、IJCV、IEEE T-ITS、IEEE JSTSP 等会议和期刊，其中 4 篇为顶会口头报告论文。",
-  "interests_label": "研究方向",
-  "interests": [
-    "三维场景理解与生成",
-    "可信人工智能",
-    "机器学习在医疗健康领域的应用"
+  "stats": [
+    ["20+", "CCF-A 论文"],
+    ["12", "CCF-A 第一 / 通讯作者"],
+    ["4", "顶会口头报告"]
   ],
-  "stats": [["20+", "CCF-A 论文"], ["12", "CCF-A 第一 / 通讯作者"], ["4", "顶会口头报告"]],
   "publications_stat": "论文总数",
-  "see_all": "查看全部 {count} 篇论文 →",
+  "see_all": "查看全部 {count} 篇论文",
   "scholar_note": "另见 <a href='https://scholar.google.com/citations?user=l4LPBs0AAAAJ'>Google Scholar</a>。",
   "featured": {
     "scene": "利用视频生成先验实现三维场景转换。",
@@ -79,5 +74,24 @@
   "service_title": "审稿人",
   "poster": "海报",
   "project": "项目",
-  "present": "至今"
+  "present": "至今",
+  "research": "研究方向",
+  "vision_label": "愿景",
+  "vision": "让人工智能理解并创造三维世界，也值得人们信赖。",
+  "scroll": "向下浏览",
+  "previous_works": "上一项工作",
+  "next_works": "下一项工作",
+  "open_menu": "站点导航",
+  "close_menu": "关闭菜单",
+  "general_ml": "通用机器学习",
+  "marks": [
+    "点云",
+    "场景图",
+    "三维高斯"
+  ],
+  "areas": {
+    "scene": { "name": "三维场景理解与生成", "intro": "研究机器如何感知、表征与生成三维场景：从校园尺度的点云，到高斯泼溅与可控的室外场景生成。" },
+    "trust": { "name": "可信人工智能", "intro": "研究三维模型与生成模型在攻击、数据损坏和数据投毒下如何失效，以及如何提升其鲁棒性。" },
+    "health": { "name": "医疗健康机器学习", "intro": "在 BreathAI 项目中开发人工智能模型，利用呼气中的化学标志物筛查疾病。" }
+  }
 }

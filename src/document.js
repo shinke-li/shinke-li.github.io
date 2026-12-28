@@ -50,16 +50,45 @@ function paperItem(paper, isZh, extra = {}) {
   }
 }
 
-// LLScenes leads the exhibition; the other two hang below it.
+const findPaper = prefix => publications.find(item => item.title.startsWith(prefix))
+
+// The large cards on the home page; LLScenes comes first and is the widest.
 function featured(t, isZh) {
   const picks = [
-    ['LLScenes', { src: '/media/llscenes-garden.webp', width: 1536, height: 864 }, t.featured.llscenes],
-    ['Scene-to-Scene', { src: '/media/scene-to-scene.webp', width: 1200, height: 462 }, t.featured.scene],
-    ['OmniRoam', { src: '/media/omniroam.webp', width: 960, height: 482 }, t.featured.omni],
+    ['LLScenes', { src: '/media/llscenes-garden.webp', width: 1536, height: 864, position: '50% 50%' }, t.featured.llscenes],
+    ['Scene-to-Scene', { src: '/media/scene-to-scene.webp', width: 1200, height: 462, position: '56% 50%' }, t.featured.scene],
+    ['OmniRoam', { src: '/media/omniroam.webp', width: 960, height: 482, position: '4% 50%' }, t.featured.omni],
   ]
-  return picks.map(([prefix, image, description]) => {
-    const paper = publications.find(item => item.title.startsWith(prefix))
-    return paperItem(paper, isZh, { image, description, page: paper.links.Project })
+  return picks.map(([name, image, description]) => {
+    const paper = findPaper(name)
+    return paperItem(paper, isZh, { name, image, description, page: paper.links.Project })
+  })
+}
+
+// Representative papers per research area: title prefix and teaser in public/media/papers/.
+const AREAS = {
+  scene: [['Learning Unified', 'gaussian-embedding'], ['Controllable 3D', 'scene-graphs'], ['Pyramid Diffusion', 'pyramid-diffusion'], ['Campus3D', 'campus3d']],
+  trust: [['PointCVaR', 'pointcvar'], ['PointBA', 'pointba'], ['Data-Chain', 'data-chain'], ['Enhancing Sampling', 'sampling']],
+  health: [['Learning Against', 'robustness'], ['Directed Graph', 'digcl']],
+}
+
+function researchAreas(t, isZh) {
+  return Object.entries(AREAS).map(([id, picks]) => {
+    const papers = {
+      items: picks.map(([prefix, image]) => {
+        const paper = findPaper(prefix)
+        return paperItem(paper, isZh, { image: `/media/papers/${image}.webp`, page: paper.links.Paper })
+      }),
+    }
+    const groups = [papers]
+    if (id === 'health') {
+      // None of the publications is a healthcare paper, so BreathAI stands for the area
+      // and the two general machine learning papers say what they are.
+      const project = breathAI(t)
+      groups.unshift({ items: [{ ...project, venue: t.project, image: project.images[0].src, page: project.links[0].url }] })
+      papers.label = t.general_ml
+    }
+    return { id, ...t.areas[id], groups }
   })
 }
 
@@ -76,18 +105,20 @@ function homeTab(t, isZh, prefix) {
   return {
     id: 'home', slug: 'home', label: t.home, is_home: true,
     about: {
-      title: t.about,
-      label: t.biography,
+      vision_label: t.vision_label,
+      vision: t.vision,
       lead: t.bio,
       paragraphs: [t.adjunct, t.background, t.record],
-      interests: { label: t.interests_label, items: t.interests },
       stats: [...t.stats, [String(publications.length), t.publications_stat]],
     },
+    // Label and position (share of the hero's width and height) of the marks on the mesh.
+    marks: [[t.marks[0], 0.5, 0.2], [t.marks[1], 0.545, 0.47], [t.marks[2], 0.47, 0.68]],
     works: {
       title: t.works,
       items: featured(t, isZh),
       more: { label: t.see_all.replace('{count}', publications.length), url: `${prefix}/publications/` },
     },
+    research: { title: t.research, areas: researchAreas(t, isZh) },
     news: { title: t.news, years: byYear(entries, item => Number(item.date.slice(0, 4))) },
   }
 }
@@ -108,23 +139,28 @@ function publicationsTab(t, isZh) {
   }
 }
 
+const link = (label, url) => ({ label, url })
+
+function breathAI(t) {
+  return {
+    title: 'BreathAI', description: t.breath,
+    images: [{ src: '/media/breathai-cover.webp', width: 640, height: 400 }],
+    links: [
+      link(t.video, 'https://www.youtube.com/watch?v=VW7mhA68fhA'),
+      link(t.poster, '/media/breathai.jpg'),
+      link(t.ai_good, 'https://aiforgood.itu.int/speaker/breath-ai/'),
+      link(t.asia, `${PRIZES}gold-award-at-the-4th-asia-exhibition-of-innovations-and-inventio`),
+      link(t.geneva, `${PRIZES}bronze-medal-medal-at-the-50th-international-exhibition-of-invent-2`),
+      link(t.silicon_valley, `${PRIZES}thailand-award-for-the-best-international-invention-amp-innovatio`),
+    ],
+  }
+}
+
 function projectsTab(t) {
-  const link = (label, url) => ({ label, url })
   return {
     id: 'projects', slug: 'projects', label: t.projects,
     items: [
-      {
-        title: 'BreathAI', description: t.breath,
-        images: [{ src: '/media/breathai-cover.webp', width: 640, height: 400 }],
-        links: [
-          link(t.video, 'https://www.youtube.com/watch?v=VW7mhA68fhA'),
-          link(t.poster, '/media/breathai.jpg'),
-          link(t.ai_good, 'https://aiforgood.itu.int/speaker/breath-ai/'),
-          link(t.asia, `${PRIZES}gold-award-at-the-4th-asia-exhibition-of-innovations-and-inventio`),
-          link(t.geneva, `${PRIZES}bronze-medal-medal-at-the-50th-international-exhibition-of-invent-2`),
-          link(t.silicon_valley, `${PRIZES}thailand-award-for-the-best-international-invention-amp-innovatio`),
-        ],
-      },
+      breathAI(t),
       {
         title: 'Virtual NUS', description: t.nus,
         images: [
@@ -143,12 +179,11 @@ function projectsTab(t) {
 }
 
 function experienceTab(t, isZh) {
-  const link = (label, url) => [{ label, url }]
   return {
     id: 'experience', slug: 'experience', label: t.experience,
     sections: [
       { id: 'appointments', title: t.appointments, items: [
-        { title: t.role, period: `2024.07 – ${t.present}`, place: t.grap_place, links: link(t.staff, STAFF) },
+        { title: t.role, period: `2024.07 – ${t.present}`, place: t.grap_place, links: [link(t.staff, STAFF)] },
         { title: t.adjunct_title, period: `2024.07 – ${t.present}`, place: t.chengdu_place },
         { title: t.visiting, period: t.present, place: t.ntu },
         { title: t.fellow, period: '2023.10 – 2024.05', place: t.nus_name },
@@ -160,7 +195,7 @@ function experienceTab(t, isZh) {
         { title: t.msc, period: '2016 – 2018', place: t.nus_name },
       ] },
       { id: 'teaching', title: t.teaching, items: [
-        { title: t.course, period: 'DSC5002', place: t.city, links: link(t.course_page, COURSE) },
+        { title: t.course, period: 'DSC5002', place: t.city, links: [link(t.course_page, COURSE)] },
         { title: t.ta, period: '2019 – 2023', place: t.isem, html: 'IE4242 · Cost Analysis and Management<br>IE5205 · Healthcare System and Analytics' },
       ] },
       { id: 'mentoring', title: t.mentoring, items: [{ title: t.mentoring_title, html: t.students }] },

@@ -53,16 +53,71 @@ test('name, titles and About facts', () => {
   }
 })
 
-test('home page: three numbered works led by LLScenes, interest tags and counts', () => {
-  for (const file of ['dist/index.html', 'dist/zh/index.html']) {
+const homes = [['dist/index.html', 'en'], ['dist/zh/index.html', 'zh']]
+
+test('hero: LLLab letters, scroll cue and floating navigation', () => {
+  for (const [file, lang] of homes) {
     const html = read(file)
-    const works = html.split(/<article class="work/).slice(1)
-    assert.deepEqual(works.map(work => work.match(/work__number mono"[^>]*>(\d+)</)[1]), ['01', '02', '03'], file)
-    assert.deepEqual(works.map(work => work.match(/alt="([^":]*)/)[1].split(' ')[0]), ['LLScenes', 'Scene-to-Scene', 'OmniRoam'], file)
-    assert.ok(works[0].startsWith(' work--lead'), file)
-    assert.equal(html.match(/<div class="interests"[^>]*>.*?<\/ul>/s)[0].match(/<li/g).length, 3, file)
-    assert.deepEqual([...html.matchAll(/<dd[^>]*>(.*?)<\/dd>/g)].map(match => match[1]), ['20+', '12', '4', String(papers.length)], file)
+    assert.equal(html.match(/<p class="hero__letters".*?<\/p>/s)[0].replace(/<[^>]*>/g, ''), 'LLLAB', file)
+    assert.match(html, new RegExp(`class="scroll-cue"[^>]*><span[^>]*>${json(`data/${lang}.json`).scroll}<`), file)
+    assert.match(html, /class="site-nav__logo" href="https:\/\/lllab\.org"/, file)
+    assert.equal(html.match(/<nav class="glass-panel site-nav__tabs".*?<\/nav>/s)[0].match(/<a /g).length, 4, file)
   }
+})
+
+test('Latest Works: three full-bleed cards led by LLScenes, with every link', () => {
+  for (const [file, lang] of homes) {
+    const html = read(file)
+    const works = html.split('<article class="work-card').slice(1).map(part => part.split('</article>')[0])
+    const names = ['LLScenes', 'Scene-to-Scene', 'OmniRoam']
+    assert.deepEqual(works.map(work => work.match(/work-card__title"[^>]*><a[^>]*>([^<]*)</)[1]), names, file)
+    assert.ok(works[0].startsWith(' work-card--lead'), file)
+    works.forEach((work, index) => {
+      assert.ok(work.includes('class="work-card__media"') && work.includes('class="work-card__shade"'), names[index])
+      const buttons = [...work.matchAll(/class="work-card__button" href="([^"]*)"/g)].map(match => match[1])
+      assert.deepEqual(buttons, Object.values(paper(names[index]).links), `${file} ${names[index]}`)
+    })
+    assert.ok(html.includes(json(`data/${lang}.json`).works), file)
+  }
+})
+
+test('mission card: vision, biography and the four counts', () => {
+  for (const [file, lang] of homes) {
+    const card = read(file).match(/<article class="mission-card".*?<\/article>/s)[0]
+    const text = json(`data/${lang}.json`)
+    assert.ok(card.includes('class="mission-card__canvas"') && card.includes('class="mission-card__shine"'), file)
+    for (const key of ['vision', 'bio', 'adjunct', 'background', 'record']) assert.ok(card.includes(text[key]), `${file} ${key}`)
+    assert.deepEqual([...card.matchAll(/<dd[^>]*>(.*?)<\/dd>/g)].map(match => match[1]), ['20+', '12', '4', String(papers.length)], file)
+  }
+})
+
+test('Research Area: each tab controls a panel of verified papers', () => {
+  for (const [file, lang] of homes) {
+    const html = read(file)
+    const { areas } = json(`data/${lang}.json`)
+    const tabs = [...html.matchAll(/<button id="area-tab-(\w+)"[^>]*>/g)]
+    assert.deepEqual(tabs.map(match => match[1]), Object.keys(areas), file)
+    assert.deepEqual(tabs.map(([tag]) => /aria-selected="true"/.test(tag)), [true, false, false], file)
+    const panels = html.split('<div id="area-').slice(1)
+    assert.equal(panels.length, 3, file)
+    const shown = panels.map((panel, index) => {
+      const [, id] = tabs[index]
+      assert.ok(panel.startsWith(`${id}"`) && tabs[index][0].includes(`aria-controls="area-${id}"`), id)
+      assert.ok(html.includes(areas[id].name.replaceAll('&', '&amp;')) && panel.includes(areas[id].intro), id)
+      assert.equal(/^[^>]*display:none/.test(panel), index > 0, id)
+      return [...panel.matchAll(/paper-title"[^>]*><a href="([^"]*)"[^>]*>([^<]*)</g)].map(([, url, title]) => ({ url, title }))
+    })
+    assert.deepEqual(shown.map(items => items.length), [4, 4, 3], file)
+    // BreathAI is a project; everything else must be one of the verified publications.
+    assert.equal(shown[2].shift().title, 'BreathAI')
+    for (const { url, title } of shown.flat()) assert.equal(papers.find(item => item.title === title)?.links.Paper, url, title)
+  }
+})
+
+test('all external links are still there', () => {
+  const urls = new Set(readdirSync(new URL('../dist', import.meta.url), { recursive: true }).filter(name => name.endsWith('.html'))
+    .flatMap(name => [...read(`dist/${name}`).matchAll(/<a[^>]*href=["'](https?:\/\/[^"']+)["']/g)].map(match => match[1])))
+  assert.equal(urls.size, 78)
 })
 
 test('every paper keeps its marks, Oral badge and links in both languages', () => {
@@ -95,6 +150,8 @@ test('the type families are self-hosted under the names the styles use', () => {
   const styles = read('src/styles/site.css')
   for (const [token, families] of [
     ['serif', ['Cormorant Garamond Variable', 'Noto Serif SC Variable']],
+    ['heading', ['Manrope Variable', 'Noto Sans SC Variable']],
+    ['brand', ['Montserrat', 'Manrope Variable']],
     ['sans', ['Inter Variable', 'Noto Sans SC Variable']],
     ['mono', ['JetBrains Mono Variable', 'Noto Sans SC Variable']],
   ]) {
