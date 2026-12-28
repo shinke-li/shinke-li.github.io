@@ -11,7 +11,7 @@ const escape = value => value.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt
 
 // The fonts every first screen needs, fetched before the stylesheet asks for them.
 const preloads = (await readdir(path.join(dist, 'assets')))
-  .filter(name => /^(cormorant-garamond|manrope|inter)-latin-wght-normal-.*\.woff2$/.test(name))
+  .filter(name => /^(manrope|inter)-latin-wght-normal-.*\.woff2$/.test(name))
   .map(name => `<link rel="preload" as="font" type="font/woff2" href="/assets/${name}" crossorigin />`)
 
 async function write(file, content) {

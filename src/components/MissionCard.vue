@@ -3,8 +3,7 @@
     <canvas ref="canvas" class="mission-card__canvas" aria-hidden="true"></canvas>
     <div class="mission-card__shine" aria-hidden="true"></div>
     <div class="mission-card__content">
-      <p class="mission-card__label">{{ about.vision_label }}</p>
-      <h2 id="about" class="mission-card__body">{{ about.vision }}</h2>
+      <h2 id="about" class="mission-card__label">{{ about.title }}</h2>
 
       <dl class="stats">
         <div v-for="[value, label] in about.stats" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
@@ -19,7 +18,7 @@
 </template>
 
 <script setup>
-// LLLab's mission card: the same breathing net, in celadon and morning light instead of grey.
+// About, on LLLab's mission card: the same breathing net, in celadon and morning light instead of grey.
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { createCanvasAnimation } from '../utils/canvasAnimation.js'
 

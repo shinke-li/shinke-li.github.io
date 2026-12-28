@@ -105,8 +105,7 @@ function homeTab(t, isZh, prefix) {
   return {
     id: 'home', slug: 'home', label: t.home, is_home: true,
     about: {
-      vision_label: t.vision_label,
-      vision: t.vision,
+      title: t.about,
       lead: t.bio,
       paragraphs: [t.adjunct, t.background, t.record],
       stats: [...t.stats, [String(publications.length), t.publications_stat]],
@@ -216,7 +215,6 @@ function buildDocument(t, isZh) {
       role: t.role,
       affiliation: t.grap_place,
       status: t.visit,
-      statement: t.statement,
       browser_title: t.browser_title,
       meta_description: t.meta,
       avatar_url: '/media/portrait.jpg',

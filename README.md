@@ -47,12 +47,10 @@ the top of `src/styles/site.css`.
 
 Canvases pause off screen and stand still under reduced motion (`src/utils/canvasAnimation.js`, from LLLab).
 
-- Fonts are self-hosted through Fontsource. LLLab's families set the system: Manrope (headings), Inter (text),
-  JetBrains Mono (dates, venues), Montserrat 100 (hero letters), with Noto Sans SC for Chinese. Cormorant Garamond and
-  Noto Serif SC set the personal voice: name, vision, page titles and figures.
+- Fonts are self-hosted through Fontsource, sans-serif throughout: Manrope (name, headings, figures, hero letters),
+  Inter (text), JetBrains Mono (dates, venues), and Noto Sans SC for all Chinese.
 - The portrait and research images are toned in CSS only; the files are untouched.
-- The sentence under the name is `statement` and the one in the mission card is `vision`, in `data/en.json` and
-  `data/zh.json`.
+- The site carries no slogans. The mission card is the About section: figures and biography only.
 - None of the publications is a healthcare paper, so that research area shows BreathAI and lists two papers under
   "General machine learning". Add healthcare papers to `AREAS` in `src/document.js` when there are any.
 

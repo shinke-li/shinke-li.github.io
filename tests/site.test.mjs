@@ -81,13 +81,25 @@ test('Latest Works: three full-bleed cards led by LLScenes, with every link', ()
   }
 })
 
-test('mission card: vision, biography and the four counts', () => {
+test('mission card: About label, biography and the four counts', () => {
   for (const [file, lang] of homes) {
     const card = read(file).match(/<article class="mission-card".*?<\/article>/s)[0]
     const text = json(`data/${lang}.json`)
     assert.ok(card.includes('class="mission-card__canvas"') && card.includes('class="mission-card__shine"'), file)
-    for (const key of ['vision', 'bio', 'adjunct', 'background', 'record']) assert.ok(card.includes(text[key]), `${file} ${key}`)
+    assert.equal(card.match(/<h2 id="about"[^>]*>([^<]*)</)[1], lang === 'en' ? 'About' : '关于我', file)
+    for (const key of ['bio', 'adjunct', 'background', 'record']) assert.ok(card.includes(text[key]), `${file} ${key}`)
     assert.deepEqual([...card.matchAll(/<dd[^>]*>(.*?)<\/dd>/g)].map(match => match[1]), ['20+', '12', '4', String(papers.length)], file)
+  }
+})
+
+test('no slogans: the hero goes from the name to the role, the card from its label to the counts', () => {
+  for (const [file, lang] of homes) {
+    const html = read(file)
+    const text = json(`data/${lang}.json`)
+    for (const key of ['statement', 'vision', 'vision_label']) assert.ok(!(key in text), key)
+    const plain = html.replace(/<(script|style).*?<\/\1>/gs, '').replace(/<!--.*?-->/gs, '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')
+    assert.ok(plain.includes(`${text.name} ${text.alias} ${text.role} ${text.grap_place} ${text.visit}`), file)
+    assert.ok(plain.includes(`${text.about} ${text.stats[0][1]} ${text.stats[0][0]}`), file)
   }
 })
 
@@ -143,22 +155,22 @@ test('every news entry is on both home pages', () => {
   }
 })
 
-test('the type families are self-hosted under the names the styles use', () => {
+test('only the four sans and mono families are used, all self-hosted', () => {
   const css = readdirSync(new URL('../dist/assets', import.meta.url)).filter(name => name.endsWith('.css')).map(name => read(`dist/assets/${name}`)).join('')
   const faces = [...css.matchAll(/@font-face\s*{[^}]*}/g)].map(match => match[0])
   const bundled = new Set(faces.map(face => face.match(/font-family:\s*["']?([^;"'}]+)/)[1]))
   const styles = read('src/styles/site.css')
   for (const [token, families] of [
-    ['serif', ['Cormorant Garamond Variable', 'Noto Serif SC Variable']],
     ['heading', ['Manrope Variable', 'Noto Sans SC Variable']],
-    ['brand', ['Montserrat', 'Manrope Variable']],
     ['sans', ['Inter Variable', 'Noto Sans SC Variable']],
     ['mono', ['JetBrains Mono Variable', 'Noto Sans SC Variable']],
   ]) {
     const stack = styles.match(new RegExp(`--font-${token}: (.*);`))[1].split(',').map(name => name.trim().replaceAll("'", ''))
     assert.deepEqual(stack.slice(0, 2), families)
-    for (const family of families) assert.ok(bundled.has(family), family)
   }
+  assert.deepEqual([...bundled].sort(), ['Inter Variable', 'JetBrains Mono Variable', 'Manrope Variable', 'Noto Sans SC Variable'])
+  assert.ok(!/(?<!sans-)serif|cormorant|songti|simsun/i.test(styles))
+  assert.ok(!/cormorant|noto-serif|montserrat/i.test(read('package.json') + read('package-lock.json')))
   for (const face of faces) assert.ok(!/url\(["']?https?:/.test(face), face)
 })
 

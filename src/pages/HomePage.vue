@@ -4,7 +4,6 @@
     <div class="hero wrap">
       <div class="hero__title">
         <h1>{{ site.name }} <span class="hero__alias" :lang="doc.lang === 'en' ? 'zh-CN' : 'en'">{{ site.alias }}</span></h1>
-        <p class="hero__statement">{{ site.statement }}</p>
       </div>
 
       <figure class="portrait">
