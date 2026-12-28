@@ -25,7 +25,8 @@ npm run preview   # serve dist/ on http://localhost:4173
 | `src/document.js` | What each page contains; featured works, papers per research area, projects, experience |
 | `src/App.vue`, `src/pages/`, `src/components/` | Navigation, footer, one component per page |
 | `src/styles/site.css` | The whole design |
-| `public/media/` | Portrait, project images, LLLab logo; paper teasers in `papers/` |
+| `src/fonts/`, `scripts/subset-fonts.py` | Fonts, and the script that cuts them down |
+| `public/media/` | Portraits, project images, LLLab logo; paper teasers in `papers/` |
 
 In `publications.json`, list exact author names in `equal` (\*), `corresponding` (†) and `shared` (‡, OmniRoam).
 An empty `corresponding` list shows no †. Confirmed by the author: corresponding author of the IJCV 2025 paper;
@@ -33,33 +34,41 @@ sole first author of PointCVaR (no \* or †). IJCAI 2025 follows the proceeding
 
 ## Design
 
-The structure of the LLLab site (`OverviewView.vue` in the platform repository) on blank rice paper with a little light:
-ink `#1c1e1f` on `#f7f5f0`, celadon `#3b665d` for accents, and one vermilion seal beside the name. All tokens are at
-the top of `src/styles/site.css`.
+The structure of the LLLab site (`OverviewView.vue` in the platform repository) in black on white: ink `#111111` on
+`#ffffff`, layers of `#f7f7f8` and `#f1f1f3`, secondary text `#55555a`, and hairlines of 8% black. The interface has no
+hue at all, and the seal beside the name is cut in ink. `npm test` rejects tinted colours. All tokens are at the top of
+`src/styles/site.css`.
 
 | From LLLab | Here |
 | --- | --- |
-| Floating glass navigation with a sliding pill | `SiteNav.vue` |
+| Floating navigation with a sliding pill | `SiteNav.vue` |
 | Mesh background, scattered letters, scroll cue | `SpaceField.vue`, `HomePage.vue` |
 | `.work-card` carousel | `LatestWorks.vue`, `WorkCard.vue` |
-| `.mission-card` with its canvas | `MissionCard.vue` |
+| `.mission-card` | `MissionCard.vue` |
 | `.overview-research__layout` | `ResearchAreas.vue` |
 
-Canvases pause off screen and stand still under reduced motion (`src/utils/canvasAnimation.js`, from LLLab).
-
-- Fonts are self-hosted through Fontsource, sans-serif throughout: Manrope (name, headings, figures, hero letters),
-  Inter (text), JetBrains Mono (dates, venues), and Noto Sans SC for all Chinese.
-- The portrait and research images are toned in CSS only; the files are untouched.
-- The site carries no slogans. The mission card is the About section: figures and biography only.
+- The portrait cross-fades through four styles (`PortraitStage.vue`): every 4.5 seconds, on a click, or with the dots.
+  Only the first file is in the page; the others load after it. It stops off screen, in hidden tabs and under
+  reduced motion.
+- Nothing else moves on its own. The mesh is a still SVG, `src/styles/mesh.svg`, drawn by `scripts/draw-mesh.mjs`.
+- The site carries no slogans and no tallies of papers or awards. The mission card is the About section: biography only.
 - None of the publications is a healthcare paper, so that research area shows BreathAI and lists two papers under
   "General machine learning". Add healthcare papers to `AREAS` in `src/document.js` when there are any.
 
+## Fonts
+
+Self-hosted in `src/fonts/`, cut down to the glyphs and weights in use: Manrope (name, headings, hero letters), Inter
+(text), JetBrains Mono (dates, venues) and Noto Sans SC (all Chinese), each under the SIL Open Font License. New Chinese
+characters show in the reader's system font until `scripts/subset-fonts.py` is run again; `npm test` lists them.
+
 ## Images
 
+`portrait-*.webp` are the four hero styles; `portrait.jpg` is the square photograph for link previews (`og:image`).
+`nus-*.webp` and `campus3d.webp` are animated, with fewer frames than the originals to keep them small.
 `llscenes-garden.webp` is the RGB render from the template repository. `scene-to-scene.webp` and `omniroam.webp`
 are figures from arXiv 2612.36757 and 2603.30045.
 `papers/*.webp` are 480 × 292 crops of figures from the papers they stand for (`campus3d.webp`: first frame of the
-project animation). `breathai-cover.webp` is cropped from the poster `breathai.jpg`.
+project animation). `breathai-cover.webp` is cropped from the poster `breathai.webp`.
 
 ## Deploy
 

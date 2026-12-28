@@ -1,6 +1,6 @@
 <template>
   <article class="work-card" :class="{ 'work-card--lead': lead }">
-    <img class="work-card__media" :src="work.image.src" :alt="work.title" :width="work.image.width" :height="work.image.height" :style="{ objectPosition: work.image.position }" />
+    <img class="work-card__media" :src="work.image.src" :alt="work.title" :width="work.image.width" :height="work.image.height" :style="{ objectPosition: work.image.position }" loading="lazy" decoding="async" />
     <div class="work-card__shade"></div>
     <div class="work-card__content">
       <VenueLine :paper="work" />

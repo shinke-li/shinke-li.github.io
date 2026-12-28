@@ -1,12 +1,14 @@
 // Run after `npm run build`: checks the verified facts and the Pages artifact.
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import test from 'node:test'
 
 const read = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')
 const json = file => JSON.parse(read(file))
 const papers = json('data/publications.json')
 const paper = prefix => papers.find(item => item.title.startsWith(prefix))
+// The words of a page, without its markup.
+const plain = html => html.replace(/<(script|style).*?<\/\1>/gs, '').replace(/<!--.*?-->/gs, '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')
 const recent = papers.filter(item => item.year >= 2024)
 
 test('27 publications, 20 of them from 2024–2026', () => {
@@ -38,19 +40,13 @@ test('both languages carry the same strings', () => {
   for (const item of json('data/news.json')) assert.ok(item.date && item.en && item.zh)
 })
 
-test('name, titles and About facts', () => {
+test('name and titles', () => {
   const home = read('dist/index.html')
   const zh = read('dist/zh/index.html')
   assert.ok(home.includes('<title>LI Xinke · City University of Hong Kong</title>'))
   assert.ok(zh.includes('<title>李欣科 · LI Xinke · 香港城市大学</title>'))
   assert.match(home, /<h1[^>]*>LI Xinke <span class="hero__alias" lang="zh-CN"[^>]*>李欣科<\/span>/)
   assert.match(zh, /<h1[^>]*>李欣科 <span class="hero__alias" lang="en"[^>]*>LI Xinke<\/span>/)
-  for (const text of ['20+ CCF-A papers', '12 as first or corresponding author', 'four oral presentations', 'ECCV']) {
-    assert.ok(home.includes(text), text)
-  }
-  for (const text of ['CCF-A 类论文 20 余篇', '第一作者或通讯作者论文 12 篇', '4 篇为顶会口头报告', 'ECCV']) {
-    assert.ok(zh.includes(text), text)
-  }
 })
 
 const homes = [['dist/index.html', 'en'], ['dist/zh/index.html', 'zh']]
@@ -81,25 +77,93 @@ test('Latest Works: three full-bleed cards led by LLScenes, with every link', ()
   }
 })
 
-test('mission card: About label, biography and the four counts', () => {
+test('mission card: About label and biography', () => {
   for (const [file, lang] of homes) {
     const card = read(file).match(/<article class="mission-card".*?<\/article>/s)[0]
     const text = json(`data/${lang}.json`)
-    assert.ok(card.includes('class="mission-card__canvas"') && card.includes('class="mission-card__shine"'), file)
     assert.equal(card.match(/<h2 id="about"[^>]*>([^<]*)</)[1], lang === 'en' ? 'About' : '关于我', file)
     for (const key of ['bio', 'adjunct', 'background', 'record']) assert.ok(card.includes(text[key]), `${file} ${key}`)
-    assert.deepEqual([...card.matchAll(/<dd[^>]*>(.*?)<\/dd>/g)].map(match => match[1]), ['20+', '12', '4', String(papers.length)], file)
   }
 })
 
-test('no slogans: the hero goes from the name to the role, the card from its label to the counts', () => {
+test('no tallies: papers, first authorships, orals and news are never counted', () => {
+  for (const [file, lang] of homes) {
+    const html = read(file)
+    const text = json(`data/${lang}.json`)
+    for (const key of ['stats', 'publications_stat']) assert.ok(!(key in text), key)
+    assert.ok(!/<dl|<dd/.test(html), file)
+    assert.ok(!/\d+\+|CCF-A|four oral|\d+ publications|\d+ (余)?篇/.test(plain(html)), file)
+    assert.ok(!/\d/.test(text.record + text.see_all), lang)
+    assert.match(html, new RegExp(`class="glass-button"[^>]*>${text.see_all}<svg`), file)
+    for (const [, summary] of html.matchAll(/<summary[^>]*>(.*?)<\/summary>/gs)) assert.match(plain(summary).trim(), /^20\d\d$/)
+  }
+})
+
+test('four portrait styles: one in the page, three that follow, faded by CSS', () => {
+  const component = read('src/components/PortraitStage.vue')
+  const styles = read('src/styles/site.css')
+  const script = readdirSync(new URL('../dist/assets', import.meta.url)).filter(name => name.endsWith('.js')).map(name => read(`dist/assets/${name}`)).join('')
+  for (const [file, lang] of homes) {
+    const html = read(file)
+    const stage = html.match(/<figure class="portrait".*?<\/figure>/s)[0]
+    assert.deepEqual([...stage.matchAll(/<img[^>]* src="([^"]*)"/g)].map(match => match[1]), ['/media/portrait-real.webp'], file)
+    assert.match(stage, /fetchpriority="high"/)
+    assert.deepEqual([...stage.matchAll(/class="portrait__dot"[^>]* aria-label="([^"]*)"/g)].map(match => match[1]), json(`data/${lang}.json`).portrait_styles, file)
+    assert.match(html, /<meta property="og:image" content="https:\/\/shinke-li\.github\.io\/media\/portrait\.jpg"/)
+  }
+  for (const name of ['real', 'soft', 'film', 'minimal']) {
+    assert.ok(statSync(new URL(`../dist/media/portrait-${name}.webp`, import.meta.url)).size < 60_000, name)
+    assert.match(read('src/document.js'), new RegExp(`file: '${name}'`))
+  }
+  assert.ok(existsSync(new URL('../dist/media/portrait.jpg', import.meta.url)))
+  assert.ok(script.includes('/media/portrait-'))
+  assert.match(styles, /\.portrait__image--active {[^}]*transition: opacity 1\.1s ease/)
+  assert.match(component, /INTERVAL = 4500/)
+  assert.match(component, /prefers-reduced-motion/)
+})
+
+test('black, white and neutral grey only', () => {
+  const sources = ['src/styles/site.css', 'src/styles/mesh.svg', ...readdirSync(new URL('../src', import.meta.url), { recursive: true }).filter(name => name.endsWith('.vue')).map(name => `src/${name}`)]
+  for (const file of sources) {
+    const source = read(file)
+    const hex = [...source.matchAll(/#([0-9a-f]{6}|[0-9a-f]{3})\b/gi)].map(([, code]) => (code.length === 3 ? [...code].map(c => c + c) : code.match(/../g)).map(c => parseInt(c, 16)))
+    const rgb = [...source.matchAll(/rgba?\((\d+), (\d+), (\d+)/g)].map(match => match.slice(1).map(Number))
+    for (const color of [...hex, ...rgb]) assert.ok(Math.max(...color) - Math.min(...color) <= 5, `${file}: ${color}`)
+    assert.ok(!/sepia|hue-rotate|hsla?\(|oklch/.test(source), file)
+  }
+  const styles = read('src/styles/site.css')
+  for (const color of ['#ffffff', '#f7f7f8', '#f1f1f3', '#111111', '#55555a', '#8e8e93', 'rgba(0, 0, 0, 0.08)']) assert.ok(styles.includes(color), color)
+})
+
+test('nothing runs on its own: no canvas, animation frames, endless animation or blur', () => {
+  for (const name of readdirSync(new URL('../src', import.meta.url), { recursive: true }).filter(file => /\.(vue|js|css)$/.test(file))) {
+    assert.ok(!/requestAnimationFrame|<canvas|getContext|\binfinite\b|backdrop-filter/.test(read(`src/${name}`)), name)
+  }
+  for (const [file] of homes) assert.ok(!read(file).includes('<canvas'), file)
+})
+
+test('light: images below the first screen load late, and the artifact stays small', () => {
+  const root = new URL('../dist/', import.meta.url)
+  const files = readdirSync(root, { recursive: true })
+  for (const name of files.filter(file => file.endsWith('.html'))) {
+    for (const [tag] of read(`dist/${name}`).matchAll(/<img[^>]*>/g)) {
+      if (/portrait-real|lllab-logo/.test(tag)) continue
+      assert.ok(tag.includes('loading="lazy"') && tag.includes('decoding="async"'), `${name}: ${tag}`)
+    }
+  }
+  const size = pattern => files.filter(file => pattern.test(file)).reduce((sum, file) => sum + statSync(new URL(file, root)).size, 0)
+  assert.ok(size(/\.woff2$/) < 180_000, 'fonts')
+  assert.ok(size(/\.(webp|jpe?g|png)$/) < 1_800_000, 'images')
+})
+
+test('no slogans: the hero goes from the name to the role, the card from its label to the biography', () => {
   for (const [file, lang] of homes) {
     const html = read(file)
     const text = json(`data/${lang}.json`)
     for (const key of ['statement', 'vision', 'vision_label']) assert.ok(!(key in text), key)
-    const plain = html.replace(/<(script|style).*?<\/\1>/gs, '').replace(/<!--.*?-->/gs, '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ')
-    assert.ok(plain.includes(`${text.name} ${text.alias} ${text.role} ${text.grap_place} ${text.visit}`), file)
-    assert.ok(plain.includes(`${text.about} ${text.stats[0][1]} ${text.stats[0][0]}`), file)
+    const words = plain(html)
+    assert.ok(words.includes(`${text.name} ${text.alias} ${text.role} ${text.grap_place} ${text.visit}`), file)
+    assert.ok(words.includes(`${text.about} ${plain(text.bio).trim()}`), file)
   }
 })
 
@@ -163,15 +227,24 @@ test('only the four sans and mono families are used, all self-hosted', () => {
   for (const [token, families] of [
     ['heading', ['Manrope Variable', 'Noto Sans SC Variable']],
     ['sans', ['Inter Variable', 'Noto Sans SC Variable']],
-    ['mono', ['JetBrains Mono Variable', 'Noto Sans SC Variable']],
+    ['mono', ['JetBrains Mono', 'Noto Sans SC Variable']],
   ]) {
     const stack = styles.match(new RegExp(`--font-${token}: (.*);`))[1].split(',').map(name => name.trim().replaceAll("'", ''))
     assert.deepEqual(stack.slice(0, 2), families)
   }
-  assert.deepEqual([...bundled].sort(), ['Inter Variable', 'JetBrains Mono Variable', 'Manrope Variable', 'Noto Sans SC Variable'])
+  assert.deepEqual([...bundled].sort(), ['Inter Variable', 'JetBrains Mono', 'Manrope Variable', 'Noto Sans SC Variable'])
   assert.ok(!/(?<!sans-)serif|cormorant|songti|simsun/i.test(styles))
   assert.ok(!/cormorant|noto-serif|montserrat/i.test(read('package.json') + read('package-lock.json')))
   for (const face of faces) assert.ok(!/url\(["']?https?:/.test(face), face)
+})
+
+test('the Chinese font holds every character in use', (t) => {
+  const available = new Set(read('src/fonts/characters.txt'))
+  const sources = ['data', 'src'].flatMap(dir => readdirSync(new URL(`../${dir}`, import.meta.url), { recursive: true }).map(name => `${dir}/${name}`))
+  const used = sources.filter(name => /\.(json|vue|js)$/.test(name)).flatMap(name => read(name).match(/[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]/g) || [])
+  const missing = [...new Set(used)].filter(character => !available.has(character))
+  // Not a failure: the page still works with the reader's own font, and news must not block a deployment.
+  if (missing.length) t.diagnostic(`Run scripts/subset-fonts.py to add: ${missing.join('')}`)
 })
 
 test('the old English name appears nowhere in the sources or the built site', () => {

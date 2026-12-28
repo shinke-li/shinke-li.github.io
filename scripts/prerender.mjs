@@ -9,10 +9,11 @@ const dist = new URL('../dist/', import.meta.url).pathname
 const template = await readFile(path.join(dist, 'index.html'), 'utf8')
 const escape = value => value.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
 
-// The fonts every first screen needs, fetched before the stylesheet asks for them.
-const preloads = (await readdir(path.join(dist, 'assets')))
-  .filter(name => /^(manrope|inter)-latin-wght-normal-.*\.woff2$/.test(name))
-  .map(name => `<link rel="preload" as="font" type="font/woff2" href="/assets/${name}" crossorigin />`)
+// The fonts a first screen needs, fetched before the stylesheet asks for them.
+const fonts = await readdir(path.join(dist, 'assets'))
+const preloads = (...names) => names
+  .map(name => fonts.find(file => file.startsWith(`${name}-`) && file.endsWith('.woff2')))
+  .map(file => `<link rel="preload" as="font" type="font/woff2" href="/assets/${file}" crossorigin />`)
 
 async function write(file, content) {
   const target = path.join(dist, file)
@@ -29,11 +30,12 @@ function fill(lang, head, html) {
 
 for (const page of pages) {
   const document = documents[page.lang]
+  const { share_image: share } = document.site
   const tab = document.tabs.find(item => item.id === page.tab)
   const title = tab.is_home ? document.site.browser_title : `${tab.label} · ${document.site.browser_title}`
   const alternate = lang => `${ORIGIN}${pages.find(item => item.lang === lang && item.tab === page.tab).path}`
   const head = [
-    ...preloads,
+    ...preloads('manrope', 'inter', 'noto-sans-sc-core', ...(page.lang === 'zh' ? ['noto-sans-sc-site'] : [])),
     `<title>${escape(title)}</title>`,
     `<meta name="description" content="${escape(document.site.meta_description)}" />`,
     `<link rel="canonical" href="${ORIGIN}${page.path}" />`,
@@ -44,7 +46,9 @@ for (const page of pages) {
     `<meta property="og:title" content="${escape(title)}" />`,
     `<meta property="og:description" content="${escape(document.site.meta_description)}" />`,
     `<meta property="og:url" content="${ORIGIN}${page.path}" />`,
-    `<meta property="og:image" content="${ORIGIN}${document.site.avatar_url}" />`,
+    `<meta property="og:image" content="${ORIGIN}${share.url}" />`,
+    `<meta property="og:image:width" content="${share.width}" />`,
+    `<meta property="og:image:height" content="${share.height}" />`,
   ].join('\n    ')
   await write(`${page.path.slice(1)}index.html`, fill(document.lang, head, await render(page.path)))
 }

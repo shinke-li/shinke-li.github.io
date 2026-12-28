@@ -9,7 +9,7 @@
   <div v-else class="site">
     <SiteNav :doc="doc" :lang="lang" :tab="tab" :other-path="otherPath" :other-locale="otherLocale" />
 
-    <main :key="route.path" class="page">
+    <main :key="route.path" class="page" :class="{ 'page--enter': navigated }">
       <component :is="pageComponents[tab.id]" :tab="tab" :doc="doc" />
     </main>
 
@@ -27,7 +27,7 @@
 </template>
 
 <script setup>
-import { computed, onMounted, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { documents, tabPath } from './document.js'
 import SiteNav from './components/SiteNav.vue'
@@ -56,5 +56,10 @@ function applyMetadata() {
   if (meta) meta.content = site.meta_description
 }
 onMounted(applyMetadata)
-watch(() => route.path, applyMetadata)
+// The first page is already on screen when the script starts; only later ones fade in.
+const navigated = ref(false)
+watch(() => route.path, () => {
+  navigated.value = true
+  applyMetadata()
+})
 </script>

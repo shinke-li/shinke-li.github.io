@@ -7,9 +7,7 @@
       </div>
 
       <figure class="portrait">
-        <div class="portrait__mount">
-          <img :src="site.avatar_url" :alt="site.name" width="1249" height="1249" fetchpriority="high" />
-        </div>
+        <PortraitStage :portraits="site.portraits" :name="site.name" :next-label="doc.ui.portrait_next" />
       </figure>
 
       <div class="hero__details">
@@ -25,7 +23,7 @@
 
     <!-- LLLab's scattered letters, as far away as a watermark. -->
     <p class="hero__letters" aria-hidden="true">
-      <span v-for="([letter, parallax], index) in letters" :key="index" :style="{ '--parallax': parallax }">{{ letter }}</span>
+      <span v-for="(letter, index) in 'LLLAB'" :key="index">{{ letter }}</span>
     </p>
 
     <button class="scroll-cue" :class="{ 'scroll-cue--hidden': !cueVisible }" type="button" @click="scrollToWorks">
@@ -49,7 +47,7 @@
     <header class="section-head"><h2 id="news">{{ tab.news.title }}</h2></header>
     <div class="news__years">
       <details v-for="({ year, items }, index) in tab.news.years" :key="year" :open="index === 0">
-        <summary><h3>{{ year }}</h3><span class="mono" aria-hidden="true">{{ String(items.length).padStart(2, '0') }}</span></summary>
+        <summary><h3>{{ year }}</h3></summary>
         <ol>
           <li v-for="item in items" :key="item.html">
             <time class="mono" :datetime="item.date">{{ item.month }}</time>
@@ -67,21 +65,15 @@ import CopyEmail from '../components/CopyEmail.vue'
 import Icon from '../components/Icon.vue'
 import LatestWorks from '../components/LatestWorks.vue'
 import MissionCard from '../components/MissionCard.vue'
+import PortraitStage from '../components/PortraitStage.vue'
 import ResearchAreas from '../components/ResearchAreas.vue'
 import SpaceField from '../components/SpaceField.vue'
 
 const props = defineProps({ tab: { type: Object, required: true }, doc: { type: Object, required: true } })
 const site = computed(() => props.doc.site)
 
-// Letter and parallax factor, as in OverviewView.vue.
-const letters = [['L', -0.015], ['L', 0.01], ['L', -0.005], ['A', 0.01], ['B', -0.015]]
 const cueVisible = ref(true)
 
-function onPointer(event) {
-  const { style } = document.documentElement
-  style.setProperty('--pointer-x', `${event.clientX - window.innerWidth / 2}px`)
-  style.setProperty('--pointer-y', `${event.clientY - window.innerHeight / 2}px`)
-}
 function onScroll() { cueVisible.value = window.scrollY <= 30 }
 function scrollToWorks() {
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -91,10 +83,8 @@ function scrollToWorks() {
 onMounted(() => {
   onScroll()
   window.addEventListener('scroll', onScroll, { passive: true })
-  window.addEventListener('mousemove', onPointer, { passive: true })
 })
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll)
-  window.removeEventListener('mousemove', onPointer)
 })
 </script>

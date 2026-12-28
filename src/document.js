@@ -11,6 +11,15 @@ const PRIZES = 'https://scholars.cityu.edu.hk/en/prizes/'
 const MARKS = { equal: '*', corresponding: '†', shared: '‡' }
 const ZH_LINKS = { Paper: '论文', Project: '项目', Code: '代码', Data: '数据' }
 
+// The hero portrait's four styles, in the order of `portrait_styles` in data/. Each file frames the face
+// a little differently, so `align` brings the eyes to one place and only the style changes in a cross-fade.
+const PORTRAITS = [
+  { file: 'real', align: 'translate(-0.3%, -4.2%) scale(1.034)' },
+  { file: 'soft', align: 'translate(-3.74%, -5.97%) scale(1.096)' },
+  { file: 'film', align: 'translate(-2.18%, -3.15%) scale(1.065)' },
+  { file: 'minimal', align: 'translate(-0.15%, -0.09%) scale(1.003)' },
+]
+
 const escapeHtml = value => value.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
 export const paperAnchor = paper => `paper-${paper.legacy || paper.links.Paper.split('/').pop()}`
 
@@ -55,7 +64,7 @@ const findPaper = prefix => publications.find(item => item.title.startsWith(pref
 // The large cards on the home page; LLScenes comes first and is the widest.
 function featured(t, isZh) {
   const picks = [
-    ['LLScenes', { src: '/media/llscenes-garden.webp', width: 1536, height: 864, position: '50% 50%' }, t.featured.llscenes],
+    ['LLScenes', { src: '/media/llscenes-garden.webp', width: 1440, height: 810, position: '50% 50%' }, t.featured.llscenes],
     ['Scene-to-Scene', { src: '/media/scene-to-scene.webp', width: 1200, height: 462, position: '56% 50%' }, t.featured.scene],
     ['OmniRoam', { src: '/media/omniroam.webp', width: 960, height: 482, position: '4% 50%' }, t.featured.omni],
   ]
@@ -108,14 +117,13 @@ function homeTab(t, isZh, prefix) {
       title: t.about,
       lead: t.bio,
       paragraphs: [t.adjunct, t.background, t.record],
-      stats: [...t.stats, [String(publications.length), t.publications_stat]],
     },
-    // Label and position (share of the hero's width and height) of the marks on the mesh.
-    marks: [[t.marks[0], 0.5, 0.2], [t.marks[1], 0.545, 0.47], [t.marks[2], 0.47, 0.68]],
+    // Label and position of the marks, on vertices printed by scripts/draw-mesh.mjs.
+    marks: [[t.marks[0], '47.43%', '19.79%'], [t.marks[1], '55.2%', '47.68%'], [t.marks[2], '50.2%', '67.47%']],
     works: {
       title: t.works,
       items: featured(t, isZh),
-      more: { label: t.see_all.replace('{count}', publications.length), url: `${prefix}/publications/` },
+      more: { label: t.see_all, url: `${prefix}/publications/` },
     },
     research: { title: t.research, areas: researchAreas(t, isZh) },
     news: { title: t.news, years: byYear(entries, item => Number(item.date.slice(0, 4))) },
@@ -123,17 +131,12 @@ function homeTab(t, isZh, prefix) {
 }
 
 function publicationsTab(t, isZh) {
-  let number = publications.length
   return {
     id: 'publications', slug: 'publications', label: t.publications,
-    count: publications.length,
     notes: [t.legend, t.scholar_note],
     years: byYear(publications, paper => paper.year).map(({ year, items }) => ({
       year,
-      items: items.map(paper => paperItem(paper, isZh, {
-        anchor: paperAnchor(paper),
-        number: String(number--).padStart(2, '0'),
-      })),
+      items: items.map(paper => paperItem(paper, isZh, { anchor: paperAnchor(paper) })),
     })),
   }
 }
@@ -146,7 +149,7 @@ function breathAI(t) {
     images: [{ src: '/media/breathai-cover.webp', width: 640, height: 400 }],
     links: [
       link(t.video, 'https://www.youtube.com/watch?v=VW7mhA68fhA'),
-      link(t.poster, '/media/breathai.jpg'),
+      link(t.poster, '/media/breathai.webp'),
       link(t.ai_good, 'https://aiforgood.itu.int/speaker/breath-ai/'),
       link(t.asia, `${PRIZES}gold-award-at-the-4th-asia-exhibition-of-innovations-and-inventio`),
       link(t.geneva, `${PRIZES}bronze-medal-medal-at-the-50th-international-exhibition-of-invent-2`),
@@ -163,8 +166,8 @@ function projectsTab(t) {
       {
         title: 'Virtual NUS', description: t.nus,
         images: [
-          { src: '/media/nus-outdoor.webp', width: 640, height: 480 },
-          { src: '/media/nus-indoor.webp', width: 640, height: 480 },
+          { src: '/media/nus-outdoor.webp', width: 560, height: 420 },
+          { src: '/media/nus-indoor.webp', width: 560, height: 420 },
         ],
         links: [link(t.video, 'https://www.youtube.com/watch?v=J7V_OwjCc74')],
       },
@@ -217,7 +220,9 @@ function buildDocument(t, isZh) {
       status: t.visit,
       browser_title: t.browser_title,
       meta_description: t.meta,
-      avatar_url: '/media/portrait.jpg',
+      portraits: PORTRAITS.map(({ file, align }, index) => ({ src: `/media/portrait-${file}.webp`, align, label: t.portrait_styles[index] })),
+      // The square photograph for link previews; JPEG, since some of them cannot read WebP.
+      share_image: { url: '/media/portrait.jpg', width: 800, height: 800 },
       email: 'xinkeli@cityu.edu.hk',
       profiles: [
         { label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=l4LPBs0AAAAJ' },

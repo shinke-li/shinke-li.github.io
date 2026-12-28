@@ -1,16 +1,15 @@
 <template>
   <header class="site-nav">
-    <div class="nav-halo" aria-hidden="true"></div>
+    <div class="nav-veil" aria-hidden="true"></div>
     <div class="site-nav__row">
       <div class="glass-panel site-nav__brand">
         <a class="site-nav__logo" href="https://lllab.org" aria-label="LLLab">
-          <img src="/media/lllab-logo-light.png" alt="" width="128" height="128" />
+          <img src="/media/lllab-logo-light.png" alt="" width="128" height="128" decoding="async" />
         </a>
         <RouterLink class="site-nav__name" :to="tabPath(lang, doc.tabs[0])">{{ doc.site.name }}</RouterLink>
       </div>
 
-      <nav ref="container" class="glass-panel site-nav__tabs" aria-label="Primary navigation" @mousemove="moveGlow">
-        <span class="site-nav__glow" aria-hidden="true"></span>
+      <nav ref="container" class="glass-panel site-nav__tabs" aria-label="Primary navigation">
         <span class="active-tab-pill" :style="pill" aria-hidden="true"></span>
         <RouterLink v-for="item in doc.tabs" :key="item.id" :to="tabPath(lang, item)" :data-tab="item.id">{{ item.label }}</RouterLink>
       </nav>
@@ -55,12 +54,6 @@ function measure(animate = false) {
 }
 watch(() => props.tab.id, () => nextTick(() => measure(true)))
 watch(() => props.lang, () => nextTick(() => measure()))
-
-function moveGlow(event) {
-  const rect = container.value.getBoundingClientRect()
-  container.value.style.setProperty('--glow-x', `${event.clientX - rect.left}px`)
-  container.value.style.setProperty('--glow-y', `${event.clientY - rect.top}px`)
-}
 
 const open = ref(false)
 const trigger = ref(null)

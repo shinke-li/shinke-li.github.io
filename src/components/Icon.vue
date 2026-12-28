@@ -10,6 +10,7 @@ defineProps({ name: { type: String, required: true }, size: { type: Number, defa
 const paths = {
   left: ['m15 18-6-6 6-6'],
   right: ['m9 18 6-6-6-6'],
+  arrow: ['M5 12h14', 'm13 6 6 6-6 6'],
   down: ['m6 9 6 6 6-6'],
   menu: ['M4 6h16', 'M4 12h16', 'M4 18h16'],
   close: ['M18 6 6 18', 'm6 6 12 12'],

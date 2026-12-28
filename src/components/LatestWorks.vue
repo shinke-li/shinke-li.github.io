@@ -3,7 +3,7 @@
     <header class="wrap section-head">
       <h2 id="works-title">{{ works.title }}</h2>
       <div class="section-head__actions">
-        <RouterLink class="glass-button" :to="works.more.url">{{ works.more.label }}<Icon name="right" :size="16" /></RouterLink>
+        <RouterLink class="glass-button" :to="works.more.url">{{ works.more.label }}<Icon name="arrow" :size="16" /></RouterLink>
         <template v-if="scrollable">
           <button class="carousel-button" type="button" :disabled="!canScroll.left" :aria-label="ui.previous_works" @click="scroll(-1)"><Icon name="left" /></button>
           <button class="carousel-button" type="button" :disabled="!canScroll.right" :aria-label="ui.next_works" @click="scroll(1)"><Icon name="right" /></button>

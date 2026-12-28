@@ -20,4 +20,6 @@ export default defineConfig(({ isPreview }) => ({
   plugins: [vue(), notFoundPage],
   // Preview serves the prerendered files as GitHub Pages does; dev needs the history fallback.
   appType: isPreview ? 'mpa' : 'spa',
+  // Fonts stay files, so that each page downloads only the ones it needs.
+  build: { assetsInlineLimit: 0 },
 }))

@@ -43,14 +43,10 @@
   "browser_title": "李欣科 · LI Xinke · 香港城市大学",
   "adjunct": "我同时兼任香港城市大学成都研究院副研究员（2024 年 7 月至今）。",
   "background": "加入香港城市大学之前，我在新加坡国立大学（NUS）担任研究员并攻读博士学位，师从 <a href='https://www.sutd.edu.sg/profile/chee-yeow-meng/'>Chee Yeow Meng 教授</a>，此前在该校取得电子与计算机工程硕士学位。我也是呼气疾病诊断项目 BreathAI 的人工智能技术开发者。",
-  "record": "累计发表 CCF-A 类论文 20 余篇，其中第一作者或通讯作者论文 12 篇。研究成果发表于 CVPR、ICCV、ECCV、ICLR、NeurIPS、SIGGRAPH、ACM Multimedia、IJCAI、AAAI、IJCV、IEEE T-ITS、IEEE JSTSP 等会议和期刊，其中 4 篇为顶会口头报告论文。",
-  "stats": [
-    ["20+", "CCF-A 论文"],
-    ["12", "CCF-A 第一 / 通讯作者"],
-    ["4", "顶会口头报告"]
-  ],
-  "publications_stat": "论文总数",
-  "see_all": "查看全部 {count} 篇论文",
+  "record": "研究成果发表于 CVPR、ICCV、ECCV、ICLR、NeurIPS、SIGGRAPH、ACM Multimedia、IJCAI、AAAI、IJCV、IEEE T-ITS、IEEE JSTSP 等会议和期刊。",
+  "see_all": "查看全部论文",
+  "portrait_next": "切换到下一种头像风格",
+  "portrait_styles": ["真实", "柔和", "黑白胶片", "极简素描"],
   "scholar_note": "另见 <a href='https://scholar.google.com/citations?user=l4LPBs0AAAAJ'>Google Scholar</a>。",
   "featured": {
     "scene": "利用视频生成先验实现三维场景转换。",
