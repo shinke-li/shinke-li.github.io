@@ -1,29 +1,25 @@
 #!/usr/bin/env python3
-"""Rebuilds src/fonts/ with only the glyphs and weights this site sets.
+"""Rebuilds site/assets/fonts/ with only the glyphs and weights this site sets.
 
-Run it after adding Chinese text with new characters (`npm test` lists any that are missing;
-until then they fall back to the reader's system font):
+Run it after adding Chinese text with new characters; until then those show in the reader's system font:
 
     pip install fonttools brotli
-    npm ci
-    python3 scripts/subset-fonts.py NotoSansSC[wght].ttf
+    python3 scripts/subset-fonts.py Inter.ttf Quicksand.ttf NotoSansSC.ttf
 
-The Noto file comes from https://github.com/google/fonts/tree/main/ofl/notosanssc.
+The three variable fonts come from https://github.com/google/fonts (ofl/inter, ofl/quicksand, ofl/notosanssc);
+the "latin-wght-normal" files of Fontsource work as well.
 """
 import re
 import sys
-from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 from fontTools.subset import Options, Subsetter
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 
-ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / 'src/fonts'
-SOURCES = ROOT / 'node_modules/@fontsource-variable'
+SITE = Path(__file__).resolve().parent.parent / 'site'
 
-# Everything Chinese that English pages show: the alias and its seal, the language button and the 404 page.
+# All the Chinese on English pages and 404.html; also listed as unicode-range in style.css.
 CORE = set('李欣科中文页面未找到主')
 LATIN = {chr(c) for c in [*range(0x20, 0x7F), *range(0xA0, 0x100)]} | set('–—‘’“”†•…→−')
 
@@ -36,32 +32,22 @@ def build(source, name, characters, weights):
     subsetter.populate(text=''.join(characters))
     # Glyphs first: narrowing the weights of the whole Noto file would take minutes.
     subsetter.subset(font)
-    instancer.instantiateVariableFont(font, {'wght': weights}, inplace=True)
+    axes = {'wght': weights}
+    if 'opsz' in {axis.axisTag for axis in font['fvar'].axes}:
+        axes['opsz'] = 14
+    instancer.instantiateVariableFont(font, axes, inplace=True)
     font.flavor = 'woff2'
-    font.save(OUT / name)
-    return f'{name}: {len(characters)} characters, {(OUT / name).stat().st_size / 1024:.1f} KB'
-
-
-def site_characters():
-    files = [*(ROOT / 'data').glob('*.json'), *(ROOT / 'src').rglob('*.vue'), *(ROOT / 'src').rglob('*.js')]
-    text = ''.join(file.read_text(encoding='utf-8') for file in files)
-    return set(re.findall(r'[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]', text))
+    target = SITE / 'assets/fonts' / name
+    font.save(target)
+    print(f'{name}: {len(characters)} characters, {target.stat().st_size / 1024:.1f} KB')
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 2:
+    if len(sys.argv) != 4:
         sys.exit(__doc__)
-    OUT.mkdir(exist_ok=True)
-    noto = sys.argv[1]
-    chinese = site_characters() | CORE
-    (OUT / 'characters.txt').write_text(''.join(sorted(chinese)) + '\n', encoding='utf-8')
-    jobs = [
-        (noto, 'noto-sans-sc-core.woff2', CORE, (400, 700)),
-        (noto, 'noto-sans-sc-site.woff2', chinese, (400, 700)),
-        (SOURCES / 'manrope/files/manrope-latin-wght-normal.woff2', 'manrope.woff2', LATIN, (200, 700)),
-        (SOURCES / 'inter/files/inter-latin-wght-normal.woff2', 'inter.woff2', LATIN, (400, 600)),
-        (SOURCES / 'jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2', 'jetbrains-mono.woff2', LATIN, 400),
-    ]
-    with ProcessPoolExecutor() as pool:
-        for line in pool.map(build, *zip(*jobs)):
-            print(line)
+    inter, quicksand, noto = sys.argv[1:]
+    chinese = set(re.findall(r'[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]', (SITE / 'zh/index.html').read_text(encoding='utf-8')))
+    build(inter, 'inter.woff2', LATIN, (400, 700))
+    build(quicksand, 'quicksand.woff2', LATIN, (500, 700))
+    build(noto, 'noto-sans-sc-core.woff2', CORE, (400, 700))
+    build(noto, 'noto-sans-sc-site.woff2', chinese | CORE, (400, 700))

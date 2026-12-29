@@ -10,7 +10,6 @@
   "city": "香港城市大学",
   "bio": "我是香港城市大学数据科学系全球研究助理教授，研究大规模三维场景。采集到的场景通常只是一组无序的点或高斯，我研究如何从中恢复层次与关系，并利用这些结构生成、编辑和控制新的场景。这项研究始于室外点云的理解与模型鲁棒性，目前延伸至全景视频生成，以及由智能体根据真实扫描构建三维场景。我是 <a href='https://lllab.org/'>LLLab</a> 联合创始人，目前在新加坡南洋理工大学访问陶大程教授。",
   "visit": "目前正在新加坡南洋理工大学（NTU）访问陶大程教授。",
-  "copy": "复制",
   "copied": "已复制",
   "copy_label": "复制邮箱地址",
   "breath": "我负责开发人工智能模型，利用呼气中的化学标志物筛查疾病。项目由 Freddy Boey 教授和 Chee Yeow Meng 教授发起。",
@@ -42,14 +41,6 @@
   "legend": "仅标注李欣科本人：<strong>*</strong> 共同第一作者 · <strong>†</strong> 通讯作者",
   "meta": "李欣科（LI Xinke），香港城市大学数据科学系全球研究助理教授、LLLab 联合创始人。从无序的三维数据中恢复结构，再用结构生成、编辑和控制场景。",
   "browser_title": "李欣科 · LI Xinke · 香港城市大学",
-  "see_all": "查看全部论文",
-  "portrait_next": "切换到下一种头像风格",
-  "portrait_styles": [
-    "真实",
-    "水墨淡彩",
-    "黑白胶片",
-    "极简素描"
-  ],
   "scholar_note": "另见 <a href='https://scholar.google.com/citations?user=l4LPBs0AAAAJ'>Google Scholar</a>。",
   "featured": {
     "scene": "利用视频生成先验实现三维场景转换。",
@@ -70,21 +61,12 @@
   "course_page": "课程主页",
   "isem": "新加坡国立大学工业系统工程与管理系（ISEM）",
   "mentoring_title": "学生与研究人员",
-  "service_title": "审稿人",
   "poster": "海报",
   "present": "至今",
   "research": "研究方向",
   "about": "关于我",
-  "scroll": "向下浏览",
-  "previous_works": "上一项工作",
-  "next_works": "下一项工作",
   "open_menu": "站点导航",
   "close_menu": "关闭菜单",
-  "marks": [
-    "点云",
-    "场景图",
-    "三维高斯"
-  ],
   "areas": {
     "structure": {
       "name": "三维场景理解与结构",
@@ -105,5 +87,12 @@
   "service_chair": "分会主席（Session Chair）",
   "service_pc": "程序委员会委员（PC Member）",
   "service_conf": "会议审稿人",
-  "service_journal": "期刊审稿人"
+  "service_journal": "期刊审稿人",
+  "expand": "展开",
+  "collapse": "收起",
+  "profile_links": "个人链接与邮箱",
+  "footer": "网站由 LLLab 设计 © 2026",
+  "privacy": "隐私政策",
+  "terms": "使用条款",
+  "code": "行为准则"
 }
