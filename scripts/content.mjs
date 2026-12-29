@@ -77,7 +77,7 @@ function homeTab(t, isZh) {
       { id: 'about', type: 'rich_text', title: t.about, content_html: `<p>${t.bio}</p>` },
       { id: 'works', type: 'research', title: t.works, items: LATEST.map(([prefix, key]) => paperItem(
         publications.find(paper => paper.title.startsWith(prefix)), isZh, { description_html: `<p>${t.featured[key]}</p>` })) },
-      { id: 'research', type: 'rich_text', title: t.research, content_html: Object.values(t.areas)
+      { id: 'research', type: 'rich_text', title: t.research, content_html: `<p>${t.research_lead}</p>` + Object.values(t.areas)
         .map(area => `<h4>${escapeHtml(area.name)}</h4><p>${area.intro}</p>`).join('') },
       { id: 'news', type: 'news', title: t.news, items: news.map(item => ({ date: item.date, content_html: `<p>${item[isZh ? 'zh' : 'en']}</p>` })) },
     ],
@@ -135,6 +135,7 @@ function experienceTab(t, isZh) {
       { id: 'appointments', type: 'cards', style: 'experience', title: t.appointments, items: [
         { title: t.role, period: `2024.07 – ${t.present}`, subtitle: t.grap_place, links: [link(t.staff, STAFF)] },
         { title: t.cofounder_title, period: t.present, subtitle: t.lllab_name, links: [link('LLLab', 'https://lllab.org/')] },
+        { title: t.sotalab_title, period: t.present, subtitle: t.sotalab_name, links: [link('SoTALab', 'https://sotalab.ai/')] },
         { title: t.adjunct_title, period: `2024.07 – ${t.present}`, subtitle: t.chengdu_place },
         { title: t.visiting, period: t.present, subtitle: t.ntu },
         { title: t.fellow, period: '2023.10 – 2024.05', subtitle: t.nus_name },
@@ -150,6 +151,11 @@ function experienceTab(t, isZh) {
         { title: t.ta, period: '2019 – 2023', subtitle: t.isem, content_html: '<p>IE4242 · Cost Analysis and Management<br>IE5205 · Healthcare System and Analytics</p>' },
       ] },
       { id: 'mentoring', type: 'cards', style: 'teaching', title: t.mentoring, items: [{ title: t.mentoring_title, content_html: `<p>${t.students}</p>` }] },
+      { id: 'talks', type: 'cards', style: 'teaching', title: t.talks, items: [
+        { title: t.talk_cncc, period: '2026.10', content_html: `<p>${t.talk_cncc_body}</p>`, links: [link('CNCC 2026', 'https://ccf.org.cn/CNCC2026/schedule_4')] },
+        { title: t.talk_zhihu, period: '2026.07', content_html: `<p>${t.talk_zhihu_body}</p>` },
+        { title: t.talk_csig, period: '2025.09', content_html: `<p>${t.talk_csig_body}</p>`, links: [link('CSIG 2025', 'http://youth.csig.org.cn/CSIG2025/views/dhlt.html')] },
+      ] },
       { id: 'service', type: 'cards', style: 'experience', title: t.service, items: [
         { title: t.service_ac, content_html: '<p>ACM Multimedia (2027)</p>' },
         { title: t.service_chair, content_html: '<p>IJCAI</p>' },

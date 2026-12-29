@@ -68,17 +68,13 @@
   "open_menu": "Site navigation",
   "close_menu": "Close menu",
   "areas": {
-    "structure": {
-      "name": "3D Scene Understanding & Structure",
-      "intro": "Recovering hierarchy and relations from unordered points and Gaussians, so that a captured scene can be parsed, selected and represented."
+    "sets": {
+      "name": "AI for Sets",
+      "intro": "I study learning on unordered sets, including point clouds, 3D Gaussians and medical mass spectrometry peaks. Grounded in risk measures such as CVaR optimization, this work recovers latent structure while improving robustness against adversarial and backdoor attacks, corruptions and outliers."
     },
-    "generation": {
-      "name": "3D Scene Generation & World Models",
-      "intro": "Using scene graphs, multi-scale diffusion and video priors to generate, edit and control 3D scenes and panoramic worlds."
-    },
-    "robust": {
-      "name": "Robust & Set-Structured 3D Learning",
-      "intro": "Treating point clouds as sets: which points a model relies on, how corruption and attacks exploit them, and how sampling and outlier removal restore robustness."
+    "worlds": {
+      "name": "AI for 3D Worlds",
+      "intro": "I use this structure to generate, edit and control 3D worlds, building models and agents for them. This spans scene-graph-driven and multi-scale diffusion generation, long-horizon panoramic video worlds, 4D Gaussian scene graphs, lightweight Gaussian object selection, and coding agents that construct 3D scenes from real scans."
     }
   },
   "cofounder_title": "Co-Founder",
@@ -94,5 +90,15 @@
   "footer": "Website Designed by © 2026 LLLab. Banner photo: City U Main Campus, Wikimedia Commons, CC BY-SA 3.0.",
   "privacy": "Privacy",
   "terms": "Terms",
-  "code": "Code"
+  "code": "Code",
+  "research_lead": "My research follows one line: developing mathematically grounded methods that learn structure from unordered data, and using that structure to generate, edit and control 3D worlds.",
+  "sotalab_title": "Collaborating Researcher",
+  "sotalab_name": "SoTALab (Frontier Data Lab), Zhihu",
+  "talks": "Invited Talks",
+  "talk_cncc": "CNCC 2026, Chengdu",
+  "talk_cncc_body": "Forum on 3D Perception, World Modeling and Interaction for Complex Scenes",
+  "talk_zhihu": "Zhihu Tech Club 2026 at WAIC, Shanghai",
+  "talk_zhihu_body": "How long is AI's last mile?",
+  "talk_csig": "CSIG Young Scientists Conference 2025, Qingdao",
+  "talk_csig_body": "Young scholar, Academic Service Forum: Computer Vision II"
 }
