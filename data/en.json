@@ -70,11 +70,11 @@
   "areas": {
     "sets": {
       "name": "AI for Sets",
-      "intro": "I study learning on unordered sets, including point clouds, 3D Gaussians and medical mass spectrometry peaks. Grounded in risk measures such as CVaR optimization, this work recovers latent structure while improving robustness against adversarial and backdoor attacks, corruptions and outliers."
+      "intro": "Learning theory and algorithms for unordered, set-valued data such as point clouds, 3D Gaussians and mass spectra: how models represent, generalize over and reason about collections without order, and how to make them provably robust under uncertainty and risk."
     },
     "worlds": {
       "name": "AI for 3D Worlds",
-      "intro": "I use this structure to generate, edit and control 3D worlds, building models and agents for them. This spans scene-graph-driven and multi-scale diffusion generation, long-horizon panoramic video worlds, 4D Gaussian scene graphs, lightweight Gaussian object selection, and coding agents that construct 3D scenes from real scans."
+      "intro": "Building 3D worlds with AI: generating, editing and simulating large-scale scenes, and enabling agents to construct and act within them."
     }
   },
   "cofounder_title": "Co-Founder",
@@ -91,7 +91,6 @@
   "privacy": "Privacy",
   "terms": "Terms",
   "code": "Code",
-  "research_lead": "My research follows one line: developing mathematically grounded methods that learn structure from unordered data, and using that structure to generate, edit and control 3D worlds.",
   "sotalab_title": "Collaborating Researcher",
   "sotalab_name": "SoTALab (Frontier Data Lab), Zhihu",
   "talks": "Invited Talks",

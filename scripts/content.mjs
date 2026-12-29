@@ -77,7 +77,7 @@ function homeTab(t, isZh) {
       { id: 'about', type: 'rich_text', title: t.about, content_html: `<p>${t.bio}</p>` },
       { id: 'works', type: 'research', title: t.works, items: LATEST.map(([prefix, key]) => paperItem(
         publications.find(paper => paper.title.startsWith(prefix)), isZh, { description_html: `<p>${t.featured[key]}</p>` })) },
-      { id: 'research', type: 'rich_text', title: t.research, content_html: `<p>${t.research_lead}</p>` + Object.values(t.areas)
+      { id: 'research', type: 'rich_text', title: t.research, content_html: Object.values(t.areas)
         .map(area => `<h4>${escapeHtml(area.name)}</h4><p>${area.intro}</p>`).join('') },
       { id: 'news', type: 'news', title: t.news, items: news.map(item => ({ date: item.date, content_html: `<p>${item[isZh ? 'zh' : 'en']}</p>` })) },
     ],
