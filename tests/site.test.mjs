@@ -28,6 +28,17 @@ test('corresponding and first-author marks', () => {
   }
 })
 
+test('only Xinke Li is marked, and nothing is a shared contribution', () => {
+  for (const item of papers) {
+    for (const key of ['equal', 'corresponding']) assert.ok(item[key].every(name => name === 'Xinke Li') && item[key].length <= 1, item.title)
+    assert.ok(!('shared' in item), item.title)
+  }
+  const equal = papers.filter(item => item.equal.length).map(item => item.title.split(/[ :]/)[0])
+  assert.deepEqual(equal, ['Rethinking', 'Pyramid', 'A'])
+  assert.deepEqual(paper('OmniRoam').corresponding, ['Xinke Li'])
+  for (const file of ['data/en.json', 'data/zh.json', 'src/document.js', 'dist/publications/index.html', 'dist/zh/publications/index.html']) assert.ok(!read(file).includes('‡'), file)
+})
+
 test('confirmed code links and no parked domain', () => {
   assert.equal(paper('Rethinking').links.Code, 'https://github.com/chenjun0326/WA_SubAttack')
   assert.equal(paper('CMFA').links.Code, 'https://github.com/chenjun0326/CMFA')
@@ -61,11 +72,11 @@ test('hero: LLLab letters, scroll cue and floating navigation', () => {
   }
 })
 
-test('Latest Works: three full-bleed cards led by LLScenes, with every link', () => {
+test('Latest Works: four full-bleed cards led by LLScenes, with every link', () => {
   for (const [file, lang] of homes) {
     const html = read(file)
     const works = html.split('<article class="work-card').slice(1).map(part => part.split('</article>')[0])
-    const names = ['LLScenes', 'Scene-to-Scene', 'OmniRoam']
+    const names = ['LLScenes', 'Scene-to-Scene', 'OmniRoam', 'SceneWright']
     assert.deepEqual(works.map(work => work.match(/work-card__title"[^>]*><a[^>]*>([^<]*)</)[1]), names, file)
     assert.ok(works[0].startsWith(' work-card--lead'), file)
     works.forEach((work, index) => {
@@ -77,13 +88,19 @@ test('Latest Works: three full-bleed cards led by LLScenes, with every link', ()
   }
 })
 
-test('mission card: About label and biography', () => {
+test('mission card: About label and one paragraph in regular weight', () => {
   for (const [file, lang] of homes) {
     const card = read(file).match(/<article class="mission-card".*?<\/article>/s)[0]
     const text = json(`data/${lang}.json`)
     assert.equal(card.match(/<h2 id="about"[^>]*>([^<]*)</)[1], lang === 'en' ? 'About' : '关于我', file)
-    for (const key of ['bio', 'adjunct', 'background', 'record']) assert.ok(card.includes(text[key]), `${file} ${key}`)
+    assert.ok(card.includes(text.bio), file)
+    assert.equal(card.match(/<p /g).length, 1, file)
+    assert.ok(!/BreathAI|NUS|Chengdu|成都/.test(card), file)
+    for (const key of ['adjunct', 'background', 'record']) assert.ok(!(key in text), key)
   }
+  const styles = read('src/styles/site.css')
+  assert.ok(!styles.includes('biography__lead'))
+  assert.ok(!/\.biography {[^}]*font(-weight)?: ?[5-9]00/.test(styles))
 })
 
 test('no tallies: papers, first authorships, orals and news are never counted', () => {
@@ -93,7 +110,7 @@ test('no tallies: papers, first authorships, orals and news are never counted', 
     for (const key of ['stats', 'publications_stat']) assert.ok(!(key in text), key)
     assert.ok(!/<dl|<dd/.test(html), file)
     assert.ok(!/\d+\+|CCF-A|four oral|\d+ publications|\d+ (余)?篇/.test(plain(html)), file)
-    assert.ok(!/\d/.test(text.record + text.see_all), lang)
+    assert.ok(!/\d/.test(text.bio.replaceAll('3D', '') + text.see_all), lang)
     assert.match(html, new RegExp(`class="glass-button"[^>]*>${text.see_all}<svg`), file)
     for (const [, summary] of html.matchAll(/<summary[^>]*>(.*?)<\/summary>/gs)) assert.match(plain(summary).trim(), /^20\d\d$/)
   }
@@ -165,7 +182,7 @@ test('no slogans: the hero goes from the name to the role, the card from its lab
     const text = json(`data/${lang}.json`)
     for (const key of ['statement', 'vision', 'vision_label']) assert.ok(!(key in text), key)
     const words = plain(html)
-    assert.ok(words.includes(`${text.name} ${text.alias} ${text.role} ${text.grap_place} ${text.visit}`), file)
+    assert.ok(words.includes(`${text.name} ${text.alias} ${text.role} ${text.role_lab} ${text.grap_place} ${text.visit}`), file)
     assert.ok(words.includes(`${text.about} ${plain(text.bio).trim()}`), file)
   }
 })
@@ -186,9 +203,8 @@ test('Research Area: each tab controls a panel of verified papers', () => {
       assert.equal(/^[^>]*display:none/.test(panel), index > 0, id)
       return [...panel.matchAll(/paper-title"[^>]*><a href="([^"]*)"[^>]*>([^<]*)</g)].map(([, url, title]) => ({ url, title }))
     })
-    assert.deepEqual(shown.map(items => items.length), [4, 4, 3], file)
-    // BreathAI is a project; everything else must be one of the verified publications.
-    assert.equal(shown[2].shift().title, 'BreathAI')
+    assert.deepEqual(shown.map(items => items.length), [4, 4, 4], file)
+    assert.equal(new Set(shown.flat().map(item => item.title)).size, 12, file)
     for (const { url, title } of shown.flat()) assert.equal(papers.find(item => item.title === title)?.links.Paper, url, title)
   }
 })
@@ -196,7 +212,37 @@ test('Research Area: each tab controls a panel of verified papers', () => {
 test('all external links are still there', () => {
   const urls = new Set(readdirSync(new URL('../dist', import.meta.url), { recursive: true }).filter(name => name.endsWith('.html'))
     .flatMap(name => [...read(`dist/${name}`).matchAll(/<a[^>]*href=["'](https?:\/\/[^"']+)["']/g)].map(match => match[1])))
-  assert.equal(urls.size, 78)
+  assert.equal(urls.size, 77)
+})
+
+test('no LinkedIn, and the hero offers the email address, Google Scholar and GitHub', () => {
+  for (const name of readdirSync(new URL('../dist', import.meta.url), { recursive: true }).filter(file => /\.(html|js)$/.test(file))) {
+    assert.ok(!/linkedin/i.test(read(`dist/${name}`)), name)
+  }
+  for (const [file] of homes) {
+    const contact = read(file).match(/<div class="hero__contact".*?<\/div>/s)[0]
+    assert.deepEqual([...contact.matchAll(/class="glass-button"[^>]*>([^<]*)</g)].map(match => match[1]), ['Google Scholar', 'GitHub'], file)
+    assert.ok(contact.includes('mailto:') && contact.includes('copy-email'), file)
+  }
+})
+
+test('two role lines, and the host at NTU is named in the hero, About and Experience', () => {
+  for (const [file, lang, host] of [['dist/index.html', 'en', 'Prof. Dacheng Tao'], ['dist/zh/index.html', 'zh', '陶大程教授']]) {
+    const text = json(`data/${lang}.json`)
+    const roles = [...read(file).matchAll(/<p class="hero__role"[^>]*>([^<]*)</g)].map(match => match[1])
+    assert.deepEqual(roles, [text.role, text.role_lab], file)
+    assert.ok(text.visit.includes(host) && text.bio.includes(host), lang)
+    assert.ok(read(file.replace('index.html', 'experience/index.html')).includes(text.visiting) && text.visiting.includes(host), lang)
+  }
+})
+
+test('academic service: IJCAI session chair, and journals without years', () => {
+  for (const [file, title, journals] of [['dist/experience/index.html', 'Session Chair', 'Journal Reviewer'], ['dist/zh/experience/index.html', '分会主席（Session Chair）', '期刊审稿人']]) {
+    const entry = name => plain(read(file).split('<article ').find(part => part.includes(`>${name}</h3>`)).split('</article>')[0])
+    assert.ok(entry(title).trim().endsWith(`${title} IJCAI`), file)
+    assert.ok(!/20\d\d/.test(entry(journals)), file)
+    assert.ok(entry(journals).includes('International Journal of Computer Vision (IJCV), ') && entry(journals).includes('Neurocomputing'), file)
+  }
 })
 
 test('every paper keeps its marks, Oral badge and links in both languages', () => {
@@ -208,7 +254,6 @@ test('every paper keeps its marks, Oral badge and links in both languages', () =
       assert.ok(item, row.slice(0, 80))
       assert.equal((row.match(/<sup>[^<]*†/g) || []).length, item.corresponding.length, item.title)
       assert.equal((row.match(/<sup>\*/g) || []).length, item.equal.length, item.title)
-      assert.equal((row.match(/‡<\/sup>/g) || []).length, item.shared.length, item.title)
       assert.equal(new RegExp(`class="badge"[^>]*>${oral}<`).test(row), item.venue.includes('Oral'), item.title)
       for (const url of Object.values(item.links)) assert.ok(row.includes(`href="${url}"`), url)
     }

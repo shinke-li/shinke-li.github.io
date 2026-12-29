@@ -28,8 +28,8 @@ npm run preview   # serve dist/ on http://localhost:4173
 | `src/fonts/`, `scripts/subset-fonts.py` | Fonts, and the script that cuts them down |
 | `public/media/` | Portraits, project images, LLLab logo; paper teasers in `papers/` |
 
-In `publications.json`, list exact author names in `equal` (\*), `corresponding` (†) and `shared` (‡, OmniRoam).
-An empty `corresponding` list shows no †. Confirmed by the author: corresponding author of the IJCV 2025 paper;
+In `publications.json`, `equal` (\*) and `corresponding` (†) record Xinke Li's own marks only: each is `[]` or
+`["Xinke Li"]`, and the legend on the page says so. Confirmed by the author: corresponding author of the IJCV 2025 paper;
 sole first author of PointCVaR (no \* or †). IJCAI 2025 follows the proceedings author order.
 
 ## Design
@@ -52,8 +52,8 @@ hue at all, and the seal beside the name is cut in ink. `npm test` rejects tinte
   reduced motion.
 - Nothing else moves on its own. The mesh is a still SVG, `src/styles/mesh.svg`, drawn by `scripts/draw-mesh.mjs`.
 - The site carries no slogans and no tallies of papers or awards. The mission card is the About section: biography only.
-- None of the publications is a healthcare paper, so that research area shows BreathAI and lists two papers under
-  "General machine learning". Add healthcare papers to `AREAS` in `src/document.js` when there are any.
+- One storyline runs through the home page: recover structure from unordered 3D data, then use it to generate, edit and
+  control scenes. The three research areas (`AREAS` in `src/document.js`) follow it; BreathAI is on the Projects page.
 
 ## Fonts
 
@@ -67,7 +67,8 @@ characters show in the reader's system font until `scripts/subset-fonts.py` is r
 corrects them, so a replacement must match); `portrait.jpg` is the square photograph for link previews (`og:image`).
 `nus-*.webp` and `campus3d.webp` are animated, with fewer frames than the originals to keep them small.
 `llscenes-garden.webp` is the RGB render from the template repository. `scene-to-scene.webp` and `omniroam.webp`
-are figures from arXiv 2612.36757 and 2603.30045.
+are figures from arXiv 2612.36757 and 2603.30045; `scenewright.webp` is the central scene of the teaser in arXiv
+2611.40692, on neutral grey.
 `papers/*.webp` are 480 × 292 crops of figures from the papers they stand for (`campus3d.webp`: first frame of the
 project animation). `breathai-cover.webp` is cropped from the poster `breathai.webp`.
 

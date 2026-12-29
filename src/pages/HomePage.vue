@@ -11,8 +11,8 @@
       </figure>
 
       <div class="hero__details">
-        <p class="hero__role">{{ site.role }}</p>
-        <p>{{ site.affiliation }}</p>
+        <p v-for="role in site.roles" :key="role" class="hero__role">{{ role }}</p>
+        <p class="hero__affiliation">{{ site.affiliation }}</p>
         <p>{{ site.status }}</p>
         <div class="hero__contact">
           <p class="hero__email"><a :href="`mailto:${site.email}`">{{ site.email }}</a><CopyEmail :email="site.email" :ui="doc.ui" /></p>

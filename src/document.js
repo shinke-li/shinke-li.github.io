@@ -8,7 +8,8 @@ import news from '../data/news.json'
 const STAFF = 'https://www.cityu.edu.hk/stfprofile/xinkeli.htm'
 const COURSE = 'https://www.cityu.edu.hk/catalogue/pg/202627/course/DSC5002.htm'
 const PRIZES = 'https://scholars.cityu.edu.hk/en/prizes/'
-const MARKS = { equal: '*', corresponding: '†', shared: '‡' }
+// Only Xinke Li's own marks are recorded in publications.json.
+const MARKS = { equal: '*', corresponding: '†' }
 const ZH_LINKS = { Paper: '论文', Project: '项目', Code: '代码', Data: '数据' }
 
 // The hero portrait's four styles, in the order of `portrait_styles` in data/. The files share one framing,
@@ -57,43 +58,36 @@ function paperItem(paper, isZh, extra = {}) {
 const findPaper = prefix => publications.find(item => item.title.startsWith(prefix))
 
 // The large cards on the home page; LLScenes comes first and is the widest.
+// OmniRoam's yellow hall is the loudest image, so its colour is toned down.
 function featured(t, isZh) {
   const picks = [
     ['LLScenes', { src: '/media/llscenes-garden.webp', width: 1440, height: 810, position: '50% 50%' }, t.featured.llscenes],
     ['Scene-to-Scene', { src: '/media/scene-to-scene.webp', width: 1200, height: 462, position: '56% 50%' }, t.featured.scene],
-    ['OmniRoam', { src: '/media/omniroam.webp', width: 960, height: 482, position: '4% 50%' }, t.featured.omni],
+    ['OmniRoam', { src: '/media/omniroam.webp', width: 960, height: 482, position: '4% 50%', filter: 'saturate(0.42)' }, t.featured.omni],
+    ['SceneWright', { src: '/media/scenewright.webp', width: 900, height: 1200, position: '50% 0%' }, t.featured.scenewright],
   ]
   return picks.map(([name, image, description]) => {
     const paper = findPaper(name)
-    return paperItem(paper, isZh, { name, image, description, page: paper.links.Project })
+    return paperItem(paper, isZh, { name, image, description, page: paper.links.Project || paper.links.Paper })
   })
 }
 
 // Representative papers per research area: title prefix and teaser in public/media/papers/.
 const AREAS = {
-  scene: [['Learning Unified', 'gaussian-embedding'], ['Controllable 3D', 'scene-graphs'], ['Pyramid Diffusion', 'pyramid-diffusion'], ['Campus3D', 'campus3d']],
-  trust: [['PointCVaR', 'pointcvar'], ['PointBA', 'pointba'], ['Data-Chain', 'data-chain'], ['Enhancing Sampling', 'sampling']],
-  health: [['Learning Against', 'robustness'], ['Directed Graph', 'digcl']],
+  structure: [['Learning Unified', 'gaussian-embedding'], ['GaussianSelector', 'gaussian-selector'], ['One World', 'dual-timeline'], ['Campus3D', 'campus3d']],
+  generation: [['OmniRoam', 'omniroam'], ['Scene-to-Scene', 'scene-to-scene'], ['Controllable 3D', 'scene-graphs'], ['Pyramid Diffusion', 'pyramid-diffusion']],
+  robust: [['PointCVaR', 'pointcvar'], ['Enhancing Sampling', 'sampling'], ['Rethinking', 'point-attacks'], ['PointBA', 'pointba']],
 }
 
 function researchAreas(t, isZh) {
-  return Object.entries(AREAS).map(([id, picks]) => {
-    const papers = {
-      items: picks.map(([prefix, image]) => {
-        const paper = findPaper(prefix)
-        return paperItem(paper, isZh, { image: `/media/papers/${image}.webp`, page: paper.links.Paper })
-      }),
-    }
-    const groups = [papers]
-    if (id === 'health') {
-      // None of the publications is a healthcare paper, so BreathAI stands for the area
-      // and the two general machine learning papers say what they are.
-      const project = breathAI(t)
-      groups.unshift({ items: [{ ...project, venue: t.project, image: project.images[0].src, page: project.links[0].url }] })
-      papers.label = t.general_ml
-    }
-    return { id, ...t.areas[id], groups }
-  })
+  return Object.entries(AREAS).map(([id, picks]) => ({
+    id,
+    ...t.areas[id],
+    items: picks.map(([prefix, image]) => {
+      const paper = findPaper(prefix)
+      return paperItem(paper, isZh, { image: `/media/papers/${image}.webp`, page: paper.links.Paper })
+    }),
+  }))
 }
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -110,8 +104,7 @@ function homeTab(t, isZh, prefix) {
     id: 'home', slug: 'home', label: t.home, is_home: true,
     about: {
       title: t.about,
-      lead: t.bio,
-      paragraphs: [t.adjunct, t.background, t.record],
+      text: t.bio,
     },
     // Label and position of the marks, on vertices printed by scripts/draw-mesh.mjs.
     marks: [[t.marks[0], '47.43%', '19.79%'], [t.marks[1], '55.2%', '47.68%'], [t.marks[2], '50.2%', '67.47%']],
@@ -199,9 +192,10 @@ function experienceTab(t, isZh) {
       { id: 'mentoring', title: t.mentoring, items: [{ title: t.mentoring_title, html: t.students }] },
       { id: 'service', title: t.service, items: [
         { title: t.service_ac, html: 'ACM Multimedia (2027)' },
+        { title: t.service_chair, html: 'IJCAI' },
         { title: t.service_pc, html: 'AAAI (2025, 2026, 2027), IJCAI (2023, 2024)' },
         { title: t.service_conf, html: 'CVPR (2023, 2026), ICCV (2025), ECCV (2026), NeurIPS (2023, 2024, 2026), ICML (2024, 2025), ICLR (2024, 2027)' },
-        { title: t.service_journal, html: 'International Journal of Computer Vision (IJCV, 2026), IEEE Transactions on Image Processing (TIP, 2025–2026), IEEE Transactions on Information Forensics and Security (T-IFS, 2023), IEEE Transactions on Artificial Intelligence (TAI, 2025–2026), IEEE Transactions on Network Science and Engineering (TNSE, 2025), Pattern Recognition (2026), Robotics and Autonomous Systems (2026), IET Image Processing (2025), Scientific Reports (2026), Computational Visual Media (CVMJ, 2026), Neurocomputing (2026)' },
+        { title: t.service_journal, html: 'International Journal of Computer Vision (IJCV), IEEE Transactions on Image Processing (TIP), IEEE Transactions on Information Forensics and Security (T-IFS), IEEE Transactions on Artificial Intelligence (TAI), IEEE Transactions on Network Science and Engineering (TNSE), Pattern Recognition, Robotics and Autonomous Systems, IET Image Processing, Scientific Reports, Computational Visual Media (CVMJ), Neurocomputing' },
       ] },
     ],
   }
@@ -216,7 +210,7 @@ function buildDocument(t, isZh) {
     site: {
       name: t.name,
       alias: t.alias,
-      role: t.role,
+      roles: [t.role, t.role_lab],
       affiliation: t.grap_place,
       status: t.visit,
       browser_title: t.browser_title,
@@ -228,7 +222,6 @@ function buildDocument(t, isZh) {
       profiles: [
         { label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=l4LPBs0AAAAJ' },
         { label: 'GitHub', url: 'https://github.com/shinke-li' },
-        { label: 'LinkedIn', url: 'https://www.linkedin.com/in/li-xinke-196b6b119' },
       ],
     },
     tabs: [homeTab(t, isZh, prefix), publicationsTab(t, isZh), projectsTab(t), experienceTab(t, isZh)],

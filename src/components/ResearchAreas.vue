@@ -24,19 +24,15 @@
       <!-- Every panel is in the prerendered page; only the selected one is shown. -->
       <div v-for="(area, index) in areas" v-show="index === active" :id="`area-${area.id}`" :key="area.id" class="overview-research__panel-inner" role="tabpanel" :aria-labelledby="`area-tab-${area.id}`">
         <p class="overview-research__description">{{ area.intro }}</p>
-        <template v-for="(group, groupIndex) in area.groups" :key="groupIndex">
-          <p v-if="group.label" class="overview-research__group">{{ group.label }}</p>
-          <article v-for="item in group.items" :key="item.title" class="overview-research__paper">
-            <img class="overview-research__paper-image" :src="item.image" alt="" width="480" height="292" loading="lazy" decoding="async" />
-            <div class="overview-research__paper-body">
-              <VenueLine :paper="item" />
-              <h3 class="overview-research__paper-title" lang="en"><a :href="item.page" target="_blank" rel="noopener noreferrer">{{ item.title }}</a></h3>
-              <p v-if="item.authors" class="overview-research__paper-authors" lang="en" v-html="item.authors"></p>
-              <p v-else class="overview-research__paper-authors">{{ item.description }}</p>
-              <TextLinks :items="item.links" />
-            </div>
-          </article>
-        </template>
+        <article v-for="item in area.items" :key="item.title" class="overview-research__paper">
+          <img class="overview-research__paper-image" :src="item.image" alt="" width="480" height="292" loading="lazy" decoding="async" />
+          <div class="overview-research__paper-body">
+            <VenueLine :paper="item" />
+            <h3 class="overview-research__paper-title" lang="en"><a :href="item.page" target="_blank" rel="noopener noreferrer">{{ item.title }}</a></h3>
+            <p class="overview-research__paper-authors" lang="en" v-html="item.authors"></p>
+            <TextLinks :items="item.links" />
+          </div>
+        </article>
       </div>
     </div>
   </div>

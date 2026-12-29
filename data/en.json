@@ -5,10 +5,11 @@
   "publications": "Publications",
   "projects": "Projects",
   "experience": "Experience",
-  "role": "Global Research Assistant Professor · Co-Founder, LLLab",
+  "role": "Global Research Assistant Professor",
+  "role_lab": "Co-Founder, LLLab",
   "city": "City University of Hong Kong",
-  "bio": "I am a Co-Founder of <a href='https://lllab.org/'>LLLab</a>, where I study 3D scene understanding and generation. My research also spans trustworthy AI and machine learning for healthcare.",
-  "visit": "Currently visiting Nanyang Technological University (NTU), Singapore.",
+  "bio": "I am a Global Research Assistant Professor in the Department of Data Science at City University of Hong Kong, working on large-scale 3D scenes. Captured scenes usually arrive as unordered points or Gaussians; I study how to recover their hierarchy and relations, and how to use that structure to generate, edit and control new scenes. This work began with outdoor point clouds and the robustness of models trained on them, and now extends to panoramic video generation and to agents that build 3D scenes from real-world scans. I co-founded <a href='https://lllab.org/'>LLLab</a> and am currently visiting Prof. Dacheng Tao at Nanyang Technological University, Singapore.",
+  "visit": "Currently visiting Prof. Dacheng Tao at Nanyang Technological University (NTU), Singapore.",
   "copy": "Copy",
   "copied": "Copied",
   "copy_label": "Copy email address",
@@ -38,12 +39,9 @@
   "home": "Home",
   "works": "Latest Works",
   "news": "News",
-  "legend": "<strong>*</strong> Equal contribution (including co-first authorship) · <strong>†</strong> Corresponding author · <strong>‡</strong> Shared contribution (OmniRoam)",
-  "meta": "LI Xinke (李欣科), Global Research Assistant Professor at City University of Hong Kong and Co-Founder of LLLab. 3D scene understanding and generation, trustworthy AI, and machine learning for healthcare.",
+  "legend": "Marks are given for Xinke Li only: <strong>*</strong> co-first author · <strong>†</strong> corresponding author",
+  "meta": "LI Xinke (李欣科), Global Research Assistant Professor at City University of Hong Kong and Co-Founder of LLLab. Recovering structure from unordered 3D data, and using it to generate, edit and control scenes.",
   "browser_title": "LI Xinke · City University of Hong Kong",
-  "adjunct": "I am also an Adjunct Associate Research Fellow at the City University of Hong Kong Chengdu Research Institute (July&nbsp;2024&nbsp;– present).",
-  "background": "Before joining CityUHK, I was a research fellow and PhD student at the National University of Singapore (NUS), supervised by <a href='https://www.sutd.edu.sg/profile/chee-yeow-meng/'>Prof. Chee Yeow Meng</a>, and received my MSc in Electrical and Computer Engineering there. I also develop AI technology for the BreathAI project on breath-based disease diagnosis.",
-  "record": "My work has appeared at venues including CVPR, ICCV, ECCV, ICLR, NeurIPS, SIGGRAPH, ACM Multimedia, IJCAI, AAAI, IJCV, IEEE T-ITS and IEEE JSTSP.",
   "see_all": "See all publications",
   "portrait_next": "Show the next portrait style",
   "portrait_styles": [
@@ -56,10 +54,11 @@
   "featured": {
     "scene": "Translating 3D scenes with video generative priors.",
     "omni": "Long-horizon panoramic video generation for world wandering.",
-    "llscenes": "High-fidelity 3D scenes modeled by agents from real-world scans."
+    "llscenes": "High-fidelity 3D scenes modeled by agents from real-world scans.",
+    "scenewright": "Benchmarking coding agents that model outdoor scenes in Blender."
   },
   "appointments": "Academic and Research Experience",
-  "visiting": "Visiting",
+  "visiting": "Visiting Prof. Dacheng Tao",
   "ntu": "Nanyang Technological University (NTU), Singapore",
   "grap_place": "Department of Data Science, College of Computing, City University of Hong Kong",
   "staff": "Staff profile",
@@ -73,7 +72,6 @@
   "mentoring_title": "Students and researchers",
   "service_title": "Reviewer",
   "poster": "Poster",
-  "project": "Project",
   "present": "Present",
   "research": "Research Area",
   "about": "About",
@@ -82,29 +80,29 @@
   "next_works": "Next works",
   "open_menu": "Site navigation",
   "close_menu": "Close menu",
-  "general_ml": "General machine learning",
   "marks": [
     "point cloud",
     "scene graph",
     "3D Gaussian"
   ],
   "areas": {
-    "scene": {
-      "name": "3D Scene Understanding & Generation",
-      "intro": "How machines perceive, represent and generate 3D scenes, from campus-scale point clouds to Gaussian splatting and controllable outdoor scenes."
+    "structure": {
+      "name": "3D Scene Understanding & Structure",
+      "intro": "Recovering hierarchy and relations from unordered points and Gaussians, so that a captured scene can be parsed, selected and represented."
     },
-    "trust": {
-      "name": "Trustworthy AI",
-      "intro": "How 3D and generative models fail under attack, corruption and poisoned data, and how to make them more robust."
+    "generation": {
+      "name": "3D Scene Generation & World Models",
+      "intro": "Using scene graphs, multi-scale diffusion and video priors to generate, edit and control 3D scenes and panoramic worlds."
     },
-    "health": {
-      "name": "Machine Learning for Healthcare",
-      "intro": "AI models that screen for disease using chemical markers in exhaled breath, developed in the BreathAI project."
+    "robust": {
+      "name": "Robust & Set-Structured 3D Learning",
+      "intro": "Treating point clouds as sets: which points a model relies on, how corruption and attacks exploit them, and how sampling and outlier removal restore robustness."
     }
   },
   "cofounder_title": "Co-Founder",
   "lllab_name": "LLLab",
   "service_ac": "Area Chair",
+  "service_chair": "Session Chair",
   "service_pc": "Program Committee",
   "service_conf": "Conference Reviewer",
   "service_journal": "Journal Reviewer"

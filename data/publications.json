@@ -20,10 +20,8 @@
     "status": "verified",
     "equal": [],
     "corresponding": [
-      "Xinke Li",
-      "Yiwei Zhao"
-    ],
-    "shared": []
+      "Xinke Li"
+    ]
   },
   {
     "year": 2026,
@@ -45,12 +43,8 @@
       "Data": "https://huggingface.co/datasets/lllab/LLScenes"
     },
     "status": "verified",
-    "equal": [
-      "Yuheng Liu",
-      "Yuelin Xin"
-    ],
-    "corresponding": [],
-    "shared": []
+    "equal": [],
+    "corresponding": []
   },
   {
     "year": 2026,
@@ -72,15 +66,10 @@
       "Paper": "https://arxiv.org/abs/2611.40692"
     },
     "status": "verified",
-    "equal": [
-      "Yuning Zhang",
-      "Haotian Chen",
-      "Yangmiao Zhang"
-    ],
+    "equal": [],
     "corresponding": [
       "Xinke Li"
-    ],
-    "shared": []
+    ]
   },
   {
     "year": 2026,
@@ -99,8 +88,7 @@
     },
     "status": "verified",
     "equal": [],
-    "corresponding": [],
-    "shared": []
+    "corresponding": []
   },
   {
     "year": 2026,
@@ -118,8 +106,7 @@
     },
     "status": "verified",
     "equal": [],
-    "corresponding": [],
-    "shared": []
+    "corresponding": []
   },
   {
     "year": 2026,
@@ -139,14 +126,10 @@
       "Project": "https://white-yc.github.io/GaussianSelector/"
     },
     "status": "verified",
-    "equal": [
-      "Baihan Yang",
-      "Tiexin Li"
-    ],
+    "equal": [],
     "corresponding": [
       "Xinke Li"
-    ],
-    "shared": []
+    ]
   },
   {
     "year": 2026,
@@ -166,13 +149,9 @@
     },
     "status": "verified",
     "equal": [
-      "Jun Chen",
       "Xinke Li"
     ],
-    "corresponding": [
-      "Chongshou Li"
-    ],
-    "shared": []
+    "corresponding": []
   },
   {
     "year": 2026,
@@ -193,17 +172,10 @@
       "Paper": "https://arxiv.org/abs/2605.07910"
     },
     "status": "verified",
-    "equal": [
-      "Yulong Chen",
-      "Xiaoyun Dong",
-      "Haoyu Zhang"
-    ],
+    "equal": [],
     "corresponding": [
-      "Xinke Li",
-      "Yifan Zhang",
-      "Kai Wang"
-    ],
-    "shared": []
+      "Xinke Li"
+    ]
   },
   {
     "year": 2026,
@@ -232,11 +204,6 @@
     "equal": [],
     "corresponding": [
       "Xinke Li"
-    ],
-    "shared": [
-      "Xiaohui Xie",
-      "Zifan Shi",
-      "Yiwei Hu"
     ]
   },
   {
@@ -258,8 +225,7 @@
     "equal": [],
     "corresponding": [
       "Xinke Li"
-    ],
-    "shared": []
+    ]
   },
   {
     "year": 2026,
@@ -279,8 +245,7 @@
     },
     "status": "verified",
     "equal": [],
-    "corresponding": [],
-    "shared": []
+    "corresponding": []
   },
   {
     "year": 2026,
@@ -299,8 +264,7 @@
     "equal": [],
     "corresponding": [
       "Xinke Li"
-    ],
-    "shared": []
+    ]
   },
   {
     "year": 2025,
@@ -323,14 +287,10 @@
       "Project": "https://yuheng.ink/project-page/control-3d-scene/"
     },
     "status": "verified",
-    "equal": [
-      "Xueting Li",
-      "Ming-Hsuan Yang"
-    ],
+    "equal": [],
     "corresponding": [
       "Xinke Li"
-    ],
-    "shared": []
+    ]
   },
   {
     "year": 2025,
@@ -347,8 +307,7 @@
     },
     "status": "verified",
     "equal": [],
-    "corresponding": [],
-    "shared": []
+    "corresponding": []
   },
   {
     "year": 2025,
@@ -366,10 +325,7 @@
     },
     "status": "verified",
     "equal": [],
-    "corresponding": [
-      "Haowei Wang"
-    ],
-    "shared": []
+    "corresponding": []
   },
   {
     "year": 2025,
@@ -390,8 +346,7 @@
     "equal": [],
     "corresponding": [
       "Xinke Li"
-    ],
-    "shared": []
+    ]
   },
   {
     "year": 2025,
@@ -412,8 +367,7 @@
     "equal": [],
     "corresponding": [
       "Xinke Li"
-    ],
-    "shared": []
+    ]
   },
   {
     "year": 2024,
@@ -432,10 +386,7 @@
     },
     "status": "verified",
     "equal": [],
-    "corresponding": [
-      "Shuai Wang"
-    ],
-    "shared": []
+    "corresponding": []
   },
   {
     "year": 2024,
@@ -457,13 +408,9 @@
     },
     "status": "verified",
     "equal": [
-      "Yuheng Liu",
       "Xinke Li"
     ],
-    "corresponding": [
-      "Lu Qi"
-    ],
-    "shared": []
+    "corresponding": []
   },
   {
     "year": 2024,
@@ -483,8 +430,7 @@
     },
     "status": "verified",
     "equal": [],
-    "corresponding": [],
-    "shared": []
+    "corresponding": []
   },
   {
     "year": 2023,
@@ -501,11 +447,9 @@
     },
     "status": "unverified",
     "equal": [
-      "Shixiong Wang",
       "Xinke Li"
     ],
-    "corresponding": [],
-    "shared": []
+    "corresponding": []
   },
   {
     "year": 2022,
@@ -525,7 +469,6 @@
     "status": "unverified",
     "equal": [],
     "corresponding": [],
-    "shared": [],
     "legacy": "primitive3d"
   },
   {
@@ -547,8 +490,7 @@
     },
     "status": "unverified",
     "equal": [],
-    "corresponding": [],
-    "shared": []
+    "corresponding": []
   },
   {
     "year": 2021,
@@ -569,7 +511,6 @@
     "status": "unverified",
     "equal": [],
     "corresponding": [],
-    "shared": [],
     "legacy": "pointba"
   },
   {
@@ -591,7 +532,6 @@
     "status": "unverified",
     "equal": [],
     "corresponding": [],
-    "shared": [],
     "legacy": "dgcl"
   },
   {
@@ -615,7 +555,6 @@
     "status": "unverified",
     "equal": [],
     "corresponding": [],
-    "shared": [],
     "legacy": "campus3d"
   },
   {
@@ -637,7 +576,6 @@
     "status": "unverified",
     "equal": [],
     "corresponding": [],
-    "shared": [],
     "legacy": "DICN"
   }
 ]

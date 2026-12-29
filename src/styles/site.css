@@ -186,7 +186,8 @@ a:hover { text-decoration-color: currentColor; }
   writing-mode: horizontal-tb;
 }
 .hero__details { grid-area: details; padding-top: 36px; font-size: 15px; line-height: 1.8; color: var(--stone); }
-.hero__role { margin-bottom: 4px; font: 600 21px/1.5 var(--font-heading); letter-spacing: -0.02em; color: var(--ink); }
+.hero__role { font: 600 21px/1.5 var(--font-heading); letter-spacing: -0.02em; color: var(--ink); }
+.hero__affiliation { margin-top: 6px; }
 .hero__contact { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 28px; color: var(--ink); }
 .hero__email { margin-right: 14px; font-size: 14px; }
 .copy-email { margin-left: 10px; color: var(--stone); font: 400 11.5px/1 var(--font-mono); }
@@ -283,8 +284,6 @@ a:hover { text-decoration-color: currentColor; }
   inset: 0;
   background: linear-gradient(0deg, rgba(12, 12, 13, 0.9) 0%, rgba(12, 12, 13, 0.76) 28%, rgba(12, 12, 13, 0.44) 46%, transparent 74%);
 }
-/* OmniRoam's yellow hall is the loudest image, so it is toned down furthest. */
-.work-card:last-child .work-card__media { filter: saturate(0.42); }
 .work-card__content { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 28px; }
 .work-card .venue { color: rgba(255, 255, 255, 0.78); }
 .work-card__title { margin-top: 6px; font-size: 34px; line-height: 1.16; letter-spacing: -0.03em; }
@@ -319,6 +318,9 @@ a:hover { text-decoration-color: currentColor; }
   position: relative;
   overflow: hidden;
   isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 208px) minmax(0, 1fr);
+  gap: 40px;
   padding: clamp(40px, 5.4vw, 76px) clamp(24px, 6vw, 88px);
   border-radius: var(--card-radius);
   background: linear-gradient(135deg, #fcfcfd, var(--mist) 46%, var(--fog));
@@ -335,12 +337,9 @@ a:hover { text-decoration-color: currentColor; }
     linear-gradient(90deg, rgba(0, 0, 0, 0.045) 1px, transparent 1px) 0 0 / 56px 56px,
     linear-gradient(rgba(0, 0, 0, 0.045) 1px, transparent 1px) 0 0 / 56px 56px;
 }
-.mission-card__label { font-size: 13px; font-weight: 700; line-height: 1.5; letter-spacing: 0.18em; text-transform: uppercase; color: var(--stone); }
+.mission-card__label { font-size: 13px; font-weight: 500; line-height: 1.5; letter-spacing: 0.18em; text-transform: uppercase; color: var(--stone); }
 
-.biography { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px clamp(32px, 5vw, 72px); margin-top: clamp(20px, 2.4vw, 32px); }
-.biography__lead { font: 600 clamp(20px, 1.9vw, 25px)/1.5 var(--font-heading); letter-spacing: -0.01em; text-wrap: pretty; }
-.biography__text { font-size: 14.5px; line-height: 1.8; color: var(--stone); }
-.biography__text p + p { margin-top: 1.1em; }
+.biography { max-width: 46em; font-size: 16.5px; line-height: 1.9; text-wrap: pretty; }
 
 /* ---- Research Area ---- */
 
@@ -363,9 +362,7 @@ a:hover { text-decoration-color: currentColor; }
 .overview-research__papers-shell { min-height: 660px; }
 .overview-research__panel-inner { padding: clamp(20px, 2.6vw, 32px); animation: arrive 420ms ease-out; }
 .overview-research__description { max-width: 44em; padding-bottom: 20px; font-size: 15.5px; line-height: 1.7; color: var(--stone); }
-.overview-research__group { padding: 18px 0 10px; border-top: 1px solid var(--line); font: 600 13px/1.5 var(--font-heading); color: var(--stone); }
 .overview-research__paper { display: grid; grid-template-columns: 178px minmax(0, 1fr); gap: 22px; align-items: center; padding: 16px 0; border-top: 1px solid var(--line); }
-.overview-research__group + .overview-research__paper { border-top: 0; padding-top: 4px; }
 .overview-research__paper:last-child { padding-bottom: 0; }
 .overview-research__paper-image { width: 100%; aspect-ratio: 178 / 108; border-radius: 12px; object-fit: cover; }
 .overview-research__paper-title { margin-top: 3px; font-size: 16.5px; line-height: 1.36; letter-spacing: -0.01em; text-wrap: pretty; }
@@ -442,7 +439,7 @@ a:hover { text-decoration-color: currentColor; }
 :lang(zh) .hero__alias:lang(en) { letter-spacing: 0.02em; }
 :lang(zh) .section-head h2 { font-size: clamp(31px, 3vw, 42px); line-height: 1.3; letter-spacing: 0; }
 :lang(zh) .mission-card__label { font-size: 15px; letter-spacing: 0.12em; }
-:lang(zh) .biography__lead { font-size: 18px; line-height: 1.75; }
+:lang(zh) .biography { line-height: 2; }
 :lang(zh) .page-head h1 { font-size: clamp(40px, 5.2vw, 72px); letter-spacing: 0; }
 
 /* ---- Narrow screens ---- */
@@ -521,8 +518,8 @@ a:hover { text-decoration-color: currentColor; }
 
   .mission-section { padding-top: 16px; }
   .mission-card { padding: 32px 24px; }
-  .biography { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  .biography__text { font-size: 15px; }
+  .mission-card { display: block; }
+  .biography { margin-top: 16px; font-size: 15.5px; }
 
   .overview-research__layout { gap: 24px; }
   .overview-research__areas { gap: 4px; }

@@ -25,7 +25,7 @@ SOURCES = ROOT / 'node_modules/@fontsource-variable'
 
 # Everything Chinese that English pages show: the alias and its seal, the language button and the 404 page.
 CORE = set('李欣科中文页面未找到主')
-LATIN = {chr(c) for c in [*range(0x20, 0x7F), *range(0xA0, 0x100)]} | set('–—‘’“”†‡•…→−')
+LATIN = {chr(c) for c in [*range(0x20, 0x7F), *range(0xA0, 0x100)]} | set('–—‘’“”†•…→−')
 
 
 def build(source, name, characters, weights):
