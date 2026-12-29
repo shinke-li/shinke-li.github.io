@@ -10,7 +10,6 @@
   "city": "City University of Hong Kong",
   "bio": "I am a Global Research Assistant Professor in the Department of Data Science at City University of Hong Kong, working on large-scale 3D scenes. Captured scenes usually arrive as unordered points or Gaussians; I study how to recover their hierarchy and relations, and how to use that structure to generate, edit and control new scenes. This work began with outdoor point clouds and the robustness of models trained on them, and now extends to panoramic video generation and to agents that build 3D scenes from real-world scans. I co-founded <a href='https://lllab.org/'>LLLab</a> and am currently visiting Prof. Dacheng Tao at Nanyang Technological University, Singapore.",
   "visit": "Currently visiting Prof. Dacheng Tao at Nanyang Technological University (NTU), Singapore.",
-  "copy": "Copy",
   "copied": "Copied",
   "copy_label": "Copy email address",
   "breath": "I develop AI models for screening diseases using chemical markers in exhaled breath. The project was initiated by Freddy Boey and Chee Yeow Meng.",
@@ -42,14 +41,6 @@
   "legend": "Marks are given for Xinke Li only: <strong>*</strong> co-first author · <strong>†</strong> corresponding author",
   "meta": "LI Xinke (李欣科), Global Research Assistant Professor at City University of Hong Kong and Co-Founder of LLLab. Recovering structure from unordered 3D data, and using it to generate, edit and control scenes.",
   "browser_title": "LI Xinke · City University of Hong Kong",
-  "see_all": "See all publications",
-  "portrait_next": "Show the next portrait style",
-  "portrait_styles": [
-    "Photograph",
-    "Ink and watercolour",
-    "Black-and-white film",
-    "Minimal sketch"
-  ],
   "scholar_note": "Also on <a href='https://scholar.google.com/citations?user=l4LPBs0AAAAJ'>Google Scholar</a>.",
   "featured": {
     "scene": "Translating 3D scenes with video generative priors.",
@@ -70,21 +61,12 @@
   "course_page": "Course page",
   "isem": "Department of Industrial Systems Engineering and Management, NUS",
   "mentoring_title": "Students and researchers",
-  "service_title": "Reviewer",
   "poster": "Poster",
   "present": "Present",
   "research": "Research Area",
   "about": "About",
-  "scroll": "Scroll to explore",
-  "previous_works": "Previous works",
-  "next_works": "Next works",
   "open_menu": "Site navigation",
   "close_menu": "Close menu",
-  "marks": [
-    "point cloud",
-    "scene graph",
-    "3D Gaussian"
-  ],
   "areas": {
     "structure": {
       "name": "3D Scene Understanding & Structure",
@@ -105,5 +87,12 @@
   "service_chair": "Session Chair",
   "service_pc": "Program Committee",
   "service_conf": "Conference Reviewer",
-  "service_journal": "Journal Reviewer"
+  "service_journal": "Journal Reviewer",
+  "expand": "Expand",
+  "collapse": "Collapse",
+  "profile_links": "Profile links and email",
+  "footer": "Website Designed by © 2026 LLLab.",
+  "privacy": "Privacy",
+  "terms": "Terms",
+  "code": "Code"
 }

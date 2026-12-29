@@ -1,32 +1,32 @@
 # LI Xinke · 李欣科
 
-Bilingual academic homepage ([English](https://shinke-li.github.io/) · [中文](https://shinke-li.github.io/zh/)),
-prerendered with Vite and Vue.
+Bilingual academic homepage ([English](https://shinke-li.github.io/) · [中文](https://shinke-li.github.io/zh/)):
+plain HTML, CSS and a little JavaScript. There is nothing to install or bundle; `site/` is the website, exactly as published.
 
-## Run
+## Files
 
-Node.js 20 or newer.
-
-```sh
-npm ci
-npm run dev       # development server
-npm run build     # static site in dist/
-npm test          # checks data and dist/ (build first)
-npm run preview   # serve dist/ on http://localhost:4173
-```
+| Path | Content |
+| --- | --- |
+| `site/index.html`, `site/zh/index.html` | The two pages, each with all four tabs. **Generated**, see below |
+| `site/assets/style.css`, `site/assets/main.js` | Design and interactions, edited directly |
+| `site/assets/fonts/`, `site/media/` | Self-hosted fonts; portraits, project and paper images |
+| `site/publications/`, `site/publication/`, `*.html` … | Generated redirects from addresses of earlier versions |
+| `data/publications.json` | Publications, ordered within each year |
+| `data/news.json` | News entries, both languages |
+| `data/en.json`, `data/zh.json` | Biography, project descriptions and interface text (trusted HTML) |
+| `scripts/content.mjs` | What each tab contains: latest works, paper images, projects, experience |
+| `scripts/build.mjs` | Turns the above into the HTML files |
 
 ## Edit
 
-| File | Content |
-| --- | --- |
-| `data/publications.json` | Publications, ordered within each year |
-| `data/news.json` | News entries, both languages |
-| `data/en.json`, `data/zh.json` | Interface text and biography (trusted HTML) |
-| `src/document.js` | What each page contains; featured works, papers per research area, projects, experience |
-| `src/App.vue`, `src/pages/`, `src/components/` | Navigation, footer, one component per page |
-| `src/styles/site.css` | The whole design |
-| `src/fonts/`, `scripts/subset-fonts.py` | Fonts, and the script that cuts them down |
-| `public/media/` | Portraits, project images, LLLab logo; paper teasers in `papers/` |
+Change `data/` or `scripts/content.mjs`, then write the HTML again and commit both:
+
+```sh
+node scripts/build.mjs                        # Node.js 20 or newer, no packages
+python3 -m http.server -d site 8000           # look at http://localhost:8000
+```
+
+Edits made by hand in the generated HTML work too, but the next run of the script overwrites them.
 
 In `publications.json`, `equal` (\*) and `corresponding` (†) record Xinke Li's own marks only: each is `[]` or
 `["Xinke Li"]`, and the legend on the page says so. Confirmed by the author: corresponding author of the IJCV 2025 paper;
@@ -34,45 +34,28 @@ sole first author of PointCVaR (no \* or †). IJCAI 2025 follows the proceeding
 
 ## Design
 
-The structure of the LLLab site (`OverviewView.vue` in the platform repository) in black on white: ink `#111111` on
-`#ffffff`, layers of `#f7f7f8` and `#f1f1f3`, secondary text `#55555a`, and hairlines of 8% black. The interface has no
-hue at all, and the seal beside the name is cut in ink. `npm test` rejects tinted colours. All tokens are at the top of
-`src/styles/site.css`.
+The LLLab member homepage template (`public-frontend/src/views/PersonalWebsiteView.vue` in the platform repository)
+without Vue. Its stylesheet is section 2 of `style.css`, with the same class names; everything added for this site is in
+section 3. `content.mjs` produces the template's own document structure (`rich_text`, `news`, `research`, `cards`).
 
-| From LLLab | Here |
-| --- | --- |
-| Floating navigation with a sliding pill | `SiteNav.vue` |
-| Mesh background, scattered letters, scroll cue | `SpaceField.vue`, `HomePage.vue` |
-| `.work-card` carousel | `LatestWorks.vue`, `WorkCard.vue` |
-| `.mission-card` | `MissionCard.vue` |
-| `.overview-research__layout` | `ResearchAreas.vue` |
+Differences from the template: a language link at the end of the navigation; affiliation and current visit under the two
+title lines; a denser white veil over the hero below 992 px, for readable text; two pictures for one project; and on phones,
+links with the generic chain icon keep their label. Tabs are `#publications`, `#projects` and `#experience`.
 
-- The portrait cross-fades through four styles (`PortraitStage.vue`): every 4.5 seconds, on a click, or with the dots.
-  Only the first file is in the page; the others load after it. It stops off screen, in hidden tabs and under
-  reduced motion.
-- Nothing else moves on its own. The mesh is a still SVG, `src/styles/mesh.svg`, drawn by `scripts/draw-mesh.mjs`.
-- The site carries no slogans and no tallies of papers or awards. The mission card is the About section: biography only.
-- One storyline runs through the home page: recover structure from unordered 3D data, then use it to generate, edit and
-  control scenes. The three research areas (`AREAS` in `src/document.js`) follow it; BreathAI is on the Projects page.
+Nothing moves on its own: animated project images play once and stop.
 
-## Fonts
+## Fonts and images
 
-Self-hosted in `src/fonts/`, cut down to the glyphs and weights in use: Manrope (name, headings, hero letters), Inter
-(text), JetBrains Mono (dates, venues) and Noto Sans SC (all Chinese), each under the SIL Open Font License. New Chinese
-characters show in the reader's system font until `scripts/subset-fonts.py` is run again; `npm test` lists them.
+Inter, Quicksand and Noto Sans SC (SIL Open Font License), cut down to the glyphs in use. New Chinese characters show in
+the reader's system font until `scripts/subset-fonts.py` is run again.
 
-## Images
-
-`portrait-*.webp` are the four hero styles, 660 × 880 with the features in the same place in each (nothing in the CSS
-corrects them, so a replacement must match); `portrait.jpg` is the square photograph for link previews (`og:image`).
-`nus-*.webp` and `campus3d.webp` are animated, with fewer frames than the originals to keep them small.
-`llscenes-garden.webp` is the RGB render from the template repository. `scene-to-scene.webp` and `omniroam.webp`
-are figures from arXiv 2612.36757 and 2603.30045; `scenewright.webp` is the central scene of the teaser in arXiv
-2611.40692, on neutral grey.
-`papers/*.webp` are 480 × 292 crops of figures from the papers they stand for (`campus3d.webp`: first frame of the
-project animation). `breathai-cover.webp` is cropped from the poster `breathai.webp`.
+`portrait-real.webp` is the avatar and, blurred, the hero background; `portrait.jpg` is the square photograph for link
+previews. `portrait-soft.webp`, `-film` and `-minimal` are alternatives that are not used at present.
+`llscenes-garden.webp` is the RGB render from the platform repository. `scene-to-scene.webp`, `omniroam.webp` and
+`scenewright.webp` are figures from arXiv 2612.36757, 2603.30045 and 2611.40692; `papers/*.webp` are 480 × 292 crops of
+figures from the papers they stand for. `breathai-cover.webp` is cropped from the poster `breathai.webp`.
 
 ## Deploy
 
-`.github/workflows/pages.yml` builds and deploys pushes to `master`. Before the first deployment, set
-**Settings → Pages → Source** to **GitHub Actions**. The site assumes it is served from the domain root.
+`.github/workflows/pages.yml` uploads `site/` on every push to `master`, without a build step. **Settings → Pages →
+Source** must be **GitHub Actions**. The site assumes it is served from the domain root.
