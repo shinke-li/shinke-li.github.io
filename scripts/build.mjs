@@ -142,7 +142,7 @@ function renderPage(doc, base) {
   <div class="background-filter">
     <div class="personal-wrapper profile-wrapper">
       <div class="profile-copy">
-        <h1>${site.name} <span lang="${lang === 'zh' ? 'en' : 'zh-CN'}">${site.alias}</span></h1>
+        <h1>${site.name}</h1>
         <h4>${site.title}</h4>
         <h4>${site.institution}</h4>
         ${site.notes.map(note => `<p class="profile-note">${note}</p>`).join('\n        ')}
@@ -157,7 +157,9 @@ function renderPage(doc, base) {
           </div>
         </div>
       </div>
-      <img class="profile-avatar" src="${url(site.avatar_url)}" alt="${site.name}" width="240" height="240" fetchpriority="high">
+      <button class="profile-avatar portrait-stage" type="button" aria-label="${lang === 'zh' ? '切换头像风格' : 'Show the next portrait style'}">
+        ${['real', 'soft', 'film', 'minimal'].map((style, i) => `<img class="portrait-stage__img${i === 0 ? ' is-active' : ''}" ${i === 0 ? `src="${url('media/portrait-' + style + '.webp')}" fetchpriority="high"` : `data-src="${url('media/portrait-' + style + '.webp')}"`} alt="${i === 0 ? site.name : ''}" width="240" height="240" decoding="async">`).join('\n        ')}
+      </button>
     </div>
   </div>
 </div>`

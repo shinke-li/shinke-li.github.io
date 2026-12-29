@@ -76,7 +76,7 @@
     <div class="background-filter">
       <div class="personal-wrapper profile-wrapper">
         <div class="profile-copy">
-          <h1>李欣科 <span lang="en">LI Xinke</span></h1>
+          <h1>李欣科</h1>
           <h4>全球研究助理教授</h4>
           <h4>LLLab 联合创始人</h4>
           <p class="profile-note">香港城市大学计算学院数据科学系</p>
@@ -92,7 +92,12 @@
             </div>
           </div>
         </div>
-        <img class="profile-avatar" src="../media/portrait-real.webp" alt="李欣科" width="240" height="240" fetchpriority="high">
+        <button class="profile-avatar portrait-stage" type="button" aria-label="切换头像风格">
+          <img class="portrait-stage__img is-active" src="../media/portrait-real.webp" fetchpriority="high" alt="李欣科" width="240" height="240" decoding="async">
+          <img class="portrait-stage__img" data-src="../media/portrait-soft.webp" alt="" width="240" height="240" decoding="async">
+          <img class="portrait-stage__img" data-src="../media/portrait-film.webp" alt="" width="240" height="240" decoding="async">
+          <img class="portrait-stage__img" data-src="../media/portrait-minimal.webp" alt="" width="240" height="240" decoding="async">
+        </button>
       </div>
     </div>
   </div>

@@ -256,3 +256,26 @@ addEventListener('resize', () => {
   updateHeroTone()
   scheduleTone()
 })
+
+// Portrait styles: the first image loads with the page, the other three after it, then fade every 4.5 s.
+;(() => {
+  const stage = document.querySelector('.portrait-stage')
+  if (!stage) return
+  const imgs = [...stage.querySelectorAll('.portrait-stage__img')]
+  let index = 0
+  let timer = null
+  const show = next => {
+    imgs[index].classList.remove('is-active')
+    index = next % imgs.length
+    imgs[index].classList.add('is-active')
+  }
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const start = () => { if (!still && !timer) timer = setInterval(() => show(index + 1), 4500) }
+  const stop = () => { clearInterval(timer); timer = null }
+  addEventListener('load', () => {
+    imgs.forEach(img => { if (img.dataset.src) img.src = img.dataset.src })
+    start()
+  })
+  stage.addEventListener('click', () => { stop(); show(index + 1); start() })
+  document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()))
+})()
