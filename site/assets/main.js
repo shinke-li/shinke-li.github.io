@@ -13,7 +13,9 @@ const language = $('.nav-language')
 const links = $$('.nav-link[href^="#"]')
 const pages = $$('.personal-main')
 const heroFilter = $('.background-filter')
-const avatar = $('.profile-avatar')
+// The blurred hero background (a CityU campus photo), loaded once more so its colours can be sampled.
+const avatar = new Image()
+avatar.src = new URL('../media/cityu-campus.webp', $('link[href*="style.css"]').href).href
 
 /* ---------- Tabs ---------- */
 let pillX = null

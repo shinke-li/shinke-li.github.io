@@ -94,12 +94,12 @@ img { max-width: 100%; height: auto; }
 .personal-main { display: flex; flex-wrap: wrap; position: relative; top: 0; justify-content: center; background-position: center; background-size: cover; background-repeat: no-repeat; }
 .personal-main.without-info-banner { padding-top: 96px; }
 .info-banner { position:relative; width: 100vw; height: fit-content; overflow: hidden; border-bottom: .5px solid lightgray; transition: all .4s ease-in-out; }
-.info-banner::before { content:""; position:absolute; inset:-30px; background-image:url("../media/portrait-real.webp"); background-position:center; background-size:cover; background-repeat:no-repeat; filter:saturate(1.35) blur(26px); pointer-events:none; }
+.info-banner::before { content:""; position:absolute; inset:-30px; background-image:url("../media/cityu-campus.webp"); background-position:center; background-size:cover; background-repeat:no-repeat; filter:saturate(1.35) blur(26px); pointer-events:none; }
 .background-filter { --hero-heading-color:#111; --hero-control-color:rgba(0,0,0,.68); position:relative; padding-top: 64px; background-color: rgba(255,255,255,.28); }
 .background-filter.hero-dark { --hero-heading-color:#fff; --hero-control-color:rgba(255,255,255,.94); }
 .profile-wrapper { display: flex; align-items: center; justify-content: space-between; margin: 0 auto; padding: 3rem 1.5rem; }
 .profile-copy { color:var(--hero-heading-color); transition:color 220ms ease; }
-.hero-dark .profile-copy { text-shadow:0 1px 12px rgba(0,0,0,.2); }
+.hero-dark .profile-copy { text-shadow:0 1px 3px rgba(0,0,0,.35), 0 1px 14px rgba(0,0,0,.3); }
 .profile-copy h1 { margin: 0 0 .5rem; font-size: calc(1.375rem + 1.5vw); font-weight: 500; line-height: 1.2; }
 .profile-copy h4 { margin: 0; font-size: calc(1.275rem + .3vw); font-weight: 500; line-height: 1.2; }
 .profile-copy h4 + h4 { margin-top: .25rem; }
