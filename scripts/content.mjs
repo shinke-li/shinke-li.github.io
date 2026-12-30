@@ -155,11 +155,9 @@ function experienceTab(t, isZh) {
         { title: t.adjunct_title, ...since('2024.07'), subtitle: t.chengdu_place },
         { title: t.cofounder_title, ...since(), subtitle: t.lllab_name, links: [link('LLLab', 'https://lllab.org/')] },
         { title: t.sotalab_title, ...since(), subtitle: t.sotalab_name, links: [link('SoTALab', 'https://sotalab.ai/')] },
-        { org: t.nus_name, roles: [
-          { title: t.fellow, period: '2023.10 – 2024.05' },
-          { title: t.assistant, period: '2018.01 – 2019.01', subtitle: t.iora },
-        ] },
+        { title: t.fellow, period: '2023.10 – 2024.05', subtitle: t.nus_name },
         { title: t.intern, period: '2021.03 – 2021.07', subtitle: t.bytedance },
+        { title: t.assistant, period: '2018.01 – 2019.01', subtitle: t.iora },
       ] },
       { id: 'education', type: 'timeline', collapsible: true, title: t.education, items: [
         { org: t.nus_name, roles: [
