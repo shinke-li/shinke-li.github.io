@@ -1,5 +1,5 @@
 // Turns the files in data/ into one document per language, in the shape the LLLab homepage template uses:
-// site + tabs, each tab a list of sections of type rich_text, news, research or cards.
+// site + tabs, each tab a list of sections of type rich_text, news, research, timeline or roles.
 import { readFileSync } from 'node:fs'
 
 const json = name => JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url), 'utf8'))
@@ -15,6 +15,7 @@ const ICONS = { Paper: 'paper', arXiv: 'link', DOI: 'link', CVF: 'link', Springe
 const ZH_LINKS = { Paper: '论文', Project: '项目', Code: '代码', Data: '数据' }
 
 // Pictures of papers, by title prefix; the others are listed without one, as the template allows.
+// No prefix may fit two papers: the companion paper to Campus3D begins with "Reproducibility".
 const IMAGES = {
   'LLScenes': 'llscenes-garden',
   'Scene-to-Scene': 'scene-to-scene',
@@ -30,6 +31,18 @@ const IMAGES = {
   'Rethinking': 'papers/point-attacks',
   'PointBA': 'papers/pointba',
   'Campus3D': 'papers/campus3d',
+  'MathVis': 'papers/mathvis',
+  'Causal Self-Supervised': 'papers/causal-frontend',
+  'Data-Chain Backdoor': 'papers/data-chain-backdoor',
+  'Ignoring Directionality': 'papers/directionality',
+  'Learning Against': 'papers/distributional-uncertainty',
+  'Deep Hierarchical Learning': 'papers/hierarchical-learning',
+  'Speech Separation': 'papers/speech-frontend',
+  'A Railway Accident': 'papers/railway-pilot',
+  'Primitive3D': 'papers/primitive3d',
+  'Reproducibility Companion Paper': 'papers/campus3d-reproduction',
+  'Directed Graph Contrastive': 'papers/digcl',
+  'Digraph Inception': 'papers/digcn',
 }
 // Latest Works on the home page: title prefix and key of its sentence in data/*.json → featured.
 const LATEST = [['LLScenes', 'llscenes'], ['Scene-to-Scene', 'scene'], ['OmniRoam', 'omni'], ['SceneWright', 'scenewright']]
@@ -127,41 +140,49 @@ function projectsTab(t) {
   }
 }
 
-// style: "experience" gives the section a collapse button, "teaching" leaves it always open.
+// Timelines list the newest entry first; current positions come before past ones, and those whose start is not
+// known ("Present" only) after the dated current ones. Entries at one institution form a group: { org, roles }.
+// collapsible: the section has a collapse button.
 function experienceTab(t, isZh) {
+  const colon = isZh ? '：' : ': '
+  const since = start => ({ period: start ? `${start} – ${t.present}` : t.present, current: true })
   return {
     id: 'experience', slug: 'experience', label: t.experience, enabled: true, is_home: false,
     sections: [
-      { id: 'appointments', type: 'cards', style: 'experience', title: t.appointments, items: [
-        { title: t.role, period: `2024.07 – ${t.present}`, subtitle: t.grap_place, links: [link(t.staff, STAFF)] },
-        { title: t.cofounder_title, period: t.present, subtitle: t.lllab_name, links: [link('LLLab', 'https://lllab.org/')] },
-        { title: t.sotalab_title, period: t.present, subtitle: t.sotalab_name, links: [link('SoTALab', 'https://sotalab.ai/')] },
-        { title: t.adjunct_title, period: `2024.07 – ${t.present}`, subtitle: t.chengdu_place },
-        { title: t.visiting, period: t.present, subtitle: t.ntu },
-        { title: t.fellow, period: '2023.10 – 2024.05', subtitle: t.nus_name },
+      { id: 'appointments', type: 'timeline', collapsible: true, title: t.appointments, items: [
+        { title: t.visiting, ...since('2026.12'), subtitle: t.ntu },
+        { title: t.role, ...since('2024.07'), subtitle: t.grap_place, links: [link(t.staff, STAFF)] },
+        { title: t.adjunct_title, ...since('2024.07'), subtitle: t.chengdu_place },
+        { title: t.cofounder_title, ...since(), subtitle: t.lllab_name, links: [link('LLLab', 'https://lllab.org/')] },
+        { title: t.sotalab_title, ...since(), subtitle: t.sotalab_name, links: [link('SoTALab', 'https://sotalab.ai/')] },
+        { org: t.nus_name, roles: [
+          { title: t.fellow, period: '2023.10 – 2024.05' },
+          { title: t.assistant, period: '2018.01 – 2019.01', subtitle: t.iora },
+        ] },
         { title: t.intern, period: '2021.03 – 2021.07', subtitle: t.bytedance },
-        { title: t.assistant, period: '2018.01 – 2019.01', subtitle: t.iora },
       ] },
-      { id: 'education', type: 'cards', style: 'experience', title: t.education, items: [
-        { title: t.phd, period: '2019 – 2023', subtitle: t.nus_name, content_html: `<p>${t.advisor}${isZh ? '：' : ': '}<a href="https://www.sutd.edu.sg/profile/chee-yeow-meng/">Chee Yeow Meng</a></p>` },
-        { title: t.msc, period: '2016 – 2018', subtitle: t.nus_name },
+      { id: 'education', type: 'timeline', collapsible: true, title: t.education, items: [
+        { org: t.nus_name, roles: [
+          { title: t.phd, period: '2019 – 2023', content_html: `<p>${t.advisor}${colon}<a href="https://www.sutd.edu.sg/profile/chee-yeow-meng/">Chee Yeow Meng</a></p>` },
+          { title: t.msc, period: '2016 – 2018' },
+        ] },
       ] },
-      { id: 'teaching', type: 'cards', style: 'teaching', title: t.teaching, items: [
-        { title: t.course, period: 'DSC5002', subtitle: t.city, links: [link(t.course_page, COURSE)] },
+      { id: 'teaching', type: 'timeline', title: t.teaching, items: [
+        { title: t.course, subtitle: `DSC5002 · ${t.city}`, links: [link(t.course_page, COURSE)] },
         { title: t.ta, period: '2019 – 2023', subtitle: t.isem, content_html: '<p>IE4242 · Cost Analysis and Management<br>IE5205 · Healthcare System and Analytics</p>' },
       ] },
-      { id: 'mentoring', type: 'cards', style: 'teaching', title: t.mentoring, items: [{ title: t.mentoring_title, content_html: `<p>${t.students}</p>` }] },
-      { id: 'talks', type: 'cards', style: 'teaching', title: t.talks, items: [
+      { id: 'mentoring', type: 'rich_text', title: t.mentoring, content_html: `<p>${t.mentoring_title}${colon}${t.students}</p>` },
+      { id: 'talks', type: 'timeline', title: t.talks, items: [
         { title: t.talk_cncc, period: '2026.10', content_html: `<p>${t.talk_cncc_body}</p>`, links: [link('CNCC 2026', 'https://ccf.org.cn/CNCC2026/schedule_4')] },
         { title: t.talk_zhihu, period: '2026.07', content_html: `<p>${t.talk_zhihu_body}</p>` },
         { title: t.talk_csig, period: '2025.09', content_html: `<p>${t.talk_csig_body}</p>`, links: [link('CSIG 2025', 'http://youth.csig.org.cn/CSIG2025/views/dhlt.html')] },
       ] },
-      { id: 'service', type: 'cards', style: 'experience', title: t.service, items: [
-        { title: t.service_ac, content_html: '<p>ACM Multimedia (2027)</p>' },
-        { title: t.service_chair, content_html: '<p>IJCAI</p>' },
-        { title: t.service_pc, content_html: '<p>AAAI (2025, 2026, 2027), IJCAI (2023, 2024)</p>' },
-        { title: t.service_conf, content_html: '<p>CVPR (2023, 2026), ICCV (2025), ECCV (2026), NeurIPS (2023, 2024, 2026), ICML (2024, 2025), ICLR (2024, 2027)</p>' },
-        { title: t.service_journal, content_html: '<p>International Journal of Computer Vision (IJCV), IEEE Transactions on Image Processing (TIP), IEEE Transactions on Information Forensics and Security (T-IFS), IEEE Transactions on Artificial Intelligence (TAI), IEEE Transactions on Network Science and Engineering (TNSE), Pattern Recognition, Robotics and Autonomous Systems, IET Image Processing, Scientific Reports, Computational Visual Media (CVMJ), Neurocomputing</p>' },
+      { id: 'service', type: 'roles', collapsible: true, title: t.service, items: [
+        { title: t.service_ac, text: 'ACM Multimedia (2027)' },
+        { title: t.service_chair, text: 'IJCAI' },
+        { title: t.service_pc, text: 'AAAI (2025, 2026, 2027), IJCAI (2023, 2024)' },
+        { title: t.service_conf, text: 'CVPR (2023, 2026), ICCV (2025), ECCV (2026), NeurIPS (2023, 2024, 2026), ICML (2024, 2025), ICLR (2024, 2027)' },
+        { title: t.service_journal, text: 'International Journal of Computer Vision (IJCV), IEEE Transactions on Image Processing (TIP), IEEE Transactions on Information Forensics and Security (T-IFS), IEEE Transactions on Artificial Intelligence (TAI), IEEE Transactions on Network Science and Engineering (TNSE), Pattern Recognition, Robotics and Autonomous Systems, IET Image Processing, Scientific Reports, Computational Visual Media (CVMJ), Neurocomputing' },
       ] },
     ],
   }
