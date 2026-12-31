@@ -151,9 +151,9 @@ function experienceTab(t, isZh) {
     sections: [
       { id: 'appointments', type: 'timeline', collapsible: true, title: t.appointments, items: [
         { title: t.visiting, ...since('2026.12'), subtitle: t.ntu },
+        { title: t.cofounder_title, ...since('2025.09'), subtitle: t.lllab_name, links: [link('LLLab', 'https://lllab.org/')] },
         { title: t.role, ...since('2024.07'), subtitle: t.grap_place, links: [link(t.staff, STAFF)] },
         { title: t.adjunct_title, ...since('2024.07'), subtitle: t.chengdu_place },
-        { title: t.cofounder_title, ...since(), subtitle: t.lllab_name, links: [link('LLLab', 'https://lllab.org/')] },
         { title: t.sotalab_title, ...since(), subtitle: t.sotalab_name, links: [link('SoTALab', 'https://sotalab.ai/')] },
         { title: t.fellow, period: '2023.10 – 2024.05', subtitle: t.nus_name },
         { title: t.intern, period: '2021.03 – 2021.07', subtitle: t.bytedance },
@@ -166,7 +166,7 @@ function experienceTab(t, isZh) {
         ] },
       ] },
       { id: 'teaching', type: 'timeline', title: t.teaching, items: [
-        { title: t.course, subtitle: `DSC5002 · ${t.city}`, links: [link(t.course_page, COURSE)] },
+        { title: t.course, period: isZh ? '2026 秋季学期' : 'Fall 2026', subtitle: `DSC5002 · ${t.city}`, links: [link(t.course_page, COURSE)] },
         { title: t.ta, period: '2019 – 2023', subtitle: t.isem, content_html: '<p>IE4242 · Cost Analysis and Management<br>IE5205 · Healthcare System and Analytics</p>' },
       ] },
       { id: 'mentoring', type: 'rich_text', title: t.mentoring, content_html: `<p>${t.mentoring_title}${colon}${t.students}</p>` },
