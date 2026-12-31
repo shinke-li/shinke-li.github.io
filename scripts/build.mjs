@@ -80,16 +80,30 @@ function renderPage(doc, base) {
 </article>`, 2)).join('\n  <hr>\n  ')}
 </div>`
 
-  const cards = items => `<div class="card-list">
-  ${items.map(item => indent(`<article class="detail-card">
-  <div class="detail-card__body">
-    <h5 class="card-title">${escape(item.title)}</h5>${item.period || item.subtitle ? `
-    <p class="card-meta"><small>${[item.period, item.subtitle].filter(Boolean).map(escape).join(' · ')}</small></p>` : ''}${item.content_html ? `
-    <div class="card-content rich-text-output personal-rich-text">${item.content_html}</div>` : ''}
-    ${indent(actions(item.links), 4)}
+  // A row of a timeline: date, dot on the line, and what it is about. The date comes first in the text as well.
+  const timelineRow = (item, tag) => `<${tag} class="timeline-row${item.current ? ' is-current' : ''}">${item.period ? `
+  <p class="timeline-date">${escape(item.period)}</p>` : ''}
+  <div class="timeline-body">
+    <h5 class="card-title">${escape(item.title)}</h5>${item.subtitle ? `
+    <p class="timeline-place">${escape(item.subtitle)}</p>` : ''}${item.content_html ? `
+    <div class="timeline-content rich-text-output personal-rich-text">${item.content_html}</div>` : ''}${item.links ? `
+    ${indent(actions(item.links), 4)}` : ''}
   </div>
-</article>`, 2)).join('\n  ')}
-</div>`
+</${tag}>`
+  const timeline = items => `<ol class="timeline">
+  ${items.map(item => indent(item.roles ? `<li class="timeline-group">
+  <div class="timeline-row timeline-org">
+    <div class="timeline-body"><h5 class="card-title">${escape(item.org)}</h5></div>
+  </div>
+  <ol>
+    ${item.roles.map(role => indent(timelineRow(role, 'li'), 4)).join('\n    ')}
+  </ol>
+</li>` : timelineRow(item, 'li'), 2)).join('\n  ')}
+</ol>`
+
+  const roles = items => `<dl class="role-list">${items.map(item => `
+  <div><dt>${escape(item.title)}</dt><dd>${escape(item.text)}</dd></div>`).join('')}
+</dl>`
 
   const collapseButton = (title, controls, open) =>
     `<button class="collapse-button" type="button" aria-expanded="${open}" aria-controls="${controls}" aria-label="${open ? ui.collapse : ui.expand} ${escape(title)}" data-title="${escape(title)}">${icon(open ? 'collapse' : 'expand', { size: 13 })}</button>`
@@ -120,15 +134,15 @@ function renderPage(doc, base) {
 </div>`
   }
 
-  // As in the template: card sections in "experience" style, and every research section after the first.
-  const collapsible = (section, index, sections) => (section.type === 'cards'
-    ? section.style === 'experience'
-    : section.type === 'research' && sections.slice(0, index).some(item => item.type === 'research'))
+  // Sections that ask for it and, as in the template, every research section after the first.
+  const collapsible = (section, index, sections) => section.collapsible
+    || (section.type === 'research' && sections.slice(0, index).some(item => item.type === 'research'))
   const body = section => ({
     rich_text: () => `<div class="rich-text-output personal-rich-text">${section.content_html}</div>`,
     news: () => newsList(section.items),
     research: () => research(section.items),
-    cards: () => cards(section.items),
+    timeline: () => timeline(section.items),
+    roles: () => roles(section.items),
   })[section.type]()
 
   const sections = tab => tab.sections.map((section, index) => `<section class="section-block" id="${section.id}">

@@ -36,7 +36,8 @@ sole first author of PointCVaR (no \* or †). IJCAI 2025 follows the proceeding
 
 The LLLab member homepage template (`public-frontend/src/views/PersonalWebsiteView.vue` in the platform repository)
 without Vue. Its stylesheet is section 2 of `style.css`, with the same class names; everything added for this site is in
-section 3. `content.mjs` produces the template's own document structure (`rich_text`, `news`, `research`, `cards`).
+section 3. `content.mjs` produces the template's own document structure (`rich_text`, `news`, `research`), except on the
+Experience tab: `timeline` and `roles` replace the template's cards.
 
 Differences from the template: a language link at the end of the navigation; affiliation and current visit under the two
 title lines; a denser white veil over the hero below 992 px, for readable text; two pictures for one project; and on phones,
@@ -53,7 +54,7 @@ the reader's system font until `scripts/subset-fonts.py` is run again.
 previews. `portrait-soft.webp`, `-film` and `-minimal` are alternatives that are not used at present.
 `llscenes-garden.webp` is the RGB render from the platform repository. `scene-to-scene.webp`, `omniroam.webp` and
 `scenewright.webp` are figures from arXiv 2612.36757, 2603.30045 and 2611.40692; `papers/*.webp` are 480 × 292 crops of
-figures from the papers they stand for. `breathai-cover.webp` is cropped from the poster `breathai.webp`.
+figures from the papers they stand for, matched by title prefix in `content.mjs`. CMFA has none: no freely accessible figure was found. `breathai-cover.webp` is cropped from the poster `breathai.webp`.
 
 ## Deploy
 

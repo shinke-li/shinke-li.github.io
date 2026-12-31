@@ -183,11 +183,6 @@ img { max-width: 100%; height: auto; }
 .paper-button:focus-visible { outline:2px solid rgba(0,0,0,.48); outline-offset:2px; }
 .paper-action-icon { width:14px; height:14px; flex:0 0 14px; line-height:1; }
 .personal-site hr { margin: 1rem 0; border: 0; border-top: 1px solid; color: inherit; opacity: .25; }
-.card-list { display: grid; gap: 1rem; }
-.detail-card { position: relative; overflow: hidden; border: 1px solid rgba(0,0,0,.175); border-radius: 22px; background: transparent; isolation: isolate; }
-.detail-card__body { position: relative; min-height: 112px; padding: 20px 22px; }
-.card-meta { margin: 0 0 1rem; color: rgba(33,37,41,.75); }
-.card-content { position: relative; z-index: 1; }
 .school-logo { position: absolute; top: -20px; right: -20px; z-index: -1; width: 100px; max-height: 110px; object-fit: contain; opacity: .25; }
 .empty-copy { margin: 0; color: #999; }
 .personal-footer { display: flex; width: 100%; align-self: end; justify-content: space-between; padding: 1rem 1.5rem; border-top: 1px solid #ddd; color: #999; font-size: 12px; }
@@ -268,6 +263,38 @@ img { max-width: 100%; height: auto; }
 @media(max-width:640px) {
   .paper-button--named { width:auto; gap:5px; padding:0 12px; font-size:12px; }
   .paper-button--named .paper-action-icon { position:static; transform:none; }
+}
+
+/* Experience: one continuous line per section, dates to its left; filled dots are current positions.
+   Every row draws the line from its own dot to the next one. */
+.timeline, .timeline ol { margin: 0; padding: 0; list-style: none; }
+.timeline-row { --dot: 11px; --dot-top: 7px; --line: 168px; position: relative; display: grid; grid-template-columns: 1fr; padding: 0 0 1.75rem calc(var(--line) + 28px); }
+.timeline-row::before { content: ""; position: absolute; top: calc(var(--dot-top) + var(--dot) / 2); left: var(--line); width: 2px; height: 100%; margin-left: -1px; background: #ddd; }
+.timeline-row::after { content: ""; position: absolute; top: var(--dot-top); left: var(--line); width: var(--dot); height: var(--dot); margin-left: calc(var(--dot) / -2); border: 2px solid #999; border-radius: 50%; background: #fefefe; }
+.timeline-row.is-current::after { border-color: #212529; background: #212529; }
+.timeline > .timeline-row:last-child::before, .timeline-group:last-child li:last-child::before { display: none; }
+.timeline > .timeline-row:last-child, .timeline-group:last-child li:last-child { padding-bottom: 0; }
+.timeline-date { position: absolute; top: 0; left: 0; width: calc(var(--line) - 22px); font-weight: 600; line-height: 25px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.timeline-row .card-title { margin: 0; line-height: 25px; }
+.timeline-place { margin-top: .15rem; color: rgba(33,37,41,.75); }
+.timeline-content { margin-top: .25rem; }
+.timeline-row .paper-actions { margin-top: .4rem; }
+/* Several positions at one institution: its name once, then the positions. */
+.timeline-org { padding-bottom: .75rem; }
+.timeline-group ol .timeline-row { --dot: 9px; --dot-top: 8px; }
+.timeline-group ol .timeline-row:not(:last-child) { padding-bottom: 1.1rem; }
+.timeline-group ol .card-title { font-size: 1.1rem; }
+.role-list { display: grid; grid-template-columns: minmax(196px, max-content) 1fr; gap: .6rem 0; margin: 0; }
+.role-list > div { display: contents; }
+.role-list dt { padding-right: 1.25rem; font-weight: 600; }
+.role-list dd { margin: 0; color: rgba(33,37,41,.75); overflow-wrap: anywhere; }
+@media(max-width:640px) {
+  .timeline-row { --line: 6px; padding-left: 28px; }
+  .timeline-date { position: static; width: auto; text-align: left; }
+  .timeline-row .card-title { font-size: 18px; }
+  .timeline-group ol .card-title { font-size: 16px; }
+  .role-list { grid-template-columns: 1fr; gap: .9rem; }
+  .role-list > div { display: block; }
 }
 
 /* Four portrait styles, cross-faded in the avatar circle (click to advance; pauses for reduced motion). */
